@@ -61,19 +61,19 @@
 .knob {
   position: absolute;
   top: 3px;
-  inset-inline-end: 3px; /* off: the knob on the left (inline-end = left in RTL) */
+  left: 3px; /* off: the knob on the left. "left" (not inline) so the switch works the same in Arabic and English */
   width: 18px;
   height: 18px;
   border-radius: 50%;
   background: #fff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-  transition: inset-inline-end 0.2s;
+  transition: left 0.2s;
 }
 .switch[aria-checked="true"] {
   background: var(--primary-strong);
 }
 .switch[aria-checked="true"] .knob {
-  inset-inline-end: 23px; /* on: it moves to the right, as in the design */
+  left: 23px; /* on: it moves to the right, as in the design */
 }
 .switch:focus-visible {
   outline: 3px solid var(--accent);

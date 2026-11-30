@@ -233,6 +233,10 @@
   cursor: pointer;
   transform: scaleX(-1); /* flip the send arrow to point toward the reading direction in RTL */
 }
+/* English: the send arrow already points right (the reading direction), so it isn't flipped */
+:global([dir="ltr"]) .send {
+  transform: none;
+}
 .send:disabled {
   opacity: 0.45;
   cursor: default;

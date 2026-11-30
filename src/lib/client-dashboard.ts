@@ -10,7 +10,7 @@ export type Offer = {
   requestTitle: string;
   provider: string;
   initial: string;
-  kind: "وكالة" | "مستقل";
+  kind: string; // "وكالة" or "مستقل" (Agency or Freelancer in English)
   specialty: string;
   price: string;
   duration: string;
@@ -73,7 +73,7 @@ export type SavedProvider = {
   id: string;
   name: string;
   initial: string;
-  kind: "وكالة" | "مستقل" | "مستقلة";
+  kind: string; // "وكالة" or "مستقل" or "مستقلة"
   specialty: string;
   city: string;
   tags: [string, string];

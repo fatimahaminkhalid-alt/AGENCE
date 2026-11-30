@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ChevronDown, Mail, Phone } from "lucide-react";
 import ui from "./ui.module.css";
+import type { Locale } from "@/lib/i18n";
+import { getDashText } from "@/lib/dashboard-i18n";
 import styles from "./SupportCenter.module.css";
 
 /**
@@ -10,10 +12,11 @@ import styles from "./SupportCenter.module.css";
  */
 export type Faq = { q: string; a: string };
 
-export default function SupportCenter({ faqs }: { faqs: Faq[] }) {
+export default function SupportCenter({ faqs, locale = "ar" }: { faqs: Faq[]; locale?: Locale }) {
+  const t = getDashText(locale).support;
   return (
     <div className={styles.grid}>
-      <section className={`${ui.card} ${styles.faq}`} aria-label="الأسئلة الشائعة">
+      <section className={`${ui.card} ${styles.faq}`} aria-label={t.faqLabel}>
         {faqs.map((f, i) => (
           <details key={f.q} className={styles.item} open={i === 0}>
             <summary className={styles.q}>
@@ -27,17 +30,17 @@ export default function SupportCenter({ faqs }: { faqs: Faq[] }) {
 
       <aside className={`${ui.card} ${styles.contact}`} aria-labelledby="contact-title">
         <h2 id="contact-title" className={ui.cardTitle}>
-          تواصل مع الدعم
+          {t.contactTitle}
         </h2>
-        <p className={styles.contactText}>لم تجد إجابتك؟ راسلنا وسنرد عليك في أقرب وقت.</p>
+        <p className={styles.contactText}>{t.contactText}</p>
         <ul className={styles.channels}>
           <li>
             <span className={styles.channelIcon} aria-hidden>
               <Mail size={18} />
             </span>
             <span>
-              <small>البريد الإلكتروني</small>
-              <a href="mailto:support@agence.sa" dir="ltr" aria-label="راسلنا عبر البريد الإلكتروني">
+              <small>{t.emailLabel}</small>
+              <a href="mailto:support@agence.sa" dir="ltr" aria-label={t.emailAria}>
                 <strong>support@agence.sa</strong>
               </a>
             </span>
@@ -47,16 +50,16 @@ export default function SupportCenter({ faqs }: { faqs: Faq[] }) {
               <Phone size={18} />
             </span>
             <span>
-              <small>رقم التواصل</small>
-              <a href="https://wa.me/966507042183" target="_blank" rel="noreferrer" dir="ltr" aria-label="راسلنا عبر واتساب">
+              <small>{t.phoneLabel}</small>
+              <a href="https://wa.me/966507042183" target="_blank" rel="noreferrer" dir="ltr" aria-label={t.phoneAria}>
                 <strong>+966 50 704 2183</strong>
               </a>
             </span>
           </li>
         </ul>
         {/* Opens the contact form on the home page */}
-        <Link href="/#contact" className={`${ui.btn} ${ui.btnPrimary} ${ui.btnBlock}`}>
-          أرسل استفسارًا
+        <Link href={locale === "en" ? "/en#contact" : "/#contact"} className={`${ui.btn} ${ui.btnPrimary} ${ui.btnBlock}`}>
+          {t.ask}
         </Link>
       </aside>
     </div>

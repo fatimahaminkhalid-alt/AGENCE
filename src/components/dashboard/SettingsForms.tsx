@@ -9,6 +9,8 @@
 import { useState, type FormEvent } from "react";
 import { isEmail, isPhone, isStrongPassword } from "@/lib/validators";
 import ui from "./ui.module.css";
+import type { Locale } from "@/lib/i18n";
+import { getDashText, type DashText } from "@/lib/dashboard-i18n";
 import styles from "./SettingsForms.module.css";
 
 type Errors = Record<string, string | undefined>;
@@ -35,7 +37,7 @@ const CLIENT_PREFS: Pref[] = [
 ];
 
 /* ---------- Personal information ---------- */
-function ProfileCard({ account }: { account: Account }) {
+function ProfileCard({ account, t }: { account: Account; t: DashText["settings"] }) {
   const [v, setV] = useState({ ...account, phone: "", org: "" });
   const [errors, setErrors] = useState<Errors>({});
   const [saved, flash] = useSaved();
@@ -43,9 +45,9 @@ function ProfileCard({ account }: { account: Account }) {
   function submit(e: FormEvent) {
     e.preventDefault();
     const er: Errors = {};
-    if (v.fullName.trim().length < 2) er.fullName = "يرجى إدخال الاسم الكامل.";
-    if (!isEmail(v.email)) er.email = "يرجى إدخال بريد إلكتروني صحيح.";
-    if (v.phone && !isPhone(v.phone)) er.phone = "يرجى إدخال رقم جوال صحيح.";
+    if (v.fullName.trim().length < 2) er.fullName = t.errName;
+    if (!isEmail(v.email)) er.email = t.errEmail;
+    if (v.phone && !isPhone(v.phone)) er.phone = t.errPhone;
     setErrors(er);
     if (Object.keys(er).length === 0) flash();
   }
@@ -77,22 +79,22 @@ function ProfileCard({ account }: { account: Account }) {
   return (
     <form className={`${ui.card} ${ui.cardPad} ${styles.card}`} onSubmit={submit} noValidate aria-labelledby="profile-title">
       <h2 id="profile-title" className={ui.cardTitle}>
-        المعلومات الشخصية
+        {t.personal}
       </h2>
       <div className={ui.fieldRow}>
-        {field("fullName", "الاسم الكامل", account.fullName, "text", { autoComplete: "name" })}
-        {field("email", "البريد الإلكتروني", account.email, "email", { autoComplete: "email", dir: "ltr" })}
-        {field("phone", "رقم الجوال", "05X XXX XXXX", "tel", { autoComplete: "tel", inputMode: "tel" })}
-        {field("org", "اسم الجهة (اختياري)", "اكتب اسم الجهة أو الشركة", "text", { autoComplete: "organization" })}
+        {field("fullName", t.fullName, account.fullName, "text", { autoComplete: "name" })}
+        {field("email", t.email, account.email, "email", { autoComplete: "email", dir: "ltr" })}
+        {field("phone", t.phone, t.phonePh, "tel", { autoComplete: "tel", inputMode: "tel" })}
+        {field("org", t.org, t.orgPh, "text", { autoComplete: "organization" })}
       </div>
       <div className={styles.footer}>
         {saved && (
           <span className={styles.saved} role="status">
-            تم حفظ التغييرات.
+            {t.saved}
           </span>
         )}
         <button type="submit" className={`${ui.btn} ${ui.btnPrimary}`}>
-          حفظ التغييرات
+          {t.save}
         </button>
       </div>
     </form>
@@ -100,7 +102,7 @@ function ProfileCard({ account }: { account: Account }) {
 }
 
 /* ---------- Password ---------- */
-function PasswordCard() {
+function PasswordCard({ t }: { t: DashText["settings"] }) {
   const [v, setV] = useState({ current: "", next: "" });
   const [errors, setErrors] = useState<Errors>({});
   const [saved, flash] = useSaved();
@@ -108,9 +110,9 @@ function PasswordCard() {
   function submit(e: FormEvent) {
     e.preventDefault();
     const er: Errors = {};
-    if (!v.current) er.current = "يرجى إدخال كلمة المرور الحالية.";
-    if (!isStrongPassword(v.next)) er.next = "كلمة المرور يجب أن تكون 8 أحرف على الأقل وتحتوي على حرف ورقم.";
-    else if (v.next === v.current) er.next = "كلمة المرور الجديدة مطابقة للحالية.";
+    if (!v.current) er.current = t.errCurrent;
+    if (!isStrongPassword(v.next)) er.next = t.errWeak;
+    else if (v.next === v.current) er.next = t.errSame;
     setErrors(er);
     if (Object.keys(er).length === 0) {
       setV({ current: "", next: "" });
@@ -121,13 +123,13 @@ function PasswordCard() {
   return (
     <form className={`${ui.card} ${ui.cardPad} ${styles.card}`} onSubmit={submit} noValidate aria-labelledby="password-title">
       <h2 id="password-title" className={ui.cardTitle}>
-        كلمة المرور
+        {t.password}
       </h2>
       <div className={ui.fieldRow}>
         {(
           [
-            ["current", "كلمة المرور الحالية", "أدخل كلمة المرور الحالية", "current-password"],
-            ["next", "كلمة المرور الجديدة", "أدخل كلمة المرور الجديدة", "new-password"],
+            ["current", t.current, t.currentPh, "current-password"],
+            ["next", t.next, t.nextPh, "new-password"],
           ] as const
         ).map(([name, label, ph, ac]) => (
           <div key={name} className={ui.field}>
@@ -156,11 +158,11 @@ function PasswordCard() {
       <div className={styles.footer}>
         {saved && (
           <span className={styles.saved} role="status">
-            تم تحديث كلمة المرور.
+            {t.pwSaved}
           </span>
         )}
         <button type="submit" className={`${ui.btn} ${ui.btnPrimary}`}>
-          تحديث كلمة المرور
+          {t.updatePw}
         </button>
       </div>
     </form>
@@ -168,13 +170,13 @@ function PasswordCard() {
 }
 
 /* ---------- Notification preferences (saves immediately when changed) ---------- */
-function PrefsCard({ prefs }: { prefs: Pref[] }) {
+function PrefsCard({ prefs, t }: { prefs: Pref[]; t: DashText["settings"] }) {
   const [state, setState] = useState<Record<string, boolean>>(Object.fromEntries(prefs.map((p) => [p.key, p.on])));
 
   return (
     <section className={`${ui.card} ${ui.cardPad} ${styles.card}`} aria-labelledby="prefs-title">
       <h2 id="prefs-title" className={ui.cardTitle}>
-        تفضيلات الإشعارات
+        {t.prefs}
       </h2>
       <ul className={styles.prefs}>
         {prefs.map((p) => (
@@ -203,14 +205,15 @@ function PrefsCard({ prefs }: { prefs: Pref[] }) {
   );
 }
 
-type Props = { account?: Account; prefs?: Pref[] };
+type Props = { account?: Account; prefs?: Pref[]; locale?: Locale };
 
-export default function SettingsForms({ account = CLIENT_ACCOUNT, prefs = CLIENT_PREFS }: Props) {
+export default function SettingsForms({ account = CLIENT_ACCOUNT, prefs = CLIENT_PREFS, locale = "ar" }: Props) {
+  const t = getDashText(locale).settings;
   return (
     <div className={styles.stack}>
-      <ProfileCard account={account} />
-      <PasswordCard />
-      <PrefsCard prefs={prefs} />
+      <ProfileCard account={account} t={t} />
+      <PasswordCard t={t} />
+      <PrefsCard prefs={prefs} t={t} />
     </div>
   );
 }

@@ -1,20 +1,14 @@
 import type { RequestStatus } from "@/lib/requests";
+import type { Locale } from "@/lib/i18n";
+import { getDashText } from "@/lib/dashboard-i18n";
 import styles from "./StatusChip.module.css";
 
-const LABELS: Record<RequestStatus, string> = {
-  draft: "مسودة",
-  published: "منشور",
-  receiving: "يستقبل عروضًا",
-  selected: "تم اختيار مقدم خدمة",
-  completed: "مكتمل",
-  cancelled: "ملغي",
-};
-
-export default function StatusChip({ status }: { status: RequestStatus }) {
+/* The status names are in dashboard-i18n.ts (status) */
+export default function StatusChip({ status, locale = "ar" }: { status: RequestStatus; locale?: Locale }) {
   return (
     <span className={`${styles.chip} ${styles[status]}`}>
       <span className={styles.dot} aria-hidden />
-      {LABELS[status]}
+      {getDashText(locale).status[status]}
     </span>
   );
 }

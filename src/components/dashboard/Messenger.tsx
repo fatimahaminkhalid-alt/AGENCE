@@ -9,24 +9,30 @@
  */
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, Paperclip, Search, Send } from "lucide-react";
+import { ArrowLeft, ArrowRight, Paperclip, Search, Send } from "lucide-react";
 import type { ChatMessage, Conversation } from "@/lib/client-dashboard";
 import ui from "./ui.module.css";
+import type { Locale } from "@/lib/i18n";
+import { getDashText } from "@/lib/dashboard-i18n";
 import styles from "./Messenger.module.css";
 
-function nowTime() {
+function nowTime(am: string, pm: string) {
   const d = new Date();
   const h = d.getHours();
-  return `${((h + 11) % 12) + 1}:${String(d.getMinutes()).padStart(2, "0")} ${h < 12 ? "ص" : "م"}`;
+  return `${((h + 11) % 12) + 1}:${String(d.getMinutes()).padStart(2, "0")} ${h < 12 ? am : pm}`;
 }
 
 type Props = {
   conversations: Conversation[];
   /** The text before the request or project name under the person's name (e.g. "على طلب" or "على مشروع") */
   contextLabel?: string;
+  locale?: Locale;
 };
 
-export default function Messenger({ conversations, contextLabel = "على طلب" }: Props) {
+export default function Messenger({ conversations, contextLabel, locale = "ar" }: Props) {
+  const t = getDashText(locale).messages;
+  const label = contextLabel ?? t.contextLabel;
+  const BackIcon = locale === "en" ? ArrowLeft : ArrowRight; // "back" points against the reading direction
   const [list, setList] = useState(conversations);
   const [activeId, setActiveId] = useState(conversations[0]?.id);
   const [query, setQuery] = useState("");
@@ -36,9 +42,8 @@ export default function Messenger({ conversations, contextLabel = "على طلب
 
   const active = list.find((c) => c.id === activeId);
   const q = query.trim();
-  const filtered = q
-    ? list.filter((c) => c.name.includes(q) || c.messages.some((m) => m.text.includes(q)))
-    : list;
+  const has = (text: string) => text.toLowerCase().includes(q.toLowerCase()); // not case-sensitive (for English)
+  const filtered = q ? list.filter((c) => has(c.name) || c.messages.some((m) => has(m.text))) : list;
 
   // Scroll to the latest message when you open a conversation or send a message.
   // We scroll the messages box only: scrollIntoView would also scroll the whole page
@@ -57,7 +62,7 @@ export default function Messenger({ conversations, contextLabel = "على طلب
     e.preventDefault();
     const text = draft.trim();
     if (!text || !active) return;
-    const msg: ChatMessage = { id: `m${Date.now()}`, from: "me", text, time: nowTime() };
+    const msg: ChatMessage = { id: `m${Date.now()}`, from: "me", text, time: nowTime(t.am, t.pm) };
     setList((l) => l.map((c) => (c.id === active.id ? { ...c, messages: [...c.messages, msg], lastTime: msg.time } : c)));
     setDraft("");
   }
@@ -67,15 +72,15 @@ export default function Messenger({ conversations, contextLabel = "على طلب
   return (
     <div className={`${ui.card} ${styles.box} ${mobileOpen ? styles.showThread : ""}`}>
       {/* Conversation list */}
-      <aside className={styles.sidebar} aria-label="المحادثات">
+      <aside className={styles.sidebar} aria-label={t.list}>
         <label className={styles.search}>
           <Search size={18} aria-hidden />
           <input
             type="search"
-            placeholder="ابحث في الرسائل"
+            placeholder={t.search}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            aria-label="ابحث في الرسائل"
+            aria-label={t.search}
           />
         </label>
 
@@ -97,21 +102,21 @@ export default function Messenger({ conversations, contextLabel = "على طلب
                 </span>
                 <span className={styles.convoMeta}>
                   <span>{c.lastTime}</span>
-                  {c.unread && <span className={styles.unread} aria-label="رسالة غير مقروءة" />}
+                  {c.unread && <span className={styles.unread} aria-label={t.unread} />}
                 </span>
               </button>
             </li>
           ))}
-          {filtered.length === 0 && <li className={styles.noResults}>لا توجد نتائج لـ «{q}»</li>}
+          {filtered.length === 0 && <li className={styles.noResults}>{t.noResults(q)}</li>}
         </ul>
       </aside>
 
       {/* Open conversation */}
       {active && (
-        <section className={styles.thread} aria-label={`محادثة مع ${active.name}`}>
+        <section className={styles.thread} aria-label={t.chatWith(active.name)}>
           <header className={styles.threadHead}>
-            <button type="button" className={styles.back} onClick={() => setMobileOpen(false)} aria-label="العودة إلى المحادثات">
-              <ArrowRight size={20} aria-hidden />
+            <button type="button" className={styles.back} onClick={() => setMobileOpen(false)} aria-label={t.back}>
+              <BackIcon size={20} aria-hidden />
             </button>
             <span className={`${ui.avatar} ${ui.avatarSm} ${active.tone === "orange" ? ui.avatarOrange : ""}`} aria-hidden>
               {active.initial}
@@ -119,7 +124,7 @@ export default function Messenger({ conversations, contextLabel = "على طلب
             <div>
               <p className={styles.threadName}>{active.name}</p>
               <p className={styles.threadReq}>
-                {contextLabel}: {active.requestTitle}
+                {label}: {active.requestTitle}
               </p>
             </div>
           </header>
@@ -134,17 +139,17 @@ export default function Messenger({ conversations, contextLabel = "على طلب
           </div>
 
           <form className={styles.composer} onSubmit={send}>
-            <button type="button" className={styles.attach} aria-label="إرفاق ملف" title="إرفاق ملف">
+            <button type="button" className={styles.attach} aria-label={t.attach} title={t.attach}>
               <Paperclip size={20} aria-hidden />
             </button>
             <input
               className={styles.input}
-              placeholder="اكتب رسالتك..."
+              placeholder={t.placeholder}
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
-              aria-label="اكتب رسالتك"
+              aria-label={t.inputLabel}
             />
-            <button type="submit" className={styles.send} aria-label="إرسال" disabled={!draft.trim()}>
+            <button type="submit" className={styles.send} aria-label={t.send} disabled={!draft.trim()}>
               <Send size={20} aria-hidden />
             </button>
           </form>

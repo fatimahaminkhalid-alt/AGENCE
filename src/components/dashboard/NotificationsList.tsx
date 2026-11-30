@@ -11,6 +11,8 @@ import { CircleCheck, Clock, Inbox, MessageSquare } from "lucide-react";
 import type { AppNotification, NotificationIcon } from "@/lib/client-dashboard";
 import PageHeader from "./PageHeader";
 import ui from "./ui.module.css";
+import type { Locale } from "@/lib/i18n";
+import { getDashText } from "@/lib/dashboard-i18n";
 import styles from "./NotificationsList.module.css";
 
 const icons: Record<NotificationIcon, typeof Inbox> = {
@@ -20,14 +22,12 @@ const icons: Record<NotificationIcon, typeof Inbox> = {
   deadline: Clock,
 };
 
-const groups = [
-  { key: "today", title: "اليوم" },
-  { key: "week", title: "هذا الأسبوع" },
-] as const;
+const groups = ["today", "week"] as const; // the titles are in dashboard-i18n.ts
 
-type Props = { notifications: AppNotification[]; subtitle?: string };
+type Props = { notifications: AppNotification[]; subtitle?: string; locale?: Locale };
 
-export default function NotificationsList({ notifications, subtitle = "آخر المستجدات على طلباتك وعروضك." }: Props) {
+export default function NotificationsList({ notifications, subtitle, locale = "ar" }: Props) {
+  const t = getDashText(locale).notifications;
   const [list, setList] = useState(notifications);
   const unreadCount = list.filter((n) => n.unread).length;
 
@@ -37,16 +37,17 @@ export default function NotificationsList({ notifications, subtitle = "آخر ا
   return (
     <>
       <PageHeader
-        title="الإشعارات"
-        subtitle={subtitle}
+        title={t.title}
+        subtitle={subtitle ?? t.subtitle}
         action={
           <button type="button" className={ui.linkBtn} onClick={markAll} disabled={unreadCount === 0}>
-            تحديد الكل كمقروء
+            {t.markAll}
           </button>
         }
       />
 
-      {groups.map((g) => {
+      {groups.map((key) => {
+        const g = { key, title: t[key] };
         const items = list.filter((n) => n.group === g.key);
         if (items.length === 0) return null;
         return (
@@ -68,7 +69,7 @@ export default function NotificationsList({ notifications, subtitle = "آخر ا
                         <Icon size={20} />
                       </span>
                       <span className={styles.text}>
-                        {n.unread && <span className="sr-only">غير مقروء: </span>}
+                        {n.unread && <span className="sr-only">{t.unread}</span>}
                         {n.text}
                       </span>
                       <span className={styles.time}>

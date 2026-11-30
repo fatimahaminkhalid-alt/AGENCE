@@ -50,7 +50,7 @@
 .dot {
   position: absolute;
   top: 9px;
-  left: 11px;
+  inset-inline-end: 11px; /* the outer corner of the bell (left in RTL, right in English) */
   width: 8px;
   height: 8px;
   border-radius: 50%;

@@ -3,6 +3,8 @@ import { CalendarDays, Inbox, RefreshCw } from "lucide-react";
 import type { ReactNode } from "react";
 import type { ServiceRequest } from "@/lib/requests";
 import StatusChip from "./StatusChip";
+import type { Locale } from "@/lib/i18n";
+import { dashPath, getDashText } from "@/lib/dashboard-i18n";
 import styles from "./RequestCard.module.css";
 
 function Meta({ icon, label, value }: { icon: ReactNode; label: string; value: string }) {
@@ -17,8 +19,9 @@ function Meta({ icon, label, value }: { icon: ReactNode; label: string; value: s
   );
 }
 
-export default function RequestCard({ request }: { request: ServiceRequest }) {
-  const offers = request.offersCount > 0 ? `${request.offersCount} عروض` : "لا توجد عروض";
+export default function RequestCard({ request, locale = "ar" }: { request: ServiceRequest; locale?: Locale }) {
+  const t = getDashText(locale).requestCard;
+  const offers = request.offersCount > 0 ? t.offersCount(request.offersCount) : t.noOffers;
 
   return (
     <article className={styles.card}>
@@ -26,18 +29,18 @@ export default function RequestCard({ request }: { request: ServiceRequest }) {
         <h3 className={styles.title}>{request.title}</h3>
         <div className={styles.sub}>
           <span className={styles.category}>{request.category}</span>
-          <StatusChip status={request.status} />
+          <StatusChip status={request.status} locale={locale} />
         </div>
       </div>
 
       <div className={styles.metas}>
-        <Meta icon={<CalendarDays size={18} />} label="تاريخ النشر" value={request.publishedAt ?? "لم يُنشر بعد"} />
-        <Meta icon={<Inbox size={18} />} label="عدد العروض" value={offers} />
-        <Meta icon={<RefreshCw size={18} />} label="آخر تحديث" value={request.updatedAt} />
+        <Meta icon={<CalendarDays size={18} />} label={t.published} value={request.publishedAt ?? t.notPublished} />
+        <Meta icon={<Inbox size={18} />} label={t.offers} value={offers} />
+        <Meta icon={<RefreshCw size={18} />} label={t.updated} value={request.updatedAt} />
       </div>
 
-      <Link href={`/dashboard/client/requests/${request.id}`} className={styles.button}>
-        عرض التفاصيل
+      <Link href={dashPath(locale, `/dashboard/client/requests/${request.id}`)} className={styles.button}>
+        {t.details}
       </Link>
     </article>
   );

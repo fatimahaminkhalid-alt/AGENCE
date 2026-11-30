@@ -10,16 +10,19 @@ import { useState } from "react";
 import { Bookmark, MapPin } from "lucide-react";
 import type { SavedProvider } from "@/lib/client-dashboard";
 import ui from "./ui.module.css";
+import type { Locale } from "@/lib/i18n";
+import { dashPath, getDashText } from "@/lib/dashboard-i18n";
 import styles from "./SavedProviders.module.css";
 
-export default function SavedProviders({ providers }: { providers: SavedProvider[] }) {
+export default function SavedProviders({ providers, locale = "ar" }: { providers: SavedProvider[]; locale?: Locale }) {
+  const t = getDashText(locale).saved;
   const [list, setList] = useState(providers);
 
   if (list.length === 0) {
     return (
       <div className={`${ui.card} ${styles.empty}`}>
         <Bookmark size={28} aria-hidden />
-        <p>لا يوجد مقدمو خدمات محفوظون بعد. احفظ مقدم الخدمة من ملفه أو من عرضه للرجوع إليه لاحقًا.</p>
+        <p>{t.empty}</p>
       </div>
     );
   }
@@ -32,8 +35,8 @@ export default function SavedProviders({ providers }: { providers: SavedProvider
             type="button"
             className={styles.unsave}
             onClick={() => setList((l) => l.filter((x) => x.id !== p.id))}
-            aria-label={`إزالة ${p.name} من المحفوظين`}
-            title="إزالة من المحفوظين"
+            aria-label={t.remove(p.name)}
+            title={t.removeTitle}
           >
             <Bookmark size={20} fill="currentColor" aria-hidden />
           </button>
@@ -57,8 +60,8 @@ export default function SavedProviders({ providers }: { providers: SavedProvider
             ))}
           </div>
           {/* The provider's profile page isn't in the beneficiary design yet */}
-          <Link href="/dashboard/client/messages" className={`${ui.btn} ${ui.btnOutline} ${ui.btnBlock}`}>
-            عرض الملف
+          <Link href={dashPath(locale, "/dashboard/client/messages")} className={`${ui.btn} ${ui.btnOutline} ${ui.btnBlock}`}>
+            {t.viewProfile}
           </Link>
         </li>
       ))}

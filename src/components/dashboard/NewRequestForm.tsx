@@ -9,7 +9,9 @@
 
 import { useRef, useState, type ChangeEvent, type DragEvent, type FormEvent } from "react";
 import { ChevronDown, FileText, Upload, X } from "lucide-react";
-import { serviceTypes } from "@/lib/client-dashboard";
+import type { Locale } from "@/lib/i18n";
+import { getDashText } from "@/lib/dashboard-i18n";
+import { getClientData } from "@/lib/client-data";
 import ui from "./ui.module.css";
 import styles from "./NewRequestForm.module.css";
 
@@ -27,7 +29,9 @@ const empty: Values = { title: "", service: "", details: "", budget: "", duratio
 const MAX_SIZE = 10 * 1024 * 1024; // 10 MB
 const ACCEPT = "application/pdf,image/*";
 
-export default function NewRequestForm() {
+export default function NewRequestForm({ locale = "ar" }: { locale?: Locale }) {
+  const t = getDashText(locale).newRequest;
+  const { serviceTypes } = getClientData(locale);
   const [values, setValues] = useState<Values>(empty);
   const [files, setFiles] = useState<File[]>([]);
   const [errors, setErrors] = useState<Errors>({});
@@ -50,7 +54,7 @@ export default function NewRequestForm() {
     if (tooBig || wrongType) {
       setErrors((er) => ({
         ...er,
-        files: tooBig ? `الملف «${tooBig.name}» أكبر من 10 ميغابايت.` : "يمكن إرفاق ملفات PDF أو صور فقط.",
+        files: tooBig ? t.errTooBig(tooBig.name) : t.errType,
       }));
       return;
     }
@@ -66,10 +70,10 @@ export default function NewRequestForm() {
 
   function validate(mode: "publish" | "draft"): Errors {
     const e: Errors = {};
-    if (values.title.trim().length < 3) e.title = "يرجى كتابة عنوان للطلب.";
+    if (values.title.trim().length < 3) e.title = t.errTitle;
     if (mode === "publish") {
-      if (!values.service) e.service = "يرجى اختيار نوع الخدمة.";
-      if (values.details.trim().length < 20) e.details = "يرجى وصف المشروع في 20 حرفًا على الأقل.";
+      if (!values.service) e.service = t.errService;
+      if (values.details.trim().length < 20) e.details = t.errDetails;
     }
     return e;
   }
@@ -108,21 +112,19 @@ export default function NewRequestForm() {
     <form ref={formRef} className={`${ui.card} ${styles.form}`} onSubmit={onSubmit} noValidate>
       {done && (
         <p className={`${ui.notice} ${ui.noticeSuccess}`} role="status">
-          {done === "published"
-            ? "تم نشر طلبك. سيصلك إشعار عند وصول أول عرض."
-            : "تم حفظ الطلب كمسودة. يمكنك إكماله ونشره لاحقًا."}
+          {done === "published" ? t.published : t.draftSaved}
         </p>
       )}
 
       <div className={ui.field}>
         <label htmlFor="title" className={ui.label}>
-          عنوان الطلب
+          {t.titleLabel}
         </label>
         <input
           id="title"
           name="title"
           className={fieldClass("title")}
-          placeholder="مثال: فيديو تعريفي لمنتج جديد"
+          placeholder={t.titlePh}
           value={values.title}
           onChange={set("title")}
           aria-invalid={!!errors.title || undefined}
@@ -133,7 +135,7 @@ export default function NewRequestForm() {
 
       <div className={ui.field}>
         <label htmlFor="service" className={ui.label}>
-          نوع الخدمة
+          {t.serviceLabel}
         </label>
         <div className={styles.select}>
           <select
@@ -146,7 +148,7 @@ export default function NewRequestForm() {
             aria-describedby={describedBy("service")}
           >
             <option value="" disabled>
-              اختر الخدمة المطلوبة
+              {t.servicePh}
             </option>
             {serviceTypes.map((s) => (
               <option key={s} value={s}>
@@ -161,14 +163,14 @@ export default function NewRequestForm() {
 
       <div className={ui.field}>
         <label htmlFor="details" className={ui.label}>
-          تفاصيل المشروع
+          {t.detailsLabel}
         </label>
         <textarea
           id="details"
           name="details"
           rows={5}
           className={fieldClass("details")}
-          placeholder="صف مشروعك وأهدافه والجمهور المستهدف"
+          placeholder={t.detailsPh}
           value={values.details}
           onChange={set("details")}
           aria-invalid={!!errors.details || undefined}
@@ -180,27 +182,27 @@ export default function NewRequestForm() {
       <div className={ui.fieldRow}>
         <div className={ui.field}>
           <label htmlFor="budget" className={ui.label}>
-            الميزانية المتوقعة
+            {t.budgetLabel}
           </label>
           <input
             id="budget"
             name="budget"
             inputMode="numeric"
             className={fieldClass("budget")}
-            placeholder="مثال: 10,000 ر.س"
+            placeholder={t.budgetPh}
             value={values.budget}
             onChange={set("budget")}
           />
         </div>
         <div className={ui.field}>
           <label htmlFor="duration" className={ui.label}>
-            مدة التنفيذ
+            {t.durationLabel}
           </label>
           <input
             id="duration"
             name="duration"
             className={fieldClass("duration")}
-            placeholder="مثال: أسبوعان"
+            placeholder={t.durationPh}
             value={values.duration}
             onChange={set("duration")}
           />
@@ -209,7 +211,7 @@ export default function NewRequestForm() {
 
       <div className={ui.field}>
         <label htmlFor="deadline" className={ui.label}>
-          آخر موعد لاستقبال العروض
+          {t.deadlineLabel}
         </label>
         {/* The browser's date field shows mm/dd/yyyy and doesn't accept placeholder text,
             so it starts as a text field showing "اختر التاريخ" and becomes a date picker on click */}
@@ -218,7 +220,7 @@ export default function NewRequestForm() {
           name="deadline"
           type={values.deadline || dateFocused ? "date" : "text"}
           className={fieldClass("deadline")}
-          placeholder="اختر التاريخ"
+          placeholder={t.deadlinePh}
           value={values.deadline}
           onChange={set("deadline")}
           onFocus={(e) => {
@@ -239,7 +241,7 @@ export default function NewRequestForm() {
 
       <div className={ui.field}>
         <span className={ui.label} id="files-label">
-          المرفقات (اختياري)
+          {t.filesLabel}
         </span>
         <div
           className={`${styles.drop} ${dragging ? styles.dragging : ""}`}
@@ -257,10 +259,10 @@ export default function NewRequestForm() {
             onClick={() => fileInput.current?.click()}
             aria-describedby="files-hint"
           >
-            اسحب الملفات هنا أو اختر من جهازك
+            {t.drop}
           </button>
           <p id="files-hint" className={styles.dropHint}>
-            PDF أو صور، حتى 10 ميغابايت
+            {t.dropHint}
           </p>
           <input
             ref={fileInput}
@@ -277,7 +279,7 @@ export default function NewRequestForm() {
         </div>
         {err("files")}
         {files.length > 0 && (
-          <ul className={styles.files} aria-label="الملفات المرفقة">
+          <ul className={styles.files} aria-label={t.attached}>
             {files.map((f, i) => (
               <li key={`${f.name}-${i}`}>
                 <FileText size={18} aria-hidden />
@@ -286,7 +288,7 @@ export default function NewRequestForm() {
                   type="button"
                   className={styles.remove}
                   onClick={() => setFiles((prev) => prev.filter((_, j) => j !== i))}
-                  aria-label={`إزالة ${f.name}`}
+                  aria-label={t.remove(f.name)}
                 >
                   <X size={16} aria-hidden />
                 </button>
@@ -298,10 +300,10 @@ export default function NewRequestForm() {
 
       <div className={styles.actions}>
         <button type="submit" className={`${ui.btn} ${ui.btnPrimary} ${ui.btnLg}`}>
-          نشر الطلب
+          {t.publish}
         </button>
         <button type="button" className={`${ui.btn} ${ui.btnOutline} ${ui.btnLg}`} onClick={() => submit("draft")}>
-          حفظ كمسودة
+          {t.saveDraft}
         </button>
       </div>
     </form>

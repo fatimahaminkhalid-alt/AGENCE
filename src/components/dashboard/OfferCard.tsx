@@ -11,14 +11,18 @@ import { useState } from "react";
 import { Check } from "lucide-react";
 import type { Offer } from "@/lib/client-dashboard";
 import ui from "./ui.module.css";
+import type { Locale } from "@/lib/i18n";
+import { dashPath, getDashText } from "@/lib/dashboard-i18n";
 import styles from "./OfferCard.module.css";
 
 type Props = {
   offer: Offer;
   showRequest?: boolean; // shows the "على طلب: ..." line on the offers page
+  locale?: Locale;
 };
 
-export default function OfferCard({ offer, showRequest = false }: Props) {
+export default function OfferCard({ offer, showRequest = false, locale = "ar" }: Props) {
+  const t = getDashText(locale).offers;
   const [chosen, setChosen] = useState(false);
   const [open, setOpen] = useState(false);
   const detailsId = `offer-details-${offer.id}`;
@@ -39,33 +43,33 @@ export default function OfferCard({ offer, showRequest = false }: Props) {
         </div>
         <div className={styles.price}>
           <p className={styles.amount}>{offer.price}</p>
-          <p className={styles.duration}>مدة التنفيذ: {offer.duration}</p>
+          <p className={styles.duration}>{t.durationLine(offer.duration)}</p>
         </div>
       </div>
 
-      {showRequest && <p className={styles.request}>على طلب: {offer.requestTitle}</p>}
+      {showRequest && <p className={styles.request}>{t.onRequest(offer.requestTitle)}</p>}
       <p className={styles.summary}>{offer.summary}</p>
 
       {open && (
         <dl id={detailsId} className={styles.details}>
           <div>
-            <dt>قيمة العرض</dt>
+            <dt>{t.value}</dt>
             <dd>{offer.price}</dd>
           </div>
           <div>
-            <dt>مدة التنفيذ</dt>
+            <dt>{t.duration}</dt>
             <dd>{offer.duration}</dd>
           </div>
           <div>
-            <dt>نوع مقدم الخدمة</dt>
+            <dt>{t.kind}</dt>
             <dd>{offer.kind}</dd>
           </div>
           <div>
-            <dt>التخصص</dt>
+            <dt>{t.specialty}</dt>
             <dd>{offer.specialty}</dd>
           </div>
-          <Link href="/dashboard/client/messages" className={styles.message}>
-            مراسلة {offer.provider}
+          <Link href={dashPath(locale, "/dashboard/client/messages")} className={styles.message}>
+            {t.message(offer.provider)}
           </Link>
         </dl>
       )}
@@ -78,7 +82,7 @@ export default function OfferCard({ offer, showRequest = false }: Props) {
           aria-pressed={chosen}
         >
           {chosen && <Check size={18} aria-hidden />}
-          {chosen ? "تم اختيار مقدم الخدمة" : "اختيار مقدم الخدمة"}
+          {chosen ? t.chosen : t.choose}
         </button>
         <button
           type="button"
@@ -87,7 +91,7 @@ export default function OfferCard({ offer, showRequest = false }: Props) {
           aria-expanded={open}
           aria-controls={detailsId}
         >
-          {open ? "إخفاء العرض" : "عرض العرض"}
+          {open ? t.hide : t.show}
         </button>
       </div>
     </article>
