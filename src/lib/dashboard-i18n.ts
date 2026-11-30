@@ -11,12 +11,13 @@ import type { RequestStatus } from "./requests";
 
 /** A dashboard link in the page's language: "/dashboard/client" → "/en/dashboard/client" in English */
 export function dashPath(locale: Locale, path: string) {
-  return locale === "en" ? `/en${path}.html` : path;
+  return locale === "en" ? `/en${path}` : path;
 }
 
 const ar = {
   brand: "ايجنس",
   brandHome: "ايجنس — الرئيسية",
+  switchLanguage: "English",
   mainNav: "القائمة الرئيسية",
   accountNav: "الحساب والدعم",
   notificationsLabel: "الإشعارات",
@@ -218,6 +219,7 @@ export type DashText = typeof ar;
 const en: DashText = {
   brand: "AGENCE",
   brandHome: "AGENCE — Home",
+  switchLanguage: "العربية",
   mainNav: "Main menu",
   accountNav: "Account and support",
   notificationsLabel: "Notifications",

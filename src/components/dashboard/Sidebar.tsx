@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Bell, Bookmark, FileText, HelpCircle, Inbox, MessageSquare, SlidersHorizontal,
+  Bell, Bookmark, FileText, HelpCircle, Inbox, Languages, MessageSquare, SlidersHorizontal,
 } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import { dashPath, getDashText } from "@/lib/dashboard-i18n";
@@ -35,6 +35,10 @@ export default function Sidebar({ locale = "ar" }: { locale?: Locale }) {
   const pathname = usePathname();
   const t = getDashText(locale);
   const home = dashPath(locale, "/dashboard/client");
+  const currentPath = pathname.replace(/\/+$/, "") || "/";
+  const switchHref = locale === "en"
+    ? currentPath.replace(/^\/en(?=\/|$)/, "") || "/"
+    : `/en${currentPath === "/" ? "" : currentPath}`;
 
   const renderItem = ({ href: path, key, icon: Icon }: (typeof main)[number] | (typeof bottom)[number]) => {
     const href = dashPath(locale, path);
@@ -65,7 +69,15 @@ export default function Sidebar({ locale = "ar" }: { locale?: Locale }) {
       </nav>
 
       <nav aria-label={t.accountNav} className={styles.bottom}>
-        <ul>{bottom.map(renderItem)}</ul>
+        <ul>
+          {bottom.map(renderItem)}
+          <li>
+            <Link href={switchHref} className={styles.item} aria-label={t.switchLanguage}>
+              <Languages size={20} aria-hidden />
+              <span>{t.switchLanguage}</span>
+            </Link>
+          </li>
+        </ul>
       </nav>
     </aside>
   );
