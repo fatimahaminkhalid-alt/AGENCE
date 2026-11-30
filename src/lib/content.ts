@@ -47,7 +47,7 @@ export const header = {
   homeLabel: "الصفحة الرئيسية",
   brand: "ايجنس",
   // The link to the other language version
-  switchLanguage: { label: "English", href: "/en", lang: "en" },
+  switchLanguage: { label: "English", short: "EN", href: "/en", lang: "en" },
 };
 
 export const hero = {

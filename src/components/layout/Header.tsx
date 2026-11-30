@@ -86,13 +86,27 @@ export function Header({ locale = "ar" }: { locale?: Locale }) {
 
           <div className={styles.actions}>
             {/* Switch language: a normal link (full page load) because each language has its own page direction */}
-            <a href={withBase(t.switchLanguage.href)} className={styles.login} hrefLang={t.switchLanguage.lang} lang={t.switchLanguage.lang}>
+            <a
+              href={withBase(t.switchLanguage.href)}
+              className={styles.lang}
+              hrefLang={t.switchLanguage.lang}
+              lang={t.switchLanguage.lang}
+              aria-label={t.switchLanguage.label}
+              title={t.switchLanguage.label}
+            >
               <Icon name="globe" />
-              {t.switchLanguage.label}
+              {/* In the bar: a short code (EN / ع). In the mobile menu: the full name */}
+              <span className={styles.langShort} aria-hidden>
+                {t.switchLanguage.short}
+              </span>
+              <span className={styles.langFull} aria-hidden>
+                {t.switchLanguage.label}
+              </span>
             </a>
             <Link href={routes.login} className={styles.login} onClick={close}>
               <Icon name="user" />
-              {t.login}
+              {/* On medium screens only the icon shows, and the text stays for screen readers */}
+              <span className={styles.loginText}>{t.login}</span>
             </Link>
             <Button href={routes.registerClient} size="sm">
               {t.registerClient}

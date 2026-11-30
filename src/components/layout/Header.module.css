@@ -41,7 +41,12 @@
 
 .links {
   display: flex;
-  gap: clamp(16px, 2.4vw, 44px);
+  gap: clamp(16px, 2vw, 36px);
+}
+/* No link or button in the bar breaks into two lines */
+.links a,
+.actions > * {
+  white-space: nowrap;
 }
 .links a {
   position: relative;
@@ -67,7 +72,33 @@
 .actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+}
+
+/* Language switch: a small round button with the short code (EN / ع) */
+.lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding-inline: 12px;
+  border: 1px solid rgba(7, 6, 6, 0.15);
+  border-radius: 999px;
+  color: var(--c-ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+}
+.lang :global(.icon) {
+  width: 1.1em;
+  height: 1.1em;
+}
+.lang:hover {
+  border-color: var(--c-primary);
+  color: var(--c-primary);
+}
+.langFull {
+  display: none;
 }
 .login {
   display: inline-flex;
@@ -109,13 +140,35 @@
 .toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
+/* Medium screens: the login shows as an icon only, so the bar stays in one line */
+@media (max-width: 1366px) {
+  .loginText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .login {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-inline-end: 0;
+    border-radius: 50%;
+  }
+  .login:hover {
+    background: rgba(255, 255, 255, 0.6);
+  }
+}
 @media (max-width: 1180px) {
-  .links { gap: 20px; }
-  .login { display: none; }
+  .links { gap: 18px; }
+  .links a { font-size: 1rem; }
 }
 
-/* Mobile menu */
-@media (max-width: 1024px) {
+/* Mobile menu (from 1120px down, so the bar never gets crowded) */
+@media (max-width: 1120px) {
   .bar {
     min-height: 72px;
     border-radius: 18px;
@@ -164,10 +217,28 @@
     border-top: 1px solid var(--c-line);
     padding-top: 20px;
   }
-  .login {
+  .login,
+  .lang {
     display: inline-flex;
     justify-content: center;
+    gap: 0.4em;
+    width: auto;
+    height: auto;
     padding: 8px;
+    border: 0;
+    border-radius: 0;
+  }
+  .loginText {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+  .langShort {
+    display: none;
+  }
+  .langFull {
+    display: inline;
   }
   .actions :global(.btn) {
     min-height: 48px;

@@ -28,7 +28,7 @@ export const header = {
   closeMenu: "Close menu",
   homeLabel: "Home",
   brand: "AGENCE",
-  switchLanguage: { label: "العربية", href: "/", lang: "ar" },
+  switchLanguage: { label: "العربية", short: "ع", href: "/", lang: "ar" },
 };
 
 export const navLinks = [
