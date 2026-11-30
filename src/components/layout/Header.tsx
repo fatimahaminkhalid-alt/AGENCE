@@ -15,8 +15,8 @@ import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
 import styles from "./Header.module.css";
 
-/** A plain <a> doesn't add basePath (/AGENCE) like <Link> does, so we add it here */
-const withBase = (href: string) => `/AGENCE${href === "/" ? "/" : `${href}/`}`;
+/** GitHub Pages serves exported routes as .html files, so the language link must target that file directly. */
+const withBase = (href: string) => `/AGENCE${href === "/" ? "/" : `${href}.html`}`;
 
 export function Header({ locale = "ar" }: { locale?: Locale }) {
   const { navLinks, routes, header: t, locale: l } = getContent(locale);
