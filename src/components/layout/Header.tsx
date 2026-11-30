@@ -9,13 +9,17 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { navLinks, routes } from "@/lib/content";
+import { getContent, type Locale } from "@/lib/i18n";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
 import styles from "./Header.module.css";
 
-export function Header() {
+/** A plain <a> doesn't add basePath (/AGENCE) like <Link> does, so we add it here */
+const withBase = (href: string) => `/AGENCE${href === "/" ? "/" : `${href}/`}`;
+
+export function Header({ locale = "ar" }: { locale?: Locale }) {
+  const { navLinks, routes, header: t, locale: l } = getContent(locale);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("#home");
@@ -55,16 +59,16 @@ export function Header() {
     );
     sections.forEach((s) => observer.observe(s));
     return () => observer.disconnect();
-  }, []);
+  }, [navLinks]);
 
   const close = () => setOpen(false);
 
   return (
     <header ref={headerRef} className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
       <div className={styles.bar} data-header>
-        <Logo />
+        <Logo locale={locale} />
 
-        <nav id="main-nav" className={`${styles.nav} ${open ? styles.open : ""}`} aria-label="القائمة الرئيسية">
+        <nav id="main-nav" className={`${styles.nav} ${open ? styles.open : ""}`} aria-label={t.navLabel}>
           <ul className={styles.links}>
             {navLinks.map((link) => (
               <li key={link.href}>
@@ -81,17 +85,22 @@ export function Header() {
           </ul>
 
           <div className={styles.actions}>
+            {/* Switch language: a normal link (full page load) because each language has its own page direction */}
+            <a href={withBase(t.switchLanguage.href)} className={styles.login} hrefLang={t.switchLanguage.lang} lang={t.switchLanguage.lang}>
+              <Icon name="globe" />
+              {t.switchLanguage.label}
+            </a>
             <Link href={routes.login} className={styles.login} onClick={close}>
               <Icon name="user" />
-              تسجيل الدخول
+              {t.login}
             </Link>
             <Button href={routes.registerClient} size="sm">
-              سجّل كعميل مستفيد
-              <Icon name="arrowLeft" />
+              {t.registerClient}
+              <Icon name={l.arrow} />
             </Button>
             <Button href={routes.registerProvider} variant="accent" size="sm">
-              سجّل كمقدم خدمة
-              <Icon name="arrowLeft" />
+              {t.registerProvider}
+              <Icon name={l.arrow} />
             </Button>
           </div>
         </nav>
@@ -101,7 +110,7 @@ export function Header() {
           className={styles.toggle}
           aria-expanded={open}
           aria-controls="main-nav"
-          aria-label={open ? "إغلاق القائمة" : "فتح القائمة"}
+          aria-label={open ? t.closeMenu : t.openMenu}
           onClick={() => setOpen((v) => !v)}
         >
           <span />

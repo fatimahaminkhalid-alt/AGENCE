@@ -55,6 +55,8 @@ export const metadata: Metadata = {
     siteName: "ايجنس",
     images: [{ url: "/images/hero.webp", width: 1280, height: 720 }],
   },
+  // The page's English version (/en)
+  alternates: { languages: { ar: "/", en: "/en/" } },
 };
 
 export const viewport: Viewport = {

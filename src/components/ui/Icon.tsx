@@ -7,6 +7,13 @@ const paths = {
   arrowLeft: <path d="M19 12H5M11 6l-6 6 6 6" />,
   arrowRight: <path d="M5 12h14M13 6l6 6-6 6" />,
   arrowUpLeft: <path d="M17 17L7 7M7 15V7h8" />,
+  arrowUpRight: <path d="M7 17L17 7M9 7h8v8" />, // for English (left to right)
+  globe: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+    </>
+  ),
   user: (
     <>
       <circle cx="12" cy="8" r="4" />

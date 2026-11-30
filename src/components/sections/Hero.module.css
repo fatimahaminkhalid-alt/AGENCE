@@ -43,6 +43,17 @@
   gap: 28px;
 }
 
+/* English (left to right): the text stays on the left side, over the darker part of the video,
+   so its column becomes the first one instead of the second (large screens only; on small screens it's one column) */
+@media (min-width: 1025px) {
+  :global([dir="ltr"]) .inner {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+  :global([dir="ltr"]) .content {
+    grid-column: 1;
+  }
+}
+
 .title {
   color: var(--c-white);
   font-size: var(--fs-hero);

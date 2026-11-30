@@ -1,22 +1,23 @@
-import { routes, services } from "@/lib/content";
+import { getContent, type Locale } from "@/lib/i18n";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Icon } from "@/components/ui/Icon";
 import { SplitWords } from "@/components/motion/SplitWords";
 import styles from "./Services.module.css";
 
-export function Services() {
+export function Services({ locale = "ar" }: { locale?: Locale }) {
+  const { routes, services, servicesSection: t, locale: l } = getContent(locale);
   return (
     <section id="services" className="section">
       <div className="container">
         <div className={styles.head}>
           <div>
-            <Eyebrow star>مجالات الخدمات</Eyebrow>
+            <Eyebrow star>{t.eyebrow}</Eyebrow>
             <h2 className="title-lg">
-              <SplitWords text="خدمات إعلامية لمختلف احتياجات مشروعك" />
+              <SplitWords text={t.title} />
             </h2>
           </div>
-          <p className={styles.desc} data-reveal>اكتشف مقدمي الخدمات المتخصصين في أربعة مجالات إعلامية رئيسية.</p>
+          <p className={styles.desc} data-reveal>{t.description}</p>
         </div>
 
         {/* One card repeats over the data: adding a service in content.ts adds a card here automatically */}
@@ -34,7 +35,7 @@ export function Services() {
                 {service.items.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
-                <li className={styles.more}>وأكثر</li>
+                <li className={styles.more}>{t.more}</li>
               </ul>
             </article>
           ))}
@@ -42,8 +43,8 @@ export function Services() {
 
         <div data-reveal>
           <Button href={routes.registerClient} shape="pill" magnetic>
-            اطلب الخدمة التي تحتاجها
-            <Icon name="arrowUpLeft" />
+            {t.cta}
+            <Icon name={l.arrowDiagonal} />
           </Button>
         </div>
       </div>

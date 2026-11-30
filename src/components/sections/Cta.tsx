@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { routes } from "@/lib/content";
+import { getContent, type Locale } from "@/lib/i18n";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { MeshBackground } from "@/components/ui/MeshBackground";
 import styles from "./Cta.module.css";
 
-export function Cta() {
+export function Cta({ locale = "ar" }: { locale?: Locale }) {
+  const { routes, cta: t, locale: l } = getContent(locale);
   return (
     <section className="section">
       <div className="container">
@@ -19,20 +20,20 @@ export function Cta() {
           ))}
 
           <h2 className={styles.title} data-reveal>
-            ابدأ مع ايجنس
+            {t.title}
           </h2>
-          <p data-reveal>سواء كنت تبحث عن خدمة إعلامية أو ترغب في تقديم خدماتك، اختر مسارك وابدأ من مكان واحد.</p>
+          <p data-reveal>{t.text}</p>
           <div className={styles.actions} data-reveal>
             <Button href={routes.registerClient} variant="light" shape="pill" className={styles.primary} magnetic>
-              اطلب خدمة إعلامية
-              <Icon name="arrowUpLeft" />
+              {t.primary}
+              <Icon name={l.arrowDiagonal} />
             </Button>
             <Button href={routes.registerProvider} variant="outline-light" shape="pill" magnetic>
-              سجّل كمقدم خدمة
+              {t.secondary}
             </Button>
           </div>
           <p className={styles.login} data-reveal>
-            لديك حساب بالفعل؟ <Link href={routes.login}>تسجيل الدخول</Link>
+            {t.haveAccount} <Link href={routes.login}>{t.login}</Link>
           </p>
         </div>
       </div>

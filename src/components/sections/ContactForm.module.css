@@ -32,6 +32,11 @@
 .field input[dir="ltr"]:placeholder-shown {
   text-align: right;
 }
+/* English: the number and email start from the left like the rest of the fields */
+:global([dir="ltr"]) .field input[type="tel"],
+:global([dir="ltr"]) .field input[dir="ltr"]:placeholder-shown {
+  text-align: left;
+}
 .field textarea {
   min-height: 140px;
   resize: vertical;

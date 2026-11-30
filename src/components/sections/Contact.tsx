@@ -1,4 +1,4 @@
-import { contactInfo, socialLinks } from "@/lib/content";
+import { getContent, type Locale } from "@/lib/i18n";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Icon } from "@/components/ui/Icon";
 import { SplitWords } from "@/components/motion/SplitWords";
@@ -9,17 +9,18 @@ import styles from "./Contact.module.css";
  * This section is a "server component": it renders on the server and sends no JavaScript.
  * Only the form inside it (ContactForm) is a client component, because it needs interaction.
  */
-export function Contact() {
+export function Contact({ locale = "ar" }: { locale?: Locale }) {
+  const { contactInfo, socialLinks, contactSection: t } = getContent(locale);
   return (
     <section id="contact" className="section section--tint">
       <div className={`container ${styles.grid}`}>
         <div>
-          <Eyebrow star>تواصل معنا</Eyebrow>
+          <Eyebrow star>{t.eyebrow}</Eyebrow>
           <h2 className="title-lg">
-            <SplitWords text="كيف يمكننا مساعدتك؟" />
+            <SplitWords text={t.title} />
           </h2>
           <p className={styles.lead} data-reveal>
-            تواصل مع فريق ايجنس للاستفسارات العامة، أو الدعم، أو فرص الشراكة، وسنرد عليك عبر بيانات التواصل التي تسجلها في النموذج.
+            {t.lead}
           </p>
 
           <ul className={styles.list} data-stagger>
@@ -51,7 +52,7 @@ export function Contact() {
                 <Icon name="share" />
               </span>
               <div>
-                <small>منصات التواصل الاجتماعي</small>
+                <small>{t.socialLabel}</small>
                 <div className={styles.socials}>
                   {socialLinks.map((social) => (
                     <span key={social.label} className={styles.social}>
@@ -67,7 +68,7 @@ export function Contact() {
         </div>
 
         <div data-reveal>
-          <ContactForm />
+          <ContactForm locale={locale} />
         </div>
       </div>
     </section>

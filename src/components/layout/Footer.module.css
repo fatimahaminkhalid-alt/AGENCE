@@ -62,13 +62,16 @@
   letter-spacing: 0; /* letter spacing breaks the joining of Arabic letters */
   text-align: center;
   color: var(--c-wordmark);
-  direction: rtl;
   overflow: hidden;
   user-select: none;
 }
 
 .wordmark span {
   display: inline-block;
+}
+/* English: "AGENCE" in Latin letters, slightly tighter like a logo (letter spacing is fine for Latin letters) */
+:global([dir="ltr"]) .wordmark {
+  letter-spacing: -0.02em;
 }
 
 @media (max-width: 1024px) {

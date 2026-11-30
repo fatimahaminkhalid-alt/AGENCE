@@ -246,7 +246,9 @@ function velocityTicker() {
   if (!track) return;
 
   track.style.animation = "none"; // turn off the CSS animation; GSAP takes over
-  const loop = gsap.to(track, { xPercent: 50, ease: "none", duration: 40, repeat: -1 });
+  // Arabic moves right, English moves left (each with its reading direction)
+  const side = getComputedStyle(track).direction === "ltr" ? -1 : 1;
+  const loop = gsap.to(track, { xPercent: 50 * side, ease: "none", duration: 40, repeat: -1 });
   loop.totalTime(loop.duration() * 50); // start from the "middle" so it can run in reverse
 
   let direction = 1;

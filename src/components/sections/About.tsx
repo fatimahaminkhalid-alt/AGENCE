@@ -1,9 +1,10 @@
-import { about } from "@/lib/content";
+import { getContent, type Locale } from "@/lib/i18n";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SplitWords } from "@/components/motion/SplitWords";
 import styles from "./About.module.css";
 
-export function About() {
+export function About({ locale = "ar" }: { locale?: Locale }) {
+  const { about } = getContent(locale);
   return (
     <section id="about" className="section section--tint">
       <div className={`container ${styles.grid}`}>

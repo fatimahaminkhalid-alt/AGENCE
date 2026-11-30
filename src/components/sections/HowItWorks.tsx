@@ -1,17 +1,18 @@
-import { paths } from "@/lib/content";
+import { getContent, type Locale } from "@/lib/i18n";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Icon } from "@/components/ui/Icon";
 import { SplitWords } from "@/components/motion/SplitWords";
 import styles from "./HowItWorks.module.css";
 
-export function HowItWorks() {
+export function HowItWorks({ locale = "ar" }: { locale?: Locale }) {
+  const { paths, howSection: t, locale: l } = getContent(locale);
   return (
     <section id="how" className="section section--tint">
       <div className="container">
-        <Eyebrow star>كيف تعمل ايجنس؟</Eyebrow>
+        <Eyebrow star>{t.eyebrow}</Eyebrow>
         <h2 className={`title-lg ${styles.heading}`}>
-          <SplitWords text="اختر مسارك وابدأ بخطوات واضحة" />
+          <SplitWords text={t.title} />
         </h2>
 
         <div className={styles.grid} data-stagger>
@@ -34,7 +35,7 @@ export function HowItWorks() {
 
                 <Button href={path.cta.href} variant={blue ? "light" : "primary"} shape="pill" className={styles.cta}>
                   {path.cta.label}
-                  <Icon name="arrowUpLeft" />
+                  <Icon name={l.arrowDiagonal} />
                 </Button>
               </article>
             );

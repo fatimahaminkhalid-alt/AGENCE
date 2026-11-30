@@ -8,18 +8,21 @@
 import { useRef, useState, type ChangeEvent, type FocusEvent, type FormEvent } from "react";
 import {
   emptyContact,
-  inquiryTypes,
+  getInquiryTypes,
   validateContact,
   validateField,
   type ContactData,
   type ContactErrors,
 } from "@/lib/contact";
+import { getContent, type Locale } from "@/lib/i18n";
 import { Icon } from "@/components/ui/Icon";
 import styles from "./ContactForm.module.css";
 
 type Status = "idle" | "sending" | "success" | "error";
 
-export function ContactForm() {
+export function ContactForm({ locale = "ar" }: { locale?: Locale }) {
+  const t = getContent(locale).contactForm;
+  const inquiryTypes = getInquiryTypes(locale);
   const [values, setValues] = useState<ContactData>(emptyContact);
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<Status>("idle");
@@ -30,20 +33,20 @@ export function ContactForm() {
     const name = e.target.name as keyof ContactData;
     const value = e.target.value;
     setValues((v) => ({ ...v, [name]: value }));
-    if (errors[name]) setErrors((err) => ({ ...err, [name]: validateField(name, value) || undefined }));
+    if (errors[name]) setErrors((err) => ({ ...err, [name]: validateField(name, value, locale) || undefined }));
   }
 
   // On leaving a filled field: check it
   function handleBlur(e: FocusEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) {
     const name = e.target.name as keyof ContactData;
-    if (e.target.value.trim()) setErrors((err) => ({ ...err, [name]: validateField(name, e.target.value) || undefined }));
+    if (e.target.value.trim()) setErrors((err) => ({ ...err, [name]: validateField(name, e.target.value, locale) || undefined }));
   }
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("idle");
 
-    const found = validateContact(values);
+    const found = validateContact(values, locale);
     setErrors(found);
     const firstError = Object.keys(found)[0];
     if (firstError) {
@@ -92,40 +95,40 @@ export function ContactForm() {
       {status === "success" && (
         <div className={`${styles.alert} ${styles.success}`} role="status">
           <Icon name="checkCircle" />
-          تم استلام رسالتك بنجاح. سيتواصل معك فريق ايجنس عبر بيانات التواصل المسجلة.
+          {t.success}
         </div>
       )}
       {status === "error" && (
         <div className={`${styles.alert} ${styles.failure}`} role="alert">
           <Icon name="alertCircle" />
-          تعذّر إرسال رسالتك. تحقق من البيانات وحاول مرة أخرى.
+          {t.failure}
         </div>
       )}
 
       <div className={wrap("fullName")}>
-        <label htmlFor="fullName">الاسم الكامل</label>
-        <input type="text" autoComplete="name" placeholder="اكتب اسمك الكامل" {...field("fullName")} />
+        <label htmlFor="fullName">{t.fullName.label}</label>
+        <input type="text" autoComplete="name" placeholder={t.fullName.placeholder} {...field("fullName")} />
         {errorText("fullName")}
       </div>
 
       <div className={wrap("email")}>
-        <label htmlFor="email">البريد الإلكتروني</label>
-        <input type="email" autoComplete="email" dir="ltr" placeholder="أدخل بريدك الإلكتروني" {...field("email")} />
+        <label htmlFor="email">{t.email.label}</label>
+        <input type="email" autoComplete="email" dir="ltr" placeholder={t.email.placeholder} {...field("email")} />
         {errorText("email")}
       </div>
 
       <div className={wrap("phone")}>
-        <label htmlFor="phone">رقم الجوال</label>
-        <input type="tel" autoComplete="tel" inputMode="tel" placeholder="أدخل رقم الجوال" {...field("phone")} />
+        <label htmlFor="phone">{t.phone.label}</label>
+        <input type="tel" autoComplete="tel" inputMode="tel" placeholder={t.phone.placeholder} {...field("phone")} />
         {errorText("phone")}
       </div>
 
       <div className={wrap("inquiryType")}>
-        <label htmlFor="inquiryType">نوع الاستفسار</label>
+        <label htmlFor="inquiryType">{t.inquiryType.label}</label>
         <div className={styles.select}>
           <select {...field("inquiryType")} className={values.inquiryType ? undefined : styles.placeholder}>
             <option value="" disabled>
-              اختر نوع الاستفسار
+              {t.inquiryType.placeholder}
             </option>
             {inquiryTypes.map((t) => (
               <option key={t.value} value={t.value}>
@@ -138,14 +141,14 @@ export function ContactForm() {
       </div>
 
       <div className={wrap("subject")}>
-        <label htmlFor="subject">عنوان الرسالة</label>
-        <input type="text" placeholder="اكتب عنوانًا مختصرًا لاستفسارك" {...field("subject")} />
+        <label htmlFor="subject">{t.subject.label}</label>
+        <input type="text" placeholder={t.subject.placeholder} {...field("subject")} />
         {errorText("subject")}
       </div>
 
       <div className={wrap("message")}>
-        <label htmlFor="message">تفاصيل الرسالة</label>
-        <textarea rows={5} placeholder="اكتب تفاصيل استفسارك هنا" {...field("message")} />
+        <label htmlFor="message">{t.message.label}</label>
+        <textarea rows={5} placeholder={t.message.placeholder} {...field("message")} />
         {errorText("message")}
       </div>
 
@@ -158,7 +161,7 @@ export function ContactForm() {
         disabled={status === "sending"}
         aria-busy={status === "sending"}
       >
-        {status === "sending" ? "جارٍ الإرسال…" : "إرسال الرسالة"}
+        {status === "sending" ? t.sending : t.submit}
       </button>
     </form>
   );

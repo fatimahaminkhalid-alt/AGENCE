@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { audiences } from "@/lib/content";
+import { getContent, type Locale } from "@/lib/i18n";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Icon } from "@/components/ui/Icon";
 import styles from "./Audiences.module.css";
 
-export function Audiences() {
+export function Audiences({ locale = "ar" }: { locale?: Locale }) {
+  const { audiences, locale: l } = getContent(locale);
   return (
     <section className="section">
       <div className={`container ${styles.grid}`}>
@@ -29,7 +30,7 @@ export function Audiences() {
               <p className={styles.text}>{item.text}</p>
               <Link href={item.link.href} className="text-link">
                 {item.link.label}
-                <Icon name="arrowUpLeft" />
+                <Icon name={l.arrowDiagonal} />
               </Link>
             </div>
           </article>

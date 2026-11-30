@@ -28,6 +28,7 @@ const groups: { title: string; links: PageLink[] }[] = [
     title: "الصفحة الرئيسية",
     links: [
       { href: routes.home, label: "الرئيسية" },
+      { href: "/en", label: "الرئيسية", note: "English" },
       { href: "/#services", label: "قسم الخدمات" },
       { href: "/#how", label: "قسم كيف تعمل المنصة" },
       { href: "/#contact", label: "قسم تواصل معنا" },

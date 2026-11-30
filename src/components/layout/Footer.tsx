@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { footerColumns } from "@/lib/content";
+import { getContent, type Locale } from "@/lib/i18n";
 import { Logo } from "@/components/ui/Logo";
 import styles from "./Footer.module.css";
 
-export function Footer() {
+export function Footer({ locale = "ar" }: { locale?: Locale }) {
+  const { footer, footerColumns } = getContent(locale);
   const year = new Date().getFullYear();
 
   return (
@@ -11,8 +12,8 @@ export function Footer() {
       <div className="container">
         <div className={styles.grid} data-stagger>
           <div className={styles.about}>
-            <Logo size="lg" />
-            <p>ايجنس منصة سعودية تربط المستفيدين من الخدمات الإعلامية بالوكالات والمستقلين المتخصصين.</p>
+            <Logo size="lg" locale={locale} />
+            <p>{footer.about}</p>
           </div>
 
           {footerColumns.map((col) => (
@@ -29,11 +30,11 @@ export function Footer() {
           ))}
         </div>
 
-        <p className={styles.copy}>جميع الحقوق محفوظة لـ ايجنس © {year}</p>
+        <p className={styles.copy}>{footer.rights.replace("{year}", String(year))}</p>
       </div>
 
       <div className={styles.wordmark} aria-hidden="true" data-wordmark>
-        <span>أيجنس</span>
+        <span>{footer.wordmark}</span>
       </div>
     </footer>
   );

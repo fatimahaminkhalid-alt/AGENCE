@@ -1,10 +1,13 @@
-import { hero, routes } from "@/lib/content";
+import { getContent, type Locale } from "@/lib/i18n";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { SplitWords } from "@/components/motion/SplitWords";
 import styles from "./Hero.module.css";
 
-export function Hero() {
+type Props = { locale?: Locale };
+
+export function Hero({ locale = "ar" }: Props) {
+  const { hero, routes, locale: l } = getContent(locale);
   return (
     <section id="home" className={styles.hero} data-hero>
       <video
@@ -30,11 +33,11 @@ export function Hero() {
           </p>
           <div className={styles.actions} data-hero-item>
             <Button href={routes.registerClient} size="lg" magnetic>
-              ابدأ مشروعك الآن
-              <Icon name="arrowLeft" />
+              {hero.primary}
+              <Icon name={l.arrow} />
             </Button>
             <Button href="#how" variant="light" size="lg" magnetic>
-              شاهد كيف تعمل المنصة
+              {hero.secondary}
               <Icon name="play" className="icon--accent" />
             </Button>
           </div>

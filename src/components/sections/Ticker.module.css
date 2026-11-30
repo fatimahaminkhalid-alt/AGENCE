@@ -43,6 +43,16 @@
   }
 }
 
+/* English: moves left, matching LTR reading */
+:global([dir="ltr"]) .track {
+  animation-name: ticker-ltr;
+}
+@keyframes ticker-ltr {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .track {
     animation: none;

@@ -1,5 +1,5 @@
 /**
- * All the page text in one place.
+ * All the Arabic page text in one place. (The English text is in content.en.ts, with the same names.)
  * To change a word or add a service, edit here only; the components read from this file.
  * Later this data can come from a database or a CMS without changing the components.
  */
@@ -26,10 +26,38 @@ export const navLinks = [
   { href: "#contact", label: "تواصل معنا" },
 ];
 
+/* Language and direction, and the arrow direction for this language (in Arabic the "forward" arrow points left) */
+export type LocaleInfo = { lang: string; dir: "rtl" | "ltr"; arrow: IconName; arrowDiagonal: IconName };
+
+export const locale: LocaleInfo = {
+  lang: "ar",
+  dir: "rtl",
+  arrow: "arrowLeft",
+  arrowDiagonal: "arrowUpLeft",
+};
+
+/* The header text */
+export const header = {
+  navLabel: "القائمة الرئيسية",
+  login: "تسجيل الدخول",
+  registerClient: "سجّل كعميل مستفيد",
+  registerProvider: "سجّل كمقدم خدمة",
+  openMenu: "فتح القائمة",
+  closeMenu: "إغلاق القائمة",
+  homeLabel: "الصفحة الرئيسية",
+  brand: "ايجنس",
+  // The link to the other language version
+  switchLanguage: { label: "English", href: "/en", lang: "en" },
+};
+
 export const hero = {
   title: "كل ما يحتاجه مشروعك الإعلامي في مكان واحد",
   text: "ايجنس منصة سعودية تربط المستفيدين من الخدمات الإعلامية بالوكالات والمستقلين المتخصصين. أنشئ طلبك، استقبل العروض، وقارن بينها لاختيار مقدم الخدمة المناسب لمشروعك.",
+  primary: "ابدأ مشروعك الآن",
+  secondary: "شاهد كيف تعمل المنصة",
 };
+
+export const tickerLabel: string = "مجالات الخدمات";
 
 export const tickerItems = [
   "الإنتاج",
@@ -49,6 +77,14 @@ export const about = {
     "أضف تفاصيل مشروعك، استقبل عروض مقدمي الخدمات المهتمين، وقارن بين الخبرات والخيارات قبل اتخاذ قرارك.",
     "كما تتيح المنصة لمقدمي الخدمات مساحة مهنية لعرض خبراتهم وأعمالهم والوصول إلى مشروعات وفرص جديدة.",
   ],
+};
+
+export const servicesSection = {
+  eyebrow: "مجالات الخدمات",
+  title: "خدمات إعلامية لمختلف احتياجات مشروعك",
+  description: "اكتشف مقدمي الخدمات المتخصصين في أربعة مجالات إعلامية رئيسية.",
+  more: "وأكثر",
+  cta: "اطلب الخدمة التي تحتاجها",
 };
 
 export type Service = { title: string; icon: IconName; items: string[] };
@@ -75,6 +111,11 @@ export const services: Service[] = [
     items: ["إنتاج الفيديو", "التصوير الفوتوغرافي", "البودكاست", "الموشن جرافيك", "الإنتاج الصوتي"],
   },
 ];
+
+export const howSection = {
+  eyebrow: "كيف تعمل ايجنس؟",
+  title: "اختر مسارك وابدأ بخطوات واضحة",
+};
 
 export type Path = {
   badge: string;
@@ -126,6 +167,36 @@ export const audiences = [
   },
 ];
 
+export const contactSection = {
+  eyebrow: "تواصل معنا",
+  title: "كيف يمكننا مساعدتك؟",
+  lead: "تواصل مع فريق ايجنس للاستفسارات العامة، أو الدعم، أو فرص الشراكة، وسنرد عليك عبر بيانات التواصل التي تسجلها في النموذج.",
+  socialLabel: "منصات التواصل الاجتماعي",
+};
+
+/* The contact form text (the error messages are in lib/contact.ts) */
+export const contactForm = {
+  fullName: { label: "الاسم الكامل", placeholder: "اكتب اسمك الكامل" },
+  email: { label: "البريد الإلكتروني", placeholder: "أدخل بريدك الإلكتروني" },
+  phone: { label: "رقم الجوال", placeholder: "أدخل رقم الجوال" },
+  inquiryType: { label: "نوع الاستفسار", placeholder: "اختر نوع الاستفسار" },
+  subject: { label: "عنوان الرسالة", placeholder: "اكتب عنوانًا مختصرًا لاستفسارك" },
+  message: { label: "تفاصيل الرسالة", placeholder: "اكتب تفاصيل استفسارك هنا" },
+  success: "تم استلام رسالتك بنجاح. سيتواصل معك فريق ايجنس عبر بيانات التواصل المسجلة.",
+  failure: "تعذّر إرسال رسالتك. تحقق من البيانات وحاول مرة أخرى.",
+  sending: "جارٍ الإرسال…",
+  submit: "إرسال الرسالة",
+};
+
+export const cta = {
+  title: "ابدأ مع ايجنس",
+  text: "سواء كنت تبحث عن خدمة إعلامية أو ترغب في تقديم خدماتك، اختر مسارك وابدأ من مكان واحد.",
+  primary: "اطلب خدمة إعلامية",
+  secondary: "سجّل كمقدم خدمة",
+  haveAccount: "لديك حساب بالفعل؟",
+  login: "تسجيل الدخول",
+};
+
 export const contactInfo: { icon: IconName; label: string; value: string }[] = [
   { icon: "mail", label: "البريد الإلكتروني", value: "support@agence.sa" },
   { icon: "phone", label: "رقم التواصل", value: "+966 50 704 2183" },
@@ -138,6 +209,12 @@ export const socialLinks = [
   { label: "TikTok", href: "https://www.tiktok.com/@agence.app" },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/agenceksa/home/" },
 ];
+
+export const footer = {
+  about: "ايجنس منصة سعودية تربط المستفيدين من الخدمات الإعلامية بالوكالات والمستقلين المتخصصين.",
+  rights: "جميع الحقوق محفوظة لـ ايجنس © {year}", // {year} is replaced with the current year
+  wordmark: "أيجنس", // the large word at the bottom
+};
 
 export const footerColumns = [
   {

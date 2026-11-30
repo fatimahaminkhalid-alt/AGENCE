@@ -1,0 +1,215 @@
+/**
+ * All the English page text, with the same names as content.ts (the Arabic text).
+ * i18n.ts checks that this file has every name the Arabic file has, so a missing piece shows up as a TypeScript error.
+ *
+ * Links: the account and legal pages don't have an English version yet, so their links still open the Arabic pages.
+ * When we build them, change the paths here to /en/login, /en/register/client ... and so on.
+ */
+
+import { routes } from "./content";
+import type { LocaleInfo, Path, Service } from "./content";
+import type { IconName } from "@/components/ui/Icon";
+
+export { routes };
+
+export const locale: LocaleInfo = {
+  lang: "en",
+  dir: "ltr",
+  arrow: "arrowRight",
+  arrowDiagonal: "arrowUpRight",
+};
+
+export const header = {
+  navLabel: "Main menu",
+  login: "Log in",
+  registerClient: "Sign up as a client",
+  registerProvider: "Join as a provider",
+  openMenu: "Open menu",
+  closeMenu: "Close menu",
+  homeLabel: "Home",
+  brand: "AGENCE",
+  switchLanguage: { label: "العربية", href: "/", lang: "ar" },
+};
+
+export const navLinks = [
+  { href: "#home", label: "Home" },
+  { href: "#services", label: "Services" },
+  { href: "#how", label: "How it works" },
+  { href: "#contact", label: "Contact us" },
+];
+
+export const hero = {
+  title: "Everything your media project needs, in one place",
+  text: "AGENCE is a Saudi platform that connects people who need media services with specialized agencies and freelancers. Post your request, receive offers, and compare them to choose the right provider for your project.",
+  primary: "Start your project",
+  secondary: "See how it works",
+};
+
+export const tickerLabel: string = "Service areas";
+
+export const tickerItems = [
+  "Production",
+  "Marketing",
+  "Public relations",
+  "Consulting",
+  "Video production",
+  "Campaign management",
+  "Reputation management",
+];
+
+export const about = {
+  eyebrow: "About AGENCE",
+  title: "We match your needs with the right expertise",
+  paragraphs: [
+    "AGENCE gives you direct access to agencies and freelancers who specialize in media services, without searching across many sources and channels.",
+    "Add your project details, receive offers from interested providers, and compare their experience and options before you decide.",
+    "The platform also gives service providers a professional space to showcase their expertise and work, and to reach new projects and opportunities.",
+  ],
+};
+
+export const servicesSection = {
+  eyebrow: "Service areas",
+  title: "Media services for every need of your project",
+  description: "Discover specialized providers across four core media fields.",
+  more: "And more",
+  cta: "Request the service you need",
+};
+
+export const services: Service[] = [
+  {
+    title: "Marketing",
+    icon: "megaphone",
+    items: ["Marketing strategy", "Campaign management", "Social media management", "Content creation", "Digital advertising"],
+  },
+  {
+    title: "PR & Communications",
+    icon: "newspaper",
+    items: ["Media relations", "Corporate communications", "Media campaigns", "Reputation management", "Press releases"],
+  },
+  {
+    title: "Media Consulting",
+    icon: "bulb",
+    items: ["Media strategy", "Needs analysis", "Message development", "Media performance evaluation"],
+  },
+  {
+    title: "Production",
+    icon: "clapper",
+    items: ["Video production", "Photography", "Podcasts", "Motion graphics", "Audio production"],
+  },
+];
+
+export const howSection = {
+  eyebrow: "How does AGENCE work?",
+  title: "Choose your path and start with clear steps",
+};
+
+export const paths: Path[] = [
+  {
+    badge: "Path one",
+    title: "For clients",
+    variant: "blue",
+    steps: [
+      { title: "Create your request", text: "Choose the service you need, and add your project details, goals, and budget." },
+      { title: "Receive offers", text: "Get offers from agencies and freelancers interested in delivering your project." },
+      { title: "Compare and choose", text: "Review the offers and experience, and choose the provider that fits your needs and budget." },
+    ],
+    cta: { label: "Create your request now", href: routes.registerClient },
+  },
+  {
+    badge: "Path two",
+    title: "For service providers",
+    variant: "white",
+    steps: [
+      { title: "Build your profile", text: "Add a short bio, list your services, and showcase samples of your past work." },
+      { title: "Discover opportunities", text: "Browse service requests and projects that match your expertise." },
+      { title: "Submit your offer", text: "Send offers on the right projects and start reaching new clients." },
+    ],
+    cta: { label: "Join as a provider", href: routes.registerProvider },
+  },
+];
+
+export const audiences = [
+  {
+    image: { src: "/AGENCE/images/تحديث المستفيد.png", alt: "Illustration of clients using the AGENCE platform" },
+    eyebrow: "For clients",
+    title: "Stop searching across multiple places",
+    text: "When your project needs a media service, AGENCE helps you start your search in one place. Create a request that explains what you need, receive offers from agencies and freelancers interested in your project, then compare your options and choose what suits you.",
+    link: { label: "Request a media service", href: routes.registerClient },
+  },
+  {
+    image: { src: "/AGENCE/images/تحديث مقدم الخدمة.png", alt: "Illustration of service providers on the AGENCE platform" },
+    eyebrow: "For service providers",
+    title: "Turn your expertise into new opportunities",
+    text: "Whether you're a freelancer or part of an agency specializing in media services, AGENCE gives you a space to showcase your services, expertise, and past work. Build your professional profile, discover projects that match your specialty, and submit offers to reach new clients.",
+    link: { label: "Start as a provider", href: routes.registerProvider },
+  },
+];
+
+export const contactSection = {
+  eyebrow: "Contact us",
+  title: "How can we help you?",
+  lead: "Reach out to the AGENCE team for general inquiries, support, or partnership opportunities, and we'll get back to you using the contact details you enter in the form.",
+  socialLabel: "Social media",
+};
+
+export const contactForm = {
+  fullName: { label: "Full name", placeholder: "Enter your full name" },
+  email: { label: "Email", placeholder: "Enter your email address" },
+  phone: { label: "Mobile number", placeholder: "Enter your mobile number" },
+  inquiryType: { label: "Inquiry type", placeholder: "Select an inquiry type" },
+  subject: { label: "Subject", placeholder: "Write a short subject for your inquiry" },
+  message: { label: "Message", placeholder: "Write the details of your inquiry here" },
+  success: "We've received your message. The AGENCE team will contact you using the details you provided.",
+  failure: "We couldn't send your message. Check your details and try again.",
+  sending: "Sending…",
+  submit: "Send message",
+};
+
+export const cta = {
+  title: "Get started with AGENCE",
+  text: "Whether you're looking for a media service or want to offer your services, choose your path and start in one place.",
+  primary: "Request a media service",
+  secondary: "Join as a provider",
+  haveAccount: "Already have an account?",
+  login: "Log in",
+};
+
+export const contactInfo: { icon: IconName; label: string; value: string }[] = [
+  { icon: "mail", label: "Email", value: "support@agence.sa" },
+  { icon: "phone", label: "Phone", value: "+966 50 704 2183" },
+];
+
+export { socialLinks } from "./content";
+
+export const footer = {
+  about: "AGENCE is a Saudi platform that connects people who need media services with specialized agencies and freelancers.",
+  rights: "© {year} AGENCE. All rights reserved.",
+  wordmark: "AGENCE",
+};
+
+export const footerColumns = [
+  {
+    title: "Platform",
+    links: [
+      { href: "#home", label: "Home" },
+      { href: "#services", label: "Services" },
+      { href: "#how", label: "How it works" },
+      { href: "#contact", label: "Contact us" },
+    ],
+  },
+  {
+    title: "Account",
+    links: [
+      { href: routes.login, label: "Log in" },
+      { href: routes.registerClient, label: "Create a client account" },
+      { href: routes.registerProvider, label: "Join as a provider" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { href: routes.privacy, label: "Privacy policy" },
+      { href: routes.terms, label: "Terms & conditions" },
+    ],
+  },
+];
