@@ -6,7 +6,20 @@
 
 import type { IconName } from "@/components/ui/Icon";
 
-export const routes = {
+export type Routes = {
+  home: string;
+  login: string;
+  register: string;
+  forgotPassword: string;
+  registerClient: string;
+  registerProvider: string;
+  dashboardClient: string;
+  dashboardProvider: string;
+  privacy: string;
+  terms: string;
+};
+
+export const routes: Routes = {
   home: "/",
   login: "/login",
   register: "/register",

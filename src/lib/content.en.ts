@@ -2,15 +2,24 @@
  * All the English page text, with the same names as content.ts (the Arabic text).
  * i18n.ts checks that this file has every name the Arabic file has, so a missing piece shows up as a TypeScript error.
  *
- * Links: the account and legal pages don't have an English version yet, so their links still open the Arabic pages.
- * When we build them, change the paths here to /en/login, /en/register/client ... and so on.
+ * English links stay under /en so the language is preserved as visitors navigate.
  */
 
-import { routes } from "./content";
 import type { LocaleInfo, Path, Service } from "./content";
 import type { IconName } from "@/components/ui/Icon";
 
-export { routes };
+export const routes = {
+  home: "/en",
+  login: "/en/login",
+  register: "/en/register",
+  forgotPassword: "/en/forgot-password",
+  registerClient: "/en/register/client",
+  registerProvider: "/en/register/provider",
+  dashboardClient: "/en/dashboard/client",
+  dashboardProvider: "/en/dashboard/provider",
+  privacy: "/en/privacy",
+  terms: "/en/terms",
+} as const;
 
 export const locale: LocaleInfo = {
   lang: "en",

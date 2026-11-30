@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import { routes } from "@/lib/content";
 import { postJson } from "@/lib/api";
 import { validateForgot } from "@/lib/auth-validation";
 import { Field } from "@/components/forms/Field";
 import { FormAlert } from "@/components/forms/FormAlert";
 import { Icon } from "@/components/ui/Icon";
 import styles from "./auth.module.css";
+import { getContent, type Locale } from "@/lib/i18n";
 
 /**
  * Password recovery. Its states as in the design:
@@ -18,14 +18,16 @@ import styles from "./auth.module.css";
 
 type Status = "idle" | "sending" | "sent" | "notFound" | "failed";
 
-export function ForgotPasswordForm() {
+export function ForgotPasswordForm({ locale = "ar" }: { locale?: Locale }) {
+  const isEnglish = locale === "en";
+  const { routes } = getContent(locale);
   const [identifier, setIdentifier] = useState("");
   const [error, setError] = useState<string>();
   const [status, setStatus] = useState<Status>("idle");
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    const found = validateForgot({ identifier });
+    const found = validateForgot({ identifier }, locale);
     setError(found.identifier);
     if (found.identifier) {
       setStatus("idle");
@@ -39,26 +41,26 @@ export function ForgotPasswordForm() {
 
   return (
     <>
-      <h1 className={styles.heading}>استعادة كلمة المرور</h1>
-      <p className={styles.sub}>أدخل بريدك الإلكتروني أو رقم جوالك، وسنرسل إليك تعليمات استعادة كلمة المرور.</p>
+      <h1 className={styles.heading}>{isEnglish ? "Reset your password" : "استعادة كلمة المرور"}</h1>
+      <p className={styles.sub}>{isEnglish ? "Enter your email address or mobile number, and we'll send you instructions to reset your password." : "أدخل بريدك الإلكتروني أو رقم جوالك، وسنرسل إليك تعليمات استعادة كلمة المرور."}</p>
 
       <form className={styles.form} onSubmit={handleSubmit} noValidate>
         {status === "notFound" && (
-          <FormAlert type="error">لم نتمكن من العثور على حساب بهذه البيانات. تحقق منها وحاول مرة أخرى.</FormAlert>
+          <FormAlert type="error">{isEnglish ? "We couldn't find an account with those details. Check them and try again." : "لم نتمكن من العثور على حساب بهذه البيانات. تحقق منها وحاول مرة أخرى."}</FormAlert>
         )}
-        {status === "failed" && <FormAlert type="error">تعذّر إرسال التعليمات. حاول مرة أخرى.</FormAlert>}
-        {status === "sent" && <FormAlert type="success">تم إرسال تعليمات استعادة كلمة المرور.</FormAlert>}
+        {status === "failed" && <FormAlert type="error">{isEnglish ? "Unable to send instructions. Please try again." : "تعذّر إرسال التعليمات. حاول مرة أخرى."}</FormAlert>}
+        {status === "sent" && <FormAlert type="success">{isEnglish ? "Password reset instructions have been sent." : "تم إرسال تعليمات استعادة كلمة المرور."}</FormAlert>}
 
         <Field
-          label="البريد الإلكتروني أو رقم الجوال"
+          label={isEnglish ? "Email address or mobile number" : "البريد الإلكتروني أو رقم الجوال"}
           name="identifier"
           type="text"
           autoComplete="username"
-          placeholder="أدخل بريدك الإلكتروني أو رقم جوالك"
+          placeholder={isEnglish ? "Enter your email or mobile number" : "أدخل بريدك الإلكتروني أو رقم جوالك"}
           value={identifier}
           onChange={(e) => {
             setIdentifier(e.target.value);
-            if (error) setError(validateForgot({ identifier: e.target.value }).identifier);
+            if (error) setError(validateForgot({ identifier: e.target.value }, locale).identifier);
             if (status === "notFound") setStatus("idle");
           }}
           error={error}
@@ -71,12 +73,12 @@ export function ForgotPasswordForm() {
           disabled={status === "sending"}
           aria-busy={status === "sending"}
         >
-          {status === "sending" ? "جارٍ الإرسال…" : "إرسال التعليمات"}
+          {status === "sending" ? (isEnglish ? "Sending…" : "جارٍ الإرسال…") : isEnglish ? "Send instructions" : "إرسال التعليمات"}
         </button>
 
         <Link href={routes.login} className={styles.backLink}>
-          <Icon name="arrowRight" />
-          العودة إلى تسجيل الدخول
+          <Icon name={isEnglish ? "arrowLeft" : "arrowRight"} />
+          {isEnglish ? "Back to sign in" : "العودة إلى تسجيل الدخول"}
         </Link>
       </form>
     </>

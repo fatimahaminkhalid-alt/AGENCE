@@ -10,6 +10,7 @@
 import { useState } from "react";
 import { FormAlert } from "@/components/forms/FormAlert";
 import styles from "./auth.module.css";
+import type { Locale } from "@/lib/i18n";
 
 function GoogleIcon() {
   return (
@@ -33,25 +34,26 @@ function AppleIcon() {
   );
 }
 
-export function SocialButtons() {
+export function SocialButtons({ locale = "ar" }: { locale?: Locale }) {
+  const isEnglish = locale === "en";
   const [notice, setNotice] = useState<string | null>(null);
 
   return (
     <>
       <div className={styles.social}>
-        <button type="button" className={styles.socialBtn} onClick={() => setNotice("جوجل")}>
+        <button type="button" className={styles.socialBtn} onClick={() => setNotice(isEnglish ? "Google" : "جوجل")}>
           <GoogleIcon />
-          المتابعة باستخدام جوجل
+          {isEnglish ? "Continue with Google" : "المتابعة باستخدام جوجل"}
         </button>
-        <button type="button" className={`${styles.socialBtn} ${styles.apple}`} onClick={() => setNotice("آبل")}>
+        <button type="button" className={`${styles.socialBtn} ${styles.apple}`} onClick={() => setNotice(isEnglish ? "Apple" : "آبل")}>
           <AppleIcon />
-          المتابعة باستخدام آبل
+          {isEnglish ? "Continue with Apple" : "المتابعة باستخدام آبل"}
         </button>
       </div>
 
-      {notice && <FormAlert type="info">الدخول باستخدام {notice} سيتوفر قريبًا. استخدم البريد الإلكتروني حاليًا.</FormAlert>}
+      {notice && <FormAlert type="info">{isEnglish ? `Sign-in with ${notice} will be available soon. Use email for now.` : `الدخول باستخدام ${notice} سيتوفر قريبًا. استخدم البريد الإلكتروني حاليًا.`}</FormAlert>}
 
-      <p className={styles.divider}>أو بالبريد الإلكتروني</p>
+      <p className={styles.divider}>{isEnglish ? "Or continue with email" : "أو بالبريد الإلكتروني"}</p>
     </>
   );
 }
