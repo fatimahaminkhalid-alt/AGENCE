@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Bell, Briefcase, Folder, HelpCircle, ImageIcon, Languages, MessageSquare,
@@ -29,6 +28,9 @@ const bottom = [
   { href: "/dashboard/provider/support", key: "support", icon: HelpCircle },
 ] as const;
 
+// GitHub Pages is static-only; use full-page links instead of requesting unavailable RSC payloads.
+const withBasePath = (href: string) => `/AGENCE${href}`;
+
 /** Is the link active? "الفرص المتاحة" also stays active in the opportunities list and the opportunity details */
 function isActive(pathname: string, href: string, home: string) {
   const path = pathname.replace(/\/$/, "") || "/"; // trailingSlash in next.config adds "/" at the end
@@ -52,23 +54,23 @@ export default function ProviderSidebar({ locale = "ar" }: { locale?: Locale }) 
     const active = isActive(pathname, href, home);
     return (
       <li key={href}>
-        <Link
-          href={href}
+        <a
+          href={withBasePath(href)}
           aria-current={active ? "page" : undefined}
           className={`${styles.item} ${active ? styles.active : ""}`}
         >
           <Icon size={20} aria-hidden />
           <span>{labels[key]}</span>
-        </Link>
+        </a>
       </li>
     );
   };
 
   return (
     <aside className={styles.sidebar}>
-      <Link href={locale === "en" ? "/en" : "/"} className={styles.logo} aria-label={t.brandHome}>
+      <a href={withBasePath(locale === "en" ? "/en" : "/")} className={styles.logo} aria-label={t.brandHome}>
         <Image src="/AGENCE/images/logo.webp" alt={t.brand} width={48} height={72} priority />
-      </Link>
+      </a>
 
       <nav aria-label={t.mainNav} className={styles.nav}>
         <ul>{main.map(renderItem)}</ul>
@@ -78,10 +80,10 @@ export default function ProviderSidebar({ locale = "ar" }: { locale?: Locale }) 
         <ul>
           {bottom.map(renderItem)}
           <li>
-            <Link href={switchHref} className={styles.item} aria-label={t.switchLanguage}>
+            <a href={withBasePath(switchHref)} className={styles.item} aria-label={t.switchLanguage}>
               <Languages size={20} aria-hidden />
               <span>{t.switchLanguage}</span>
-            </Link>
+            </a>
           </li>
         </ul>
       </nav>
