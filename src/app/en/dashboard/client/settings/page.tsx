@@ -1,7 +1,7 @@
-import { ClientSupportView } from "@/components/dashboard/ClientViews";
+import { ClientSettingsView } from "@/components/dashboard/ClientViews";
 
-export const metadata = { title: "Support | AGENCE" };
+export const metadata = { title: "Account settings | AGENCE" };
 
-export default function ClientSupportPage() {
-  return <ClientSupportView locale="en" />;
+export default function ClientSettingsPage() {
+  return <ClientSettingsView locale="en" />;
 }
