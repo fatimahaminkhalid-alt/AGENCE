@@ -15,8 +15,8 @@ import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
 import styles from "./Header.module.css";
 
-/** GitHub Pages exports routes as directories with index.html when trailingSlash is enabled. */
-const withBase = (href: string) => `/AGENCE${href === "/" ? "/" : `${href}/`}`;
+/** GitHub Pages serves the exported language page as an .html file. */
+const withBase = (href: string) => `/AGENCE${href === "/" ? "/" : `${href}.html`}`;
 
 export function Header({ locale = "ar" }: { locale?: Locale }) {
   const { navLinks, routes, header: t, locale: l } = getContent(locale);
