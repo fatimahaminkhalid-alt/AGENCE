@@ -9,15 +9,18 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { X } from "lucide-react";
 import ui from "./ui.module.css";
+import type { Locale } from "@/lib/i18n";
+import { getProviderText } from "@/lib/provider-i18n";
 
 type Props = {
   open: boolean;
   onClose: () => void;
   title: string;
   children: ReactNode;
+  locale?: Locale;
 };
 
-export default function Modal({ open, onClose, title, children }: Props) {
+export default function Modal({ open, onClose, title, children, locale = "ar" }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -43,7 +46,7 @@ export default function Modal({ open, onClose, title, children }: Props) {
             <h2 id="modal-title" className={ui.cardTitle}>
               {title}
             </h2>
-            <button type="button" className={ui.dialogClose} onClick={onClose} aria-label="إغلاق">
+            <button type="button" className={ui.dialogClose} onClick={onClose} aria-label={getProviderText(locale).close}>
               <X size={20} aria-hidden />
             </button>
           </div>

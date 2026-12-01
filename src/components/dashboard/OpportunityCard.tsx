@@ -3,6 +3,9 @@ import { Clock, Flag, Wallet } from "lucide-react";
 import type { ReactNode } from "react";
 import type { Opportunity } from "@/lib/opportunities";
 import ui from "./ui.module.css";
+import type { Locale } from "@/lib/i18n";
+import { dashPath } from "@/lib/dashboard-i18n";
+import { getProviderText } from "@/lib/provider-i18n";
 import styles from "./OpportunityCard.module.css";
 
 function Meta({ icon, label, value }: { icon: ReactNode; label: string; value: string }) {
@@ -20,7 +23,8 @@ function Meta({ icon, label, value }: { icon: ReactNode; label: string; value: s
 }
 
 /** Opportunity card (dashboard home and the opportunities page) */
-export default function OpportunityCard({ opportunity }: { opportunity: Opportunity }) {
+export default function OpportunityCard({ opportunity, locale = "ar" }: { opportunity: Opportunity; locale?: Locale }) {
+  const t = getProviderText(locale).card;
   return (
     <article className={styles.card}>
       <div className={styles.top}>
@@ -32,18 +36,18 @@ export default function OpportunityCard({ opportunity }: { opportunity: Opportun
       <p className={styles.desc}>{opportunity.description}</p>
 
       <div className={styles.metas}>
-        <Meta icon={<Wallet size={18} />} label="الميزانية" value={opportunity.budget} />
-        <Meta icon={<Clock size={18} />} label="مدة التنفيذ" value={opportunity.duration} />
-        <Meta icon={<Flag size={18} />} label="آخر موعد للعرض" value={opportunity.deadline} />
+        <Meta icon={<Wallet size={18} />} label={t.budget} value={opportunity.budget} />
+        <Meta icon={<Clock size={18} />} label={t.duration} value={opportunity.duration} />
+        <Meta icon={<Flag size={18} />} label={t.deadline} value={opportunity.deadline} />
       </div>
 
       <div className={styles.footer}>
         <Link
-          href={`/dashboard/provider/opportunities/${opportunity.id}`}
+          href={dashPath(locale, `/dashboard/provider/opportunities/${opportunity.id}`)}
           className={`${ui.btn} ${ui.btnOutline}`}
-          aria-label={`عرض تفاصيل ${opportunity.title}`}
+          aria-label={t.detailsOf(opportunity.title)}
         >
-          عرض التفاصيل
+          {t.details}
         </Link>
       </div>
     </article>

@@ -14,9 +14,13 @@ import { UserCheck } from "lucide-react";
 import type { Opportunity } from "@/lib/opportunities";
 import OpportunityCard from "./OpportunityCard";
 import ui from "./ui.module.css";
+import type { Locale } from "@/lib/i18n";
+import { dashPath } from "@/lib/dashboard-i18n";
+import { getProviderText } from "@/lib/provider-i18n";
 import styles from "./ProviderHomeFeed.module.css";
 
-export default function ProviderHomeFeed({ opportunities }: { opportunities: Opportunity[] }) {
+export default function ProviderHomeFeed({ opportunities, locale = "ar" }: { opportunities: Opportunity[]; locale?: Locale }) {
+  const t = getProviderText(locale).home;
   const forceEmpty = useSearchParams().get("empty") === "1";
   const list = forceEmpty ? [] : opportunities;
   const profileComplete = false; // later: from the provider's profile data
@@ -24,10 +28,10 @@ export default function ProviderHomeFeed({ opportunities }: { opportunities: Opp
   if (list.length === 0) {
     return (
       <section className={`${ui.card} ${styles.empty}`}>
-        <h2 className={styles.emptyTitle}>فرصتك الأولى بانتظارك</h2>
-        <p className={styles.emptyText}>استكشف طلبات الخدمات التي تناسب تخصصك، وقدّم عرضك للمشروعات المناسبة.</p>
-        <Link href="/dashboard/provider/opportunities" className={`${ui.btn} ${ui.btnPrimary}`}>
-          استكشف الفرص
+        <h2 className={styles.emptyTitle}>{t.emptyTitle}</h2>
+        <p className={styles.emptyText}>{t.emptyText}</p>
+        <Link href={dashPath(locale, "/dashboard/provider/opportunities")} className={`${ui.btn} ${ui.btnPrimary}`}>
+          {t.explore}
         </Link>
       </section>
     );
@@ -42,12 +46,12 @@ export default function ProviderHomeFeed({ opportunities }: { opportunities: Opp
           </span>
           <div className={styles.bannerText}>
             <h2 id="complete-profile" className={styles.bannerTitle}>
-              أكمل ملفك المهني
+              {t.bannerTitle}
             </h2>
-            <p className={styles.bannerSub}>أضف خدماتك وخبراتك ونماذج أعمالك ليتمكن المستفيدون من معرفة ما تقدمه.</p>
+            <p className={styles.bannerSub}>{t.bannerSub}</p>
           </div>
-          <Link href="/dashboard/provider/profile" className={`${ui.btn} ${ui.btnOutline} ${ui.btnLg} ${styles.bannerBtn}`}>
-            أكمل ملفك
+          <Link href={dashPath(locale, "/dashboard/provider/profile")} className={`${ui.btn} ${ui.btnOutline} ${ui.btnLg} ${styles.bannerBtn}`}>
+            {t.bannerCta}
           </Link>
         </section>
       )}
@@ -55,13 +59,13 @@ export default function ProviderHomeFeed({ opportunities }: { opportunities: Opp
       <section aria-labelledby="opportunities" className={styles.section}>
         <div className={ui.sectionHeader}>
           <h2 id="opportunities" className={ui.sectionTitle}>
-            الفرص المتاحة
+            {t.opportunities}
           </h2>
-          <span className={ui.count}>{list.length} فرص</span>
+          <span className={ui.count}>{t.count(list.length)}</span>
         </div>
         <div className={styles.grid}>
           {list.map((o) => (
-            <OpportunityCard key={o.id} opportunity={o} />
+            <OpportunityCard key={o.id} opportunity={o} locale={locale} />
           ))}
         </div>
       </section>

@@ -9,7 +9,9 @@
 import { useState, type FormEvent } from "react";
 import { Briefcase, Camera, CirclePlay, PenLine, Video } from "lucide-react";
 import type { Service, ServiceIcon } from "@/lib/provider-dashboard";
-import { serviceTypes } from "@/lib/client-dashboard";
+import type { Locale } from "@/lib/i18n";
+import { getClientData } from "@/lib/client-data";
+import { getProviderText } from "@/lib/provider-i18n";
 import PageHeader from "./PageHeader";
 import Modal from "./Modal";
 import ui from "./ui.module.css";
@@ -25,10 +27,11 @@ const icons: Record<ServiceIcon, typeof Camera> = {
 
 /** The card icon from the service type */
 function iconFor(title: string): ServiceIcon {
-  if (title.includes("التصوير")) return "camera";
-  if (title.includes("الفيديو")) return "video";
-  if (title.includes("الموشن")) return "motion";
-  if (title.includes("كتابة") || title.includes("المحتوى")) return "pen";
+  const t = title.toLowerCase();
+  if (t.includes("التصوير") || t.includes("photo")) return "camera";
+  if (t.includes("الفيديو") || t.includes("video")) return "video";
+  if (t.includes("الموشن") || t.includes("motion")) return "motion";
+  if (t.includes("كتابة") || t.includes("المحتوى") || t.includes("writ") || t.includes("content")) return "pen";
   return "other";
 }
 
@@ -36,14 +39,16 @@ const blank = { title: "", description: "", startingPrice: "", duration: "", act
 type Draft = typeof blank;
 type Errors = Partial<Record<keyof Draft, string>>;
 
-export default function ServicesManager({ services }: { services: Service[] }) {
+export default function ServicesManager({ services, locale = "ar" }: { services: Service[]; locale?: Locale }) {
+  const t = getProviderText(locale).services;
+  const { serviceTypes } = getClientData(locale);
   const [list, setList] = useState(services);
   const [editing, setEditing] = useState<string | "new" | null>(null);
   const [draft, setDraft] = useState<Draft>(blank);
   const [errors, setErrors] = useState<Errors>({});
 
   // The service types not yet added, plus the type being edited, and "كتابة المحتوى" which is in the design
-  const types = Array.from(new Set([...serviceTypes, "كتابة المحتوى", ...list.map((s) => s.title)]));
+  const types = Array.from(new Set([...serviceTypes, ...services.map((s) => s.title), ...list.map((s) => s.title)]));
 
   function openNew() {
     setDraft(blank);
@@ -60,11 +65,11 @@ export default function ServicesManager({ services }: { services: Service[] }) {
   function save(e: FormEvent) {
     e.preventDefault();
     const er: Errors = {};
-    if (!draft.title) er.title = "يرجى اختيار نوع الخدمة.";
-    else if (list.some((s) => s.title === draft.title && s.id !== editing)) er.title = "هذه الخدمة مضافة بالفعل.";
-    if (draft.description.trim().length < 10) er.description = "يرجى كتابة وصف قصير للخدمة.";
-    if (!/^[\d,٠-٩٬]+$/.test(draft.startingPrice.trim())) er.startingPrice = "يرجى إدخال السعر بالأرقام، مثل 3,000.";
-    if (!draft.duration.trim()) er.duration = "يرجى إدخال مدة التنفيذ.";
+    if (!draft.title) er.title = t.errType;
+    else if (list.some((s) => s.title === draft.title && s.id !== editing)) er.title = t.errDuplicate;
+    if (draft.description.trim().length < 10) er.description = t.errDescription;
+    if (!/^[\d,٠-٩٬]+$/.test(draft.startingPrice.trim())) er.startingPrice = t.errPrice;
+    if (!draft.duration.trim()) er.duration = t.errDuration;
     setErrors(er);
     if (Object.keys(er).length) return;
 
@@ -94,11 +99,11 @@ export default function ServicesManager({ services }: { services: Service[] }) {
   return (
     <>
       <PageHeader
-        title="خدماتي"
-        subtitle="الخدمات التي تقدمها وتظهر في ملفك للمستفيدين."
+        title={t.title}
+        subtitle={t.subtitle}
         action={
           <button type="button" className={`${ui.btn} ${ui.btnPrimary}`} onClick={openNew}>
-            أضف خدمة
+            {t.add}
           </button>
         }
       />
@@ -112,36 +117,36 @@ export default function ServicesManager({ services }: { services: Service[] }) {
                 <span className={styles.icon} aria-hidden>
                   <Icon size={22} />
                 </span>
-                <span className={`${ui.pill} ${s.active ? ui.pillGreen : ui.pillGrey}`}>{s.active ? "مفعّلة" : "متوقفة"}</span>
+                <span className={`${ui.pill} ${s.active ? ui.pillGreen : ui.pillGrey}`}>{s.active ? t.active : t.paused}</span>
               </div>
               <h2 className={styles.title}>{s.title}</h2>
               <p className={styles.desc}>{s.description}</p>
               <div className={styles.foot}>
                 <dl className={styles.tiles}>
                   <div className={ui.tile}>
-                    <dt className={ui.tileLabel}>تبدأ من</dt>
-                    <dd className={ui.tileValue}>{s.startingPrice} ر.س</dd>
+                    <dt className={ui.tileLabel}>{t.from}</dt>
+                    <dd className={ui.tileValue}>{t.price(s.startingPrice)}</dd>
                   </div>
                   <div className={ui.tile}>
-                    <dt className={ui.tileLabel}>مدة التنفيذ</dt>
+                    <dt className={ui.tileLabel}>{t.duration}</dt>
                     <dd className={ui.tileValue}>{s.duration}</dd>
                   </div>
                 </dl>
-                <button type="button" className={ui.linkBtn} onClick={() => openEdit(s)} aria-label={`تعديل ${s.title}`}>
-                  تعديل
+                <button type="button" className={ui.linkBtn} onClick={() => openEdit(s)} aria-label={t.editOf(s.title)}>
+                  {t.edit}
                 </button>
               </div>
             </li>
           );
         })}
       </ul>
-      {list.length === 0 && <div className={`${ui.card} ${ui.emptyNote}`}>لم تضف أي خدمة بعد. اضغط «أضف خدمة» للبدء.</div>}
+      {list.length === 0 && <div className={`${ui.card} ${ui.emptyNote}`}>{t.empty}</div>}
 
-      <Modal open={editing !== null} onClose={() => setEditing(null)} title={editing === "new" ? "أضف خدمة" : "تعديل الخدمة"}>
+      <Modal open={editing !== null} onClose={() => setEditing(null)} title={editing === "new" ? t.add : t.dialogEdit} locale={locale}>
         <form className={styles.form} onSubmit={save} noValidate>
           <div className={ui.field}>
             <label htmlFor="svc-title" className={ui.label}>
-              نوع الخدمة
+              {t.type}
             </label>
             <select
               id="svc-title"
@@ -151,7 +156,7 @@ export default function ServicesManager({ services }: { services: Service[] }) {
               {...aria("title")}
             >
               <option value="" disabled>
-                اختر نوع الخدمة
+                {t.typePh}
               </option>
               {types.map((t) => (
                 <option key={t} value={t}>
@@ -164,12 +169,12 @@ export default function ServicesManager({ services }: { services: Service[] }) {
 
           <div className={ui.field}>
             <label htmlFor="svc-description" className={ui.label}>
-              وصف الخدمة
+              {t.description}
             </label>
             <textarea
               id="svc-description"
               className={`${ui.input} ${styles.textarea} ${errors.description ? ui.inputError : ""}`}
-              placeholder="ماذا تشمل الخدمة؟"
+              placeholder={t.descriptionPh}
               value={draft.description}
               onChange={(e) => setDraft({ ...draft, description: e.target.value })}
               {...aria("description")}
@@ -180,13 +185,13 @@ export default function ServicesManager({ services }: { services: Service[] }) {
           <div className={ui.fieldRow}>
             <div className={ui.field}>
               <label htmlFor="svc-startingPrice" className={ui.label}>
-                تبدأ من (ر.س)
+                {t.priceLabel}
               </label>
               <input
                 id="svc-startingPrice"
                 inputMode="numeric"
                 className={`${ui.input} ${errors.startingPrice ? ui.inputError : ""}`}
-                placeholder="مثال: 3,000"
+                placeholder={t.pricePh}
                 value={draft.startingPrice}
                 onChange={(e) => setDraft({ ...draft, startingPrice: e.target.value })}
                 {...aria("startingPrice")}
@@ -195,12 +200,12 @@ export default function ServicesManager({ services }: { services: Service[] }) {
             </div>
             <div className={ui.field}>
               <label htmlFor="svc-duration" className={ui.label}>
-                مدة التنفيذ
+                {t.duration}
               </label>
               <input
                 id="svc-duration"
                 className={`${ui.input} ${errors.duration ? ui.inputError : ""}`}
-                placeholder="مثال: من 5 أيام"
+                placeholder={t.durationPh}
                 value={draft.duration}
                 onChange={(e) => setDraft({ ...draft, duration: e.target.value })}
                 {...aria("duration")}
@@ -211,20 +216,20 @@ export default function ServicesManager({ services }: { services: Service[] }) {
 
           <label className={styles.check}>
             <input type="checkbox" checked={draft.active} onChange={(e) => setDraft({ ...draft, active: e.target.checked })} />
-            الخدمة مفعّلة وتظهر للمستفيدين
+            {t.activeCheck}
           </label>
 
           <div className={`${ui.dialogActions} ${styles.actions}`}>
             {editing !== "new" && (
               <button type="button" className={styles.delete} onClick={remove}>
-                حذف الخدمة
+                {t.delete}
               </button>
             )}
             <button type="button" className={`${ui.btn} ${ui.btnOutline}`} onClick={() => setEditing(null)}>
-              إلغاء
+              {t.cancel}
             </button>
             <button type="submit" className={`${ui.btn} ${ui.btnPrimary}`}>
-              حفظ
+              {t.save}
             </button>
           </div>
         </form>

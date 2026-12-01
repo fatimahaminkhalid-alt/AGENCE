@@ -10,14 +10,18 @@
 import { useState, type FormEvent } from "react";
 import { Plus, X } from "lucide-react";
 import type { provider as ProviderData } from "@/lib/provider-dashboard";
-import { serviceTypes } from "@/lib/client-dashboard";
+import type { Locale } from "@/lib/i18n";
+import { getClientData } from "@/lib/client-data";
+import { getProviderText } from "@/lib/provider-i18n";
 import PageHeader from "./PageHeader";
 import ui from "./ui.module.css";
 import styles from "./ProfileEditor.module.css";
 
 type Errors = Partial<Record<"name" | "city" | "website" | "bio", string>>;
 
-export default function ProfileEditor({ profile }: { profile: typeof ProviderData }) {
+export default function ProfileEditor({ profile, locale = "ar" }: { profile: typeof ProviderData; locale?: Locale }) {
+  const t = getProviderText(locale).profile;
+  const { serviceTypes } = getClientData(locale);
   const [v, setV] = useState({
     name: profile.name,
     kind: profile.kind,
@@ -35,14 +39,14 @@ export default function ProfileEditor({ profile }: { profile: typeof ProviderDat
   const checks = [v.name.trim(), v.city.trim(), v.website.trim(), v.bio.trim(), specialties.length > 0];
   const percent = Math.round((checks.filter(Boolean).length / checks.length) * 100);
 
-  const available = serviceTypes.filter((t) => !specialties.includes(t));
+  const available = serviceTypes.filter((s) => !specialties.includes(s));
 
   function submit(e: FormEvent) {
     e.preventDefault();
     const er: Errors = {};
-    if (v.name.trim().length < 2) er.name = "يرجى إدخال الاسم الظاهر.";
-    if (!v.city.trim()) er.city = "يرجى إدخال المدينة.";
-    if (v.website && !/^(https?:\/\/)?[\w-]+(\.[\w-]+)+(\/\S*)?$/i.test(v.website.trim())) er.website = "يرجى إدخال رابط صحيح، مثل example.com";
+    if (v.name.trim().length < 2) er.name = t.errName;
+    if (!v.city.trim()) er.city = t.errCity;
+    if (v.website && !/^(https?:\/\/)?[\w-]+(\.[\w-]+)+(\/\S*)?$/i.test(v.website.trim())) er.website = t.errWebsite;
     setErrors(er);
     if (Object.keys(er).length === 0) {
       setSaved(true);
@@ -76,23 +80,23 @@ export default function ProfileEditor({ profile }: { profile: typeof ProviderDat
   return (
     <>
       <PageHeader
-        title="الملف المهني"
-        subtitle="هذا ما يراه المستفيدون عنك، احرص على أن يكون مكتملًا."
+        title={t.title}
+        subtitle={t.subtitle}
         action={
           <button type="button" className={`${ui.btn} ${ui.btnOutline}`} onClick={() => setPreviewNote(true)}>
-            معاينة الملف العام
+            {t.preview}
           </button>
         }
       />
       {previewNote && (
         <p className={`${ui.notice} ${styles.previewNote}`} role="status">
-          صفحة الملف العام كما يراها المستفيدون ستُضاف لاحقًا.
+          {t.previewNote}
         </p>
       )}
 
       <form className={styles.stack} onSubmit={submit} noValidate>
         {/* Profile card + completion */}
-        <section className={`${ui.card} ${styles.card}`} aria-label="ملخص الملف">
+        <section className={`${ui.card} ${styles.card}`} aria-label={t.summary}>
           <div className={styles.identity}>
             <span className={`${ui.avatar} ${ui.avatarLg}`} aria-hidden>
               {v.name.trim().charAt(0) || profile.initial}
@@ -107,7 +111,7 @@ export default function ProfileEditor({ profile }: { profile: typeof ProviderDat
 
           <div className={styles.completion}>
             <div className={styles.completionHead}>
-              <span id="completion-label">اكتمال الملف المهني</span>
+              <span id="completion-label">{t.completion}</span>
               <span className={styles.percent}>{percent}%</span>
             </div>
             <div
@@ -121,7 +125,7 @@ export default function ProfileEditor({ profile }: { profile: typeof ProviderDat
               <div className={`${ui.progressFill} ${ui.progressOrange}`} style={{ width: `${percent}%` }} />
             </div>
             <p className={styles.completionHint}>
-              {percent < 100 ? "أضف خدماتك ونماذج أعمالك لتظهر بشكل أفضل للمستفيدين." : "ملفك مكتمل، أحسنت!"}
+              {percent < 100 ? t.hintIncomplete : t.hintDone}
             </p>
           </div>
         </section>
@@ -129,30 +133,33 @@ export default function ProfileEditor({ profile }: { profile: typeof ProviderDat
         {/* Basic information */}
         <section className={`${ui.card} ${styles.card}`} aria-labelledby="basic-title">
           <h2 id="basic-title" className={styles.cardTitle}>
-            المعلومات الأساسية
+            {t.basic}
           </h2>
           <div className={ui.fieldRow}>
-            {field("name", "الاسم الظاهر", "خالد العتيبي", { autoComplete: "name" })}
+            {field("name", t.name, profile.name, { autoComplete: "name" })}
             <div className={ui.field}>
               <label htmlFor="pf-kind" className={ui.label}>
-                نوع الحساب
+                {t.kind}
               </label>
               <select id="pf-kind" className={ui.input} value={v.kind} onChange={(e) => setV({ ...v, kind: e.target.value })}>
-                <option value="مستقل">مستقل</option>
-                <option value="وكالة">وكالة</option>
+                {t.kinds.map((k) => (
+                  <option key={k} value={k}>
+                    {k}
+                  </option>
+                ))}
               </select>
             </div>
-            {field("city", "المدينة", "الرياض", { autoComplete: "address-level2" })}
-            {field("website", "الموقع الإلكتروني (اختياري)", "example.com", { dir: "ltr", inputMode: "url", autoComplete: "url" })}
+            {field("city", t.city, profile.city, { autoComplete: "address-level2" })}
+            {field("website", t.website, "example.com", { dir: "ltr", inputMode: "url", autoComplete: "url" })}
           </div>
           <div className={ui.field}>
             <label htmlFor="pf-bio" className={ui.label}>
-              النبذة التعريفية
+              {t.bio}
             </label>
             <textarea
               id="pf-bio"
               className={ui.input}
-              placeholder="عرّف بنفسك وبخبراتك في المجال الإعلامي"
+              placeholder={t.bioPh}
               value={v.bio}
               onChange={(e) => setV({ ...v, bio: e.target.value })}
             />
@@ -162,7 +169,7 @@ export default function ProfileEditor({ profile }: { profile: typeof ProviderDat
         {/* Specialties */}
         <section className={`${ui.card} ${styles.card}`} aria-labelledby="spec-title">
           <h2 id="spec-title" className={styles.cardTitle}>
-            التخصصات
+            {t.specialties}
           </h2>
           <ul className={styles.tags}>
             {specialties.map((s) => (
@@ -172,7 +179,7 @@ export default function ProfileEditor({ profile }: { profile: typeof ProviderDat
                   type="button"
                   className={styles.tagRemove}
                   onClick={() => setSpecialties((l) => l.filter((x) => x !== s))}
-                  aria-label={`حذف ${s}`}
+                  aria-label={t.removeSpecialty(s)}
                 >
                   <X size={14} aria-hidden />
                 </button>
@@ -184,7 +191,7 @@ export default function ProfileEditor({ profile }: { profile: typeof ProviderDat
                   className={styles.picker}
                   autoFocus
                   defaultValue=""
-                  aria-label="اختر تخصصًا"
+                  aria-label={t.pickSpecialty}
                   onChange={(e) => {
                     if (e.target.value) setSpecialties((l) => [...l, e.target.value]);
                     setPicking(false);
@@ -192,7 +199,7 @@ export default function ProfileEditor({ profile }: { profile: typeof ProviderDat
                   onBlur={() => setPicking(false)}
                 >
                   <option value="" disabled>
-                    اختر تخصصًا
+                    {t.pickSpecialty}
                   </option>
                   {available.map((t) => (
                     <option key={t} value={t}>
@@ -203,7 +210,7 @@ export default function ProfileEditor({ profile }: { profile: typeof ProviderDat
               ) : (
                 <button type="button" className={styles.addTag} onClick={() => setPicking(true)} disabled={available.length === 0}>
                   <Plus size={16} aria-hidden />
-                  أضف تخصصًا
+                  {t.addSpecialty}
                 </button>
               )}
             </li>
@@ -213,11 +220,11 @@ export default function ProfileEditor({ profile }: { profile: typeof ProviderDat
         <div className={styles.footer}>
           {saved && (
             <span className={styles.saved} role="status">
-              تم حفظ التغييرات.
+              {t.saved}
             </span>
           )}
           <button type="submit" className={`${ui.btn} ${ui.btnPrimary}`}>
-            حفظ التغييرات
+            {t.save}
           </button>
         </div>
       </form>

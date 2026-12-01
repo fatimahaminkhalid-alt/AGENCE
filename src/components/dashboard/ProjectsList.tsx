@@ -8,7 +8,10 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { projectStatusLabels, type Project, type ProjectStatus } from "@/lib/provider-dashboard";
+import type { Project, ProjectStatus } from "@/lib/provider-dashboard";
+import type { Locale } from "@/lib/i18n";
+import { dashPath } from "@/lib/dashboard-i18n";
+import { getProviderText } from "@/lib/provider-i18n";
 import Modal from "./Modal";
 import ui from "./ui.module.css";
 import styles from "./ProjectsList.module.css";
@@ -29,7 +32,8 @@ const percentTone: Record<ProjectStatus, string> = {
   completed: styles.percentGreen,
 };
 
-export default function ProjectsList({ projects }: { projects: Project[] }) {
+export default function ProjectsList({ projects, locale = "ar" }: { projects: Project[]; locale?: Locale }) {
+  const t = getProviderText(locale).projects;
   const [list, setList] = useState(projects);
   const [tab, setTab] = useState<"current" | "completed">("current");
   const [delivering, setDelivering] = useState<Project | null>(null);
@@ -50,13 +54,13 @@ export default function ProjectsList({ projects }: { projects: Project[] }) {
   }
 
   const tabs = [
-    { key: "current" as const, label: `الحالية (${current.length})` },
-    { key: "completed" as const, label: `المكتملة (${completed.length})` },
+    { key: "current" as const, label: t.current(current.length) },
+    { key: "completed" as const, label: t.completed(completed.length) },
   ];
 
   return (
     <div className={styles.wrap}>
-      <div className={ui.chips} role="tablist" aria-label="حالة المشروعات">
+      <div className={ui.chips} role="tablist" aria-label={t.tabsLabel}>
         {tabs.map((t) => (
           <button
             key={t.key}
@@ -79,14 +83,14 @@ export default function ProjectsList({ projects }: { projects: Project[] }) {
             <div className={styles.head}>
               <div className={styles.headText}>
                 <h2 className={styles.title}>{p.title}</h2>
-                <p className={styles.client}>العميل: {p.client}</p>
+                <p className={styles.client}>{t.client(p.client)}</p>
               </div>
-              <span className={`${ui.pill} ${pillTone[p.status]}`}>{projectStatusLabels[p.status]}</span>
+              <span className={`${ui.pill} ${pillTone[p.status]}`}>{t.status[p.status]}</span>
             </div>
 
             <div className={styles.progressBox}>
               <div className={styles.progressHead}>
-                <span id={`progress-${p.id}`}>نسبة الإنجاز</span>
+                <span id={`progress-${p.id}`}>{t.progress}</span>
                 <span className={percentTone[p.status]}>{p.progress}%</span>
               </div>
               <div
@@ -104,64 +108,64 @@ export default function ProjectsList({ projects }: { projects: Project[] }) {
             <div className={styles.foot}>
               <dl className={styles.tiles}>
                 <div className={ui.tile}>
-                  <dt className={ui.tileLabel}>{p.status === "completed" ? "تاريخ التسليم" : "موعد التسليم"}</dt>
+                  <dt className={ui.tileLabel}>{p.status === "completed" ? t.deliveredOn : t.due}</dt>
                   <dd className={ui.tileValue}>{p.dueDate}</dd>
                 </div>
                 <div className={ui.tile}>
-                  <dt className={ui.tileLabel}>قيمة المشروع</dt>
+                  <dt className={ui.tileLabel}>{t.value}</dt>
                   <dd className={ui.tileValue}>{p.value}</dd>
                 </div>
               </dl>
               <div className={styles.actions}>
                 {delivered === p.id && (
                   <span className={styles.sent} role="status">
-                    تم إرسال العمل إلى العميل للمراجعة.
+                    {t.sentNote}
                   </span>
                 )}
-                <Link href="/dashboard/provider/messages" className={`${ui.btn} ${ui.btnPrimary}`}>
-                  مراسلة العميل
+                <Link href={dashPath(locale, "/dashboard/provider/messages")} className={`${ui.btn} ${ui.btnPrimary}`}>
+                  {t.message}
                 </Link>
                 {p.status !== "completed" && (
                   <button type="button" className={`${ui.btn} ${ui.btnOutline}`} onClick={() => setDelivering(p)}>
-                    تسليم العمل
+                    {t.deliver}
                   </button>
                 )}
               </div>
             </div>
           </article>
         ))}
-        {shown.length === 0 && <div className={`${ui.card} ${ui.emptyNote}`}>لا توجد مشروعات هنا بعد.</div>}
+        {shown.length === 0 && <div className={`${ui.card} ${ui.emptyNote}`}>{t.empty}</div>}
       </div>
 
-      <Modal open={!!delivering} onClose={() => setDelivering(null)} title="تسليم العمل">
+      <Modal open={!!delivering} onClose={() => setDelivering(null)} title={t.deliver} locale={locale}>
         <form className={styles.deliverForm} onSubmit={deliver}>
           <p className={styles.deliverIntro}>
-            ارفع ملفات «{delivering?.title}» وأضف ملاحظة للعميل، وسيصله إشعار لمراجعة العمل.
+            {t.dialogIntro(delivering?.title ?? "")}
           </p>
           <div className={ui.field}>
             <label htmlFor="deliver-files" className={ui.label}>
-              ملفات العمل
+              {t.files}
             </label>
             <input id="deliver-files" type="file" multiple className={`${ui.input} ${styles.fileInput}`} />
           </div>
           <div className={ui.field}>
             <label htmlFor="deliver-note" className={ui.label}>
-              ملاحظة للعميل (اختياري)
+              {t.note}
             </label>
             <textarea
               id="deliver-note"
               className={ui.input}
-              placeholder="مثال: أرفقت النسخة النهائية مع نسخة بمقاس منصات التواصل."
+              placeholder={t.notePh}
               value={note}
               onChange={(e) => setNote(e.target.value)}
             />
           </div>
           <div className={ui.dialogActions}>
             <button type="button" className={`${ui.btn} ${ui.btnOutline}`} onClick={() => setDelivering(null)}>
-              إلغاء
+              {t.cancel}
             </button>
             <button type="submit" className={`${ui.btn} ${ui.btnPrimary}`}>
-              إرسال للعميل
+              {t.send}
             </button>
           </div>
         </form>

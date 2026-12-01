@@ -12,6 +12,9 @@ import { useRef, useState, type DragEvent, type FormEvent } from "react";
 import Link from "next/link";
 import { CircleCheck, Upload, X } from "lucide-react";
 import ui from "./ui.module.css";
+import type { Locale } from "@/lib/i18n";
+import { dashPath } from "@/lib/dashboard-i18n";
+import { getProviderText } from "@/lib/provider-i18n";
 import styles from "./OfferForm.module.css";
 
 type Errors = Partial<Record<"price" | "duration" | "description", string>>;
@@ -22,7 +25,8 @@ function toNumber(value: string) {
   return /^\d+(\.\d+)?$/.test(western) ? Number(western) : NaN;
 }
 
-export default function OfferForm({ opportunityTitle }: { opportunityTitle: string }) {
+export default function OfferForm({ opportunityTitle, locale = "ar" }: { opportunityTitle: string; locale?: Locale }) {
+  const t = getProviderText(locale).offerForm;
   const [v, setV] = useState({ price: "", duration: "", description: "" });
   const [files, setFiles] = useState<File[]>([]);
   const [errors, setErrors] = useState<Errors>({});
@@ -47,10 +51,10 @@ export default function OfferForm({ opportunityTitle }: { opportunityTitle: stri
     e.preventDefault();
     const er: Errors = {};
     const price = toNumber(v.price);
-    if (!v.price.trim()) er.price = "يرجى إدخال قيمة العرض.";
-    else if (!(price > 0)) er.price = "يرجى إدخال رقم صحيح، مثل 7,500.";
-    if (!v.duration.trim()) er.duration = "يرجى إدخال مدة التنفيذ.";
-    if (v.description.trim().length < 20) er.description = "يرجى وصف العرض في 20 حرفًا على الأقل.";
+    if (!v.price.trim()) er.price = t.errPrice;
+    else if (!(price > 0)) er.price = t.errPriceNumber;
+    if (!v.duration.trim()) er.duration = t.errDuration;
+    if (v.description.trim().length < 20) er.description = t.errDescription;
     setErrors(er);
     if (Object.keys(er).length === 0) setSent(true);
   }
@@ -61,15 +65,15 @@ export default function OfferForm({ opportunityTitle }: { opportunityTitle: stri
         <span className={styles.doneIcon} aria-hidden>
           <CircleCheck size={28} />
         </span>
-        <h2 className={styles.title}>تم إرسال عرضك</h2>
+        <h2 className={styles.title}>{t.sentTitle}</h2>
         <p className={styles.intro}>
-          وصل عرضك على «{opportunityTitle}» إلى المستفيد، وسيصلك إشعار عند مراجعته.
+          {t.sentText(opportunityTitle)}
         </p>
-        <Link href="/dashboard/provider/proposals" className={`${ui.btn} ${ui.btnPrimary} ${ui.btnBlock}`}>
-          متابعة عروضي
+        <Link href={dashPath(locale, "/dashboard/provider/proposals")} className={`${ui.btn} ${ui.btnPrimary} ${ui.btnBlock}`}>
+          {t.track}
         </Link>
         <button type="button" className={ui.linkBtn} onClick={() => setSent(false)}>
-          تعديل العرض
+          {t.edit}
         </button>
       </section>
     );
@@ -80,19 +84,19 @@ export default function OfferForm({ opportunityTitle }: { opportunityTitle: stri
   return (
     <form className={`${ui.card} ${styles.card}`} onSubmit={submit} noValidate aria-labelledby="offer-title">
       <h2 id="offer-title" className={styles.title}>
-        قدّم عرضك
+        {t.title}
       </h2>
-      <p className={styles.intro}>يصل عرضك إلى المستفيد مباشرة، ويمكنك تعديله قبل آخر موعد للتقديم.</p>
+      <p className={styles.intro}>{t.intro}</p>
 
       <div className={ui.field}>
         <label htmlFor="offer-price" className={ui.label}>
-          قيمة العرض (ر.س)
+          {t.price}
         </label>
         <input
           id="offer-price"
           inputMode="decimal"
           className={`${ui.input} ${errors.price ? ui.inputError : ""}`}
-          placeholder="مثال: 7,500"
+          placeholder={t.pricePh}
           value={v.price}
           onChange={(e) => setV({ ...v, price: e.target.value })}
           aria-invalid={!!errors.price || undefined}
@@ -107,12 +111,12 @@ export default function OfferForm({ opportunityTitle }: { opportunityTitle: stri
 
       <div className={ui.field}>
         <label htmlFor="offer-duration" className={ui.label}>
-          مدة التنفيذ
+          {t.duration}
         </label>
         <input
           id="offer-duration"
           className={`${ui.input} ${errors.duration ? ui.inputError : ""}`}
-          placeholder="مثال: 8 أيام"
+          placeholder={t.durationPh}
           value={v.duration}
           onChange={(e) => setV({ ...v, duration: e.target.value })}
           aria-invalid={!!errors.duration || undefined}
@@ -127,12 +131,12 @@ export default function OfferForm({ opportunityTitle }: { opportunityTitle: stri
 
       <div className={ui.field}>
         <label htmlFor="offer-description" className={ui.label}>
-          وصف العرض
+          {t.description}
         </label>
         <textarea
           id="offer-description"
           className={`${ui.input} ${errors.description ? ui.inputError : ""}`}
-          placeholder="اشرح طريقة التنفيذ وما يشمله عرضك"
+          placeholder={t.descriptionPh}
           value={v.description}
           onChange={(e) => setV({ ...v, description: e.target.value })}
           aria-invalid={!!errors.description || undefined}
@@ -159,7 +163,7 @@ export default function OfferForm({ opportunityTitle }: { opportunityTitle: stri
           onDrop={onDrop}
         >
           <Upload size={22} aria-hidden />
-          أرفق نماذج أعمال مشابهة (اختياري)
+          {t.attach}
         </button>
         <input
           ref={fileInput}
@@ -181,7 +185,7 @@ export default function OfferForm({ opportunityTitle }: { opportunityTitle: stri
                   type="button"
                   className={styles.remove}
                   onClick={() => setFiles((l) => l.filter((_, j) => j !== i))}
-                  aria-label={`حذف ${f.name}`}
+                  aria-label={t.remove(f.name)}
                 >
                   <X size={16} aria-hidden />
                 </button>
@@ -192,7 +196,7 @@ export default function OfferForm({ opportunityTitle }: { opportunityTitle: stri
       </div>
 
       <button type="submit" className={`${ui.btn} ${ui.btnPrimary} ${ui.btnLg} ${ui.btnBlock}`}>
-        تقديم العرض
+        {t.submit}
       </button>
     </form>
   );

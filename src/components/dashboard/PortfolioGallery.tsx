@@ -8,25 +8,28 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Camera, CirclePlay, Video } from "lucide-react";
-import { workCategories, type Work, type WorkCategory } from "@/lib/provider-dashboard";
+import { workKinds, type Work, type WorkKind } from "@/lib/provider-dashboard";
+import type { Locale } from "@/lib/i18n";
+import { getProviderText } from "@/lib/provider-i18n";
 import PageHeader from "./PageHeader";
 import Modal from "./Modal";
 import ui from "./ui.module.css";
 import styles from "./PortfolioGallery.module.css";
 
-const icons: Record<WorkCategory, typeof Camera> = {
-  "إنتاج الفيديو": Video,
-  "التصوير الفوتوغرافي": Camera,
-  "الموشن جرافيك": CirclePlay,
+const icons: Record<WorkKind, typeof Camera> = {
+  video: Video,
+  photo: Camera,
+  motion: CirclePlay,
 };
 
 type GalleryWork = Work & { image?: string };
-const blank = { title: "", category: "" as WorkCategory | "", year: String(new Date().getFullYear()) };
+const blank = { title: "", category: "" as WorkKind | "", year: String(new Date().getFullYear()) };
 type Errors = Partial<Record<"title" | "category" | "year", string>>;
 
-export default function PortfolioGallery({ works }: { works: Work[] }) {
+export default function PortfolioGallery({ works, locale = "ar" }: { works: Work[]; locale?: Locale }) {
+  const t = getProviderText(locale).portfolio;
   const [list, setList] = useState<GalleryWork[]>(works);
-  const [filter, setFilter] = useState<WorkCategory | "all">("all");
+  const [filter, setFilter] = useState<WorkKind | "all">("all");
   const [adding, setAdding] = useState(false);
   const [draft, setDraft] = useState(blank);
   const [file, setFile] = useState<File | null>(null);
@@ -36,7 +39,7 @@ export default function PortfolioGallery({ works }: { works: Work[] }) {
   const previews = useRef<string[]>([]);
   useEffect(() => () => previews.current.forEach((url) => URL.revokeObjectURL(url)), []);
 
-  const shown = filter === "all" ? list : list.filter((w) => w.category === filter);
+  const shown = filter === "all" ? list : list.filter((w) => w.kind === filter);
 
   function openAdd() {
     setDraft(blank);
@@ -48,9 +51,9 @@ export default function PortfolioGallery({ works }: { works: Work[] }) {
   function save(e: FormEvent) {
     e.preventDefault();
     const er: Errors = {};
-    if (draft.title.trim().length < 3) er.title = "يرجى إدخال عنوان العمل.";
-    if (!draft.category) er.category = "يرجى اختيار نوع العمل.";
-    if (!/^(19|20)\d{2}$/.test(draft.year)) er.year = "يرجى إدخال سنة صحيحة، مثل 2026.";
+    if (draft.title.trim().length < 3) er.title = t.errTitle;
+    if (!draft.category) er.category = t.errKind;
+    if (!/^(19|20)\d{2}$/.test(draft.year)) er.year = t.errYear;
     setErrors(er);
     if (Object.keys(er).length) return;
 
@@ -60,7 +63,7 @@ export default function PortfolioGallery({ works }: { works: Work[] }) {
       {
         id: `w${Date.now()}`,
         title: draft.title.trim(),
-        category: draft.category as WorkCategory,
+        kind: draft.category as WorkKind,
         year: draft.year,
         cover: "linear-gradient(135deg, #3b1cf0 0%, #b9adf7 50%, #fbf8f8 100%)",
         image,
@@ -85,29 +88,29 @@ export default function PortfolioGallery({ works }: { works: Work[] }) {
   return (
     <>
       <PageHeader
-        title="معرض الأعمال"
-        subtitle="نماذج من أعمالك السابقة تساعد المستفيدين على اختيارك."
+        title={t.title}
+        subtitle={t.subtitle}
         action={
           <button type="button" className={`${ui.btn} ${ui.btnPrimary}`} onClick={openAdd}>
-            أضف عملًا
+            {t.add}
           </button>
         }
       />
 
-      <div className={ui.chips} role="group" aria-label="تصفية حسب نوع العمل">
+      <div className={ui.chips} role="group" aria-label={t.filterLabel}>
         <button type="button" className={ui.chip} aria-pressed={filter === "all"} onClick={() => setFilter("all")}>
-          الكل
+          {t.all}
         </button>
-        {workCategories.map((c) => (
-          <button key={c} type="button" className={ui.chip} aria-pressed={filter === c} onClick={() => setFilter(c)}>
-            {c}
+        {workKinds.map((k) => (
+          <button key={k} type="button" className={ui.chip} aria-pressed={filter === k} onClick={() => setFilter(k)}>
+            {t.kinds[k]}
           </button>
         ))}
       </div>
 
       <ul className={styles.grid}>
         {shown.map((w) => {
-          const Icon = icons[w.category];
+          const Icon = icons[w.kind];
           return (
             <li key={w.id} className={`${ui.card} ${styles.card}`}>
               <div
@@ -123,25 +126,25 @@ export default function PortfolioGallery({ works }: { works: Work[] }) {
               <div className={styles.body}>
                 <h2 className={styles.title}>{w.title}</h2>
                 <p className={styles.meta}>
-                  {w.category} · {w.year}
+                  {t.kinds[w.kind]} · {w.year}
                 </p>
               </div>
             </li>
           );
         })}
       </ul>
-      {shown.length === 0 && <div className={`${ui.card} ${ui.emptyNote}`}>لا توجد أعمال من هذا النوع بعد.</div>}
+      {shown.length === 0 && <div className={`${ui.card} ${ui.emptyNote}`}>{t.empty}</div>}
 
-      <Modal open={adding} onClose={() => setAdding(false)} title="أضف عملًا">
+      <Modal open={adding} onClose={() => setAdding(false)} title={t.add} locale={locale}>
         <form className={styles.form} onSubmit={save} noValidate>
           <div className={ui.field}>
             <label htmlFor="work-title" className={ui.label}>
-              عنوان العمل
+              {t.workTitle}
             </label>
             <input
               id="work-title"
               className={`${ui.input} ${errors.title ? ui.inputError : ""}`}
-              placeholder="مثال: فيديو إطلاق تطبيق توصيل"
+              placeholder={t.workTitlePh}
               value={draft.title}
               onChange={(e) => setDraft({ ...draft, title: e.target.value })}
               {...aria("title")}
@@ -151,21 +154,21 @@ export default function PortfolioGallery({ works }: { works: Work[] }) {
           <div className={ui.fieldRow}>
             <div className={ui.field}>
               <label htmlFor="work-category" className={ui.label}>
-                نوع العمل
+                {t.kind}
               </label>
               <select
                 id="work-category"
                 className={`${ui.input} ${errors.category ? ui.inputError : ""}`}
                 value={draft.category}
-                onChange={(e) => setDraft({ ...draft, category: e.target.value as WorkCategory })}
+                onChange={(e) => setDraft({ ...draft, category: e.target.value as WorkKind })}
                 {...aria("category")}
               >
                 <option value="" disabled>
-                  اختر النوع
+                  {t.kindPh}
                 </option>
-                {workCategories.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
+                {workKinds.map((k) => (
+                  <option key={k} value={k}>
+                    {t.kinds[k]}
                   </option>
                 ))}
               </select>
@@ -173,7 +176,7 @@ export default function PortfolioGallery({ works }: { works: Work[] }) {
             </div>
             <div className={ui.field}>
               <label htmlFor="work-year" className={ui.label}>
-                سنة التنفيذ
+                {t.year}
               </label>
               <input
                 id="work-year"
@@ -189,7 +192,7 @@ export default function PortfolioGallery({ works }: { works: Work[] }) {
           </div>
           <div className={ui.field}>
             <label htmlFor="work-file" className={ui.label}>
-              صورة الغلاف أو الفيديو (اختياري)
+              {t.file}
             </label>
             <input
               id="work-file"
@@ -201,10 +204,10 @@ export default function PortfolioGallery({ works }: { works: Work[] }) {
           </div>
           <div className={ui.dialogActions}>
             <button type="button" className={`${ui.btn} ${ui.btnOutline}`} onClick={() => setAdding(false)}>
-              إلغاء
+              {t.cancel}
             </button>
             <button type="submit" className={`${ui.btn} ${ui.btnPrimary}`}>
-              إضافة إلى المعرض
+              {t.submit}
             </button>
           </div>
         </form>

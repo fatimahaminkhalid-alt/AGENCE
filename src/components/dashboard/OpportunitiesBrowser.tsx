@@ -7,21 +7,25 @@
 
 import { useState } from "react";
 import { Search } from "lucide-react";
-import { opportunityFilters, type Opportunity } from "@/lib/opportunities";
+import type { Opportunity } from "@/lib/opportunities";
+import type { Locale } from "@/lib/i18n";
+import { getProviderData } from "@/lib/provider-data";
+import { getProviderText } from "@/lib/provider-i18n";
 import OpportunityCard from "./OpportunityCard";
 import ui from "./ui.module.css";
 import styles from "./OpportunitiesBrowser.module.css";
 
-export default function OpportunitiesBrowser({ opportunities }: { opportunities: Opportunity[] }) {
+export default function OpportunitiesBrowser({ opportunities, locale = "ar" }: { opportunities: Opportunity[]; locale?: Locale }) {
+  const t = getProviderText(locale).opportunities;
+  const { opportunityFilters } = getProviderData(locale);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState(opportunityFilters[0].label);
 
   const q = query.trim();
+  const has = (text: string) => text.toLowerCase().includes(q.toLowerCase()); // not case-sensitive (for English)
   const match = opportunityFilters.find((f) => f.label === filter)?.match ?? "";
   const list = opportunities.filter(
-    (o) =>
-      (!match || o.category.includes(match)) &&
-      (!q || o.title.includes(q) || o.description.includes(q) || o.category.includes(q)),
+    (o) => (!match || o.category.includes(match)) && (!q || has(o.title) || has(o.description) || has(o.category)),
   );
 
   return (
@@ -31,14 +35,14 @@ export default function OpportunitiesBrowser({ opportunities }: { opportunities:
           <Search size={20} aria-hidden />
           <input
             type="search"
-            placeholder="ابحث باسم الفرصة أو نوع الخدمة"
-            aria-label="ابحث باسم الفرصة أو نوع الخدمة"
+            placeholder={t.search}
+            aria-label={t.search}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
         </label>
 
-        <div className={ui.chips} role="group" aria-label="تصفية حسب نوع الخدمة">
+        <div className={ui.chips} role="group" aria-label={t.filterLabel}>
           {opportunityFilters.map((f) => (
             <button
               key={f.label}
@@ -54,18 +58,18 @@ export default function OpportunitiesBrowser({ opportunities }: { opportunities:
       </div>
 
       <p className="sr-only" role="status">
-        {list.length} فرص
+        {t.count(list.length)}
       </p>
 
       {list.length > 0 ? (
         <div className={styles.grid}>
           {list.map((o) => (
-            <OpportunityCard key={o.id} opportunity={o} />
+            <OpportunityCard key={o.id} opportunity={o} locale={locale} />
           ))}
         </div>
       ) : (
         <div className={`${ui.card} ${ui.emptyNote}`}>
-          لا توجد فرص مطابقة{q ? ` لـ «${q}»` : ""}. جرّب كلمة أخرى أو نوع خدمة مختلفًا.
+          {t.noResults(q)}
         </div>
       )}
     </div>

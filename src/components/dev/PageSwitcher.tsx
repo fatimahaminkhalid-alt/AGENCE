@@ -53,6 +53,7 @@ const groups: { title: string; links: PageLink[] }[] = [
       { href: "/en/dashboard/client", label: "لوحة المستفيد", note: "English" },
       { href: routes.dashboardProvider, label: "لوحة مقدم الخدمة", note: "دخول مباشر" },
       { href: `${routes.dashboardProvider}?empty=1`, label: "لوحة مقدم الخدمة", note: "بدون فرص" },
+      { href: "/en/dashboard/provider", label: "لوحة مقدم الخدمة", note: "English" },
       { href: `${routes.dashboardProvider}/opportunities/2`, label: "تفاصيل فرصة", note: "مع نموذج العرض" },
     ],
   },

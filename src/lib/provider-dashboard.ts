@@ -33,11 +33,7 @@ export type Proposal = {
   price: string;
 };
 
-export const proposalStatusLabels: Record<ProposalStatus, string> = {
-  accepted: "مقبول",
-  review: "قيد المراجعة",
-  rejected: "غير مقبول",
-};
+// The status names (مقبول، قيد المراجعة ...) are in provider-i18n.ts (proposals.status)
 
 export const proposals: Proposal[] = [
   { id: "pr1", opportunityId: "7", title: "فيديو تعريفي لمنتج جديد", client: "نورة السبيعي", submittedAt: "20 أكتوبر 2026", status: "accepted", price: "6,500 ر.س" },
@@ -62,11 +58,7 @@ export type Project = {
   value: string;
 };
 
-export const projectStatusLabels: Record<ProjectStatus, string> = {
-  inProgress: "قيد التنفيذ",
-  awaitingReview: "بانتظار مراجعة العميل",
-  completed: "مكتمل",
-};
+// The status names (قيد التنفيذ ...) are in provider-i18n.ts (projects.status)
 
 export const projects: Project[] = [
   { id: "pj1", title: "فيديو تعريفي لمنتج جديد", client: "نورة السبيعي", status: "inProgress", progress: 40, dueDate: "18 نوفمبر 2026", value: "6,500 ر.س" },
@@ -100,26 +92,27 @@ export const services: Service[] = [
 ];
 
 /* ---------- Portfolio (معرض الأعمال) ---------- */
-export type WorkCategory = "إنتاج الفيديو" | "التصوير الفوتوغرافي" | "الموشن جرافيك";
+/** The work type: sets the card icon and the filter. Its name in each language is in provider-i18n.ts (portfolio.kinds) */
+export type WorkKind = "video" | "photo" | "motion";
 
 export type Work = {
   id: string;
   title: string;
-  category: WorkCategory;
+  kind: WorkKind;
   year: string;
   /** The cover gradient until real images are added (from the design) */
   cover: string;
 };
 
-export const workCategories: WorkCategory[] = ["إنتاج الفيديو", "التصوير الفوتوغرافي", "الموشن جرافيك"];
+export const workKinds: WorkKind[] = ["video", "photo", "motion"];
 
 export const works: Work[] = [
-  { id: "w1", title: "موشن جرافيك لمنصة تعليمية", category: "الموشن جرافيك", year: "2025", cover: "linear-gradient(135deg, #3b1cf0 0%, #b9adf7 50%, #fbf8f8 100%)" },
-  { id: "w2", title: "جلسة تصوير لمجموعة عطور", category: "التصوير الفوتوغرافي", year: "2026", cover: "linear-gradient(135deg, #ec7a1e 0%, #f6c9a2 45%, #fbf8f8 100%)" },
-  { id: "w3", title: "فيديو إطلاق تطبيق توصيل", category: "إنتاج الفيديو", year: "2026", cover: "linear-gradient(135deg, #3b1cf0 0%, #b46e8f 50%, #f0913f 100%)" },
-  { id: "w4", title: "فيديو شرح خدمة", category: "الموشن جرافيك", year: "2024", cover: "linear-gradient(135deg, #3b1cf0 0%, #3d3a6e 55%, #4a4a4a 100%)" },
-  { id: "w5", title: "إعلان رمضاني لمطعم", category: "إنتاج الفيديو", year: "2025", cover: "linear-gradient(135deg, #ec7a1e 0%, #8a52c8 50%, #5a3df0 100%)" },
-  { id: "w6", title: "تغطية مؤتمر تقني", category: "التصوير الفوتوغرافي", year: "2025", cover: "linear-gradient(135deg, #222 0%, #3e2fae 55%, #5b45f2 100%)" },
+  { id: "w1", title: "موشن جرافيك لمنصة تعليمية", kind: "motion", year: "2025", cover: "linear-gradient(135deg, #3b1cf0 0%, #b9adf7 50%, #fbf8f8 100%)" },
+  { id: "w2", title: "جلسة تصوير لمجموعة عطور", kind: "photo", year: "2026", cover: "linear-gradient(135deg, #ec7a1e 0%, #f6c9a2 45%, #fbf8f8 100%)" },
+  { id: "w3", title: "فيديو إطلاق تطبيق توصيل", kind: "video", year: "2026", cover: "linear-gradient(135deg, #3b1cf0 0%, #b46e8f 50%, #f0913f 100%)" },
+  { id: "w4", title: "فيديو شرح خدمة", kind: "motion", year: "2024", cover: "linear-gradient(135deg, #3b1cf0 0%, #3d3a6e 55%, #4a4a4a 100%)" },
+  { id: "w5", title: "إعلان رمضاني لمطعم", kind: "video", year: "2025", cover: "linear-gradient(135deg, #ec7a1e 0%, #8a52c8 50%, #5a3df0 100%)" },
+  { id: "w6", title: "تغطية مؤتمر تقني", kind: "photo", year: "2025", cover: "linear-gradient(135deg, #222 0%, #3e2fae 55%, #5b45f2 100%)" },
 ];
 
 /* ---------- Messages ---------- */

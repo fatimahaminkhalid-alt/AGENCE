@@ -4,41 +4,52 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Bell, Briefcase, Folder, HelpCircle, ImageIcon, MessageSquare,
+  Bell, Briefcase, Folder, HelpCircle, ImageIcon, Languages, MessageSquare,
   Search, Send, SlidersHorizontal, User,
 } from "lucide-react";
+import type { Locale } from "@/lib/i18n";
+import { dashPath, getDashText } from "@/lib/dashboard-i18n";
+import { getProviderText } from "@/lib/provider-i18n";
 import styles from "./Sidebar.module.css";
 
+/* The labels come from provider-i18n.ts (sidebar), in the page's language */
 const main = [
-  { href: "/dashboard/provider", label: "الفرص المتاحة", icon: Search },
-  { href: "/dashboard/provider/proposals", label: "عروضي", icon: Send },
-  { href: "/dashboard/provider/projects", label: "مشروعاتي", icon: Folder },
-  { href: "/dashboard/provider/services", label: "خدماتي", icon: Briefcase },
-  { href: "/dashboard/provider/portfolio", label: "معرض الأعمال", icon: ImageIcon },
-  { href: "/dashboard/provider/messages", label: "الرسائل", icon: MessageSquare },
-  { href: "/dashboard/provider/notifications", label: "الإشعارات", icon: Bell },
-  { href: "/dashboard/provider/profile", label: "الملف المهني", icon: User },
-];
+  { href: "/dashboard/provider", key: "opportunities", icon: Search },
+  { href: "/dashboard/provider/proposals", key: "proposals", icon: Send },
+  { href: "/dashboard/provider/projects", key: "projects", icon: Folder },
+  { href: "/dashboard/provider/services", key: "services", icon: Briefcase },
+  { href: "/dashboard/provider/portfolio", key: "portfolio", icon: ImageIcon },
+  { href: "/dashboard/provider/messages", key: "messages", icon: MessageSquare },
+  { href: "/dashboard/provider/notifications", key: "notifications", icon: Bell },
+  { href: "/dashboard/provider/profile", key: "profile", icon: User },
+] as const;
 
 const bottom = [
-  { href: "/dashboard/provider/settings", label: "إعدادات الحساب", icon: SlidersHorizontal },
-  { href: "/dashboard/provider/support", label: "الدعم", icon: HelpCircle },
-];
-
-const HOME = "/dashboard/provider";
+  { href: "/dashboard/provider/settings", key: "settings", icon: SlidersHorizontal },
+  { href: "/dashboard/provider/support", key: "support", icon: HelpCircle },
+] as const;
 
 /** Is the link active? "الفرص المتاحة" also stays active in the opportunities list and the opportunity details */
-function isActive(pathname: string, href: string) {
+function isActive(pathname: string, href: string, home: string) {
   const path = pathname.replace(/\/$/, "") || "/"; // trailingSlash in next.config adds "/" at the end
-  if (href === HOME) return path === HOME || path.startsWith(`${HOME}/opportunities`);
+  if (href === home) return path === home || path.startsWith(`${home}/opportunities`);
   return path === href || path.startsWith(`${href}/`);
 }
 
-export default function ProviderSidebar() {
+export default function ProviderSidebar({ locale = "ar" }: { locale?: Locale }) {
   const pathname = usePathname();
+  const t = getDashText(locale);
+  const labels = getProviderText(locale).sidebar;
+  const home = dashPath(locale, "/dashboard/provider");
 
-  const renderItem = ({ href, label, icon: Icon }: (typeof main)[number]) => {
-    const active = isActive(pathname, href);
+  // The same page in the other language (the same way as the beneficiary sidebar)
+  const currentPath = pathname.replace(/\/+$/, "") || "/";
+  const switchHref =
+    locale === "en" ? currentPath.replace(/^\/en(?=\/|$)/, "") || "/" : `/en${currentPath === "/" ? "" : currentPath}`;
+
+  const renderItem = ({ href: path, key, icon: Icon }: (typeof main)[number] | (typeof bottom)[number]) => {
+    const href = dashPath(locale, path);
+    const active = isActive(pathname, href, home);
     return (
       <li key={href}>
         <Link
@@ -47,7 +58,7 @@ export default function ProviderSidebar() {
           className={`${styles.item} ${active ? styles.active : ""}`}
         >
           <Icon size={20} aria-hidden />
-          <span>{label}</span>
+          <span>{labels[key]}</span>
         </Link>
       </li>
     );
@@ -55,16 +66,24 @@ export default function ProviderSidebar() {
 
   return (
     <aside className={styles.sidebar}>
-      <Link href="/" className={styles.logo} aria-label="ايجنس — الرئيسية">
-        <Image src="/AGENCE/images/logo.webp" alt="ايجنس" width={48} height={72} priority />
+      <Link href={locale === "en" ? "/en" : "/"} className={styles.logo} aria-label={t.brandHome}>
+        <Image src="/AGENCE/images/logo.webp" alt={t.brand} width={48} height={72} priority />
       </Link>
 
-      <nav aria-label="القائمة الرئيسية" className={styles.nav}>
+      <nav aria-label={t.mainNav} className={styles.nav}>
         <ul>{main.map(renderItem)}</ul>
       </nav>
 
-      <nav aria-label="الحساب والدعم" className={styles.bottom}>
-        <ul>{bottom.map(renderItem)}</ul>
+      <nav aria-label={t.accountNav} className={styles.bottom}>
+        <ul>
+          {bottom.map(renderItem)}
+          <li>
+            <Link href={switchHref} className={styles.item} aria-label={t.switchLanguage}>
+              <Languages size={20} aria-hidden />
+              <span>{t.switchLanguage}</span>
+            </Link>
+          </li>
+        </ul>
       </nav>
     </aside>
   );
