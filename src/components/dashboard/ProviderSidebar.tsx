@@ -69,7 +69,14 @@ export default function ProviderSidebar({ locale = "ar" }: { locale?: Locale }) 
   return (
     <aside className={styles.sidebar}>
       <a href={withBasePath(locale === "en" ? "/en" : "/")} className={styles.logo} aria-label={t.brandHome}>
-        <Image src="/AGENCE/images/logo.webp" alt={t.brand} width={48} height={72} priority />
+        <Image
+          src={locale === "en" ? "/AGENCE/images/logo%20en%20.jpeg" : "/AGENCE/images/logo.webp"}
+          alt={t.brand}
+          width={48}
+          height={locale === "en" ? 48 : 72}
+          style={locale === "en" ? { height: "auto" } : undefined}
+          priority
+        />
       </a>
 
       <nav aria-label={t.mainNav} className={styles.nav}>

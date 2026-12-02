@@ -27,7 +27,13 @@ export function AuthShell({ children, wide = false, locale = "ar" }: Props) {
       <div className={styles.main}>
         <header className={styles.top}>
           <Link href={routes.home} className={styles.logo} aria-label={header.homeLabel}>
-            <Image src="/AGENCE/images/logo.webp" alt={header.brand} width={46} height={69} priority />
+            <Image
+              src={locale === "en" ? "/AGENCE/images/logo%20en%20.jpeg" : "/AGENCE/images/logo.webp"}
+              alt={header.brand}
+              width={46}
+              height={locale === "en" ? 46 : 69}
+              priority
+            />
           </Link>
           <Link href={routes.home} className={styles.back}>
             <Icon name={locale === "en" ? "arrowLeft" : "arrowRight"} />
