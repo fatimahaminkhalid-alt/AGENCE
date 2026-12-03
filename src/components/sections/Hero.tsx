@@ -20,7 +20,7 @@ export function Hero({ locale = "ar" }: Props) {
         aria-hidden="true"
         data-hero-bg
       >
-        <source src="/AGENCE/hero-page.mp4" type="video/mp4" />
+        <source src="/AGENCE/upscaled-video%20hero%20page.mp4" type="video/mp4" />
       </video>
 
       <div className={`container ${styles.inner}`}>
