@@ -66,7 +66,7 @@ export function Header({ locale = "ar" }: { locale?: Locale }) {
   return (
     <header ref={headerRef} className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
       <div className={styles.bar} data-header>
-        <Logo locale={locale} />
+        <Logo locale={locale} tone="white" />
 
         <nav id="main-nav" className={`${styles.nav} ${open ? styles.open : ""}`} aria-label={t.navLabel}>
           <ul className={styles.links}>
@@ -108,12 +108,8 @@ export function Header({ locale = "ar" }: { locale?: Locale }) {
               {/* On medium screens only the icon shows, and the text stays for screen readers */}
               <span className={styles.loginText}>{t.login}</span>
             </Link>
-            <Button href={routes.registerClient} size="sm">
+            <Button href={routes.registerClient} variant="outline-light" size="sm" className={styles.create}>
               {t.registerClient}
-              <Icon name={l.arrow} />
-            </Button>
-            <Button href={routes.registerProvider} variant="accent" size="sm">
-              {t.registerProvider}
               <Icon name={l.arrow} />
             </Button>
           </div>

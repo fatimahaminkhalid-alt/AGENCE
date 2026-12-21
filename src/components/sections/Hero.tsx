@@ -32,7 +32,7 @@ export function Hero({ locale = "ar" }: Props) {
             {hero.text}
           </p>
           <div className={styles.actions} data-hero-item>
-            <Button href={routes.registerClient} size="lg" magnetic>
+            <Button href={routes.registerClient} variant="accent" size="lg" magnetic>
               {hero.primary}
               <Icon name={l.arrow} />
             </Button>

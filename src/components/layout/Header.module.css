@@ -1,7 +1,7 @@
 .header {
   position: fixed;
   inset-inline: 0;
-  top: calc(16px + env(safe-area-inset-top, 0px));
+  top: calc(20px + env(safe-area-inset-top, 0px));
   z-index: 50;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
@@ -11,16 +11,16 @@
 .bar {
   position: relative;
   pointer-events: auto;
-  max-width: 1400px;
+  max-width: 1140px;
   margin-inline: auto;
   display: flex;
   align-items: center;
   gap: 32px;
-  min-height: 96px;
-  padding: 10px clamp(16px, 4vw, 60px);
+  min-height: 56px;
+  padding: 6px 20px;
   border-radius: 24px;
-  background: rgba(214, 220, 236, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(7, 6, 6, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   backdrop-filter: blur(14px) saturate(140%);
   transition: background-color 0.3s var(--ease), box-shadow 0.3s var(--ease), min-height 0.3s var(--ease);
@@ -50,7 +50,7 @@
 }
 .links a {
   position: relative;
-  color: var(--c-ink);
+  color: var(--c-white);
   font-size: 1.0625rem;
   padding-block: 6px;
 }
@@ -60,7 +60,7 @@
   inset-inline: 0;
   bottom: 0;
   height: 2px;
-  background: var(--c-primary);
+  background: var(--c-white);
   transform: scaleX(0);
   transition: transform 0.25s var(--ease);
 }
@@ -82,20 +82,18 @@
   gap: 6px;
   height: 40px;
   padding-inline: 12px;
-  border: 1px solid rgba(7, 6, 6, 0.15);
-  border-radius: 999px;
-  color: var(--c-ink);
+  border: 0;
+  border-radius: 0;
+  color: var(--c-white);
   font-size: 0.9375rem;
   font-weight: 600;
   transition: border-color 0.2s, color 0.2s, background-color 0.2s;
 }
 .lang :global(.icon) {
-  width: 1.1em;
-  height: 1.1em;
+  display: none;
 }
 .lang:hover {
-  border-color: var(--c-primary);
-  color: var(--c-primary);
+  color: var(--c-white);
 }
 .langFull {
   display: none;
@@ -105,15 +103,46 @@
   align-items: center;
   gap: 0.4em;
   margin-inline-end: 6px;
-  color: var(--c-ink);
+  color: var(--c-white);
   font-size: 1.0625rem;
 }
 .login :global(.icon) {
-  width: 1.05em;
-  height: 1.05em;
+  display: none;
 }
 .login:hover {
+  color: var(--c-white);
+}
+
+.create {
+  min-height: 48px;
+  padding-inline: 1.25em;
+  border-width: 1px;
+  border-radius: 12px;
+  border-color: rgba(255, 255, 255, 0.9);
+  color: var(--c-white);
+}
+.create:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.scrolled .links a,
+.scrolled .lang,
+.scrolled .login {
+  color: var(--c-ink);
+}
+.scrolled .links a::after {
+  background: var(--c-primary);
+}
+.scrolled .lang:hover,
+.scrolled .login:hover {
   color: var(--c-primary);
+}
+.scrolled .create {
+  border-color: var(--c-primary);
+  color: var(--c-primary);
+}
+.scrolled .create:hover {
+  background: var(--c-primary-soft);
 }
 
 .toggle {

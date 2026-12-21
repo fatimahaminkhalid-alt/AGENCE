@@ -31,7 +31,7 @@ export const locale: LocaleInfo = {
 export const header = {
   navLabel: "Main menu",
   login: "Log in",
-  registerClient: "Sign up as a client",
+  registerClient: "Create account",
   registerProvider: "Join as a provider",
   openMenu: "Open menu",
   closeMenu: "Close menu",
