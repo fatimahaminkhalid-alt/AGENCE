@@ -15,11 +15,14 @@ import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
 import styles from "./Header.module.css";
 
-/** GitHub Pages serves the exported language page as an .html file. */
-const withBase = (href: string) => `/AGENCE${href === "/" ? "/" : `${href}.html`}`;
+/**
+ * The language page's address on GitHub Pages.
+ * The site is built with trailingSlash, so the English page is the folder /AGENCE/en/ (not en.html, which gives a 404).
+ */
+const withBase = (href: string) => `/AGENCE${href === "/" ? "/" : `${href.replace(/\/$/, "")}/`}`;
 
 export function Header({ locale = "ar" }: { locale?: Locale }) {
-  const { navLinks, routes, header: t, locale: l } = getContent(locale);
+  const { navLinks, routes, header: t } = getContent(locale);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("#home");
@@ -110,7 +113,6 @@ export function Header({ locale = "ar" }: { locale?: Locale }) {
             </Link>
             <Button href={routes.registerClient} variant="outline-light" size="sm" className={styles.create}>
               {t.registerClient}
-              <Icon name={l.arrow} />
             </Button>
           </div>
         </nav>

@@ -33,10 +33,10 @@ export const routes: Routes = {
 } as const;
 
 export const navLinks = [
-  { href: "#contact", label: "تواصل معنا" },
-  { href: "#how", label: "كيف تعمل المنصة؟" },
-  { href: "#services", label: "الخدمات" },
   { href: "#home", label: "الرئيسية" },
+  { href: "#services", label: "الخدمات" },
+  { href: "#how", label: "كيف تعمل المنصة؟" },
+  { href: "#contact", label: "تواصل معنا" },
 ];
 
 /* Language and direction, and the arrow direction for this language (in Arabic the "forward" arrow points left) */

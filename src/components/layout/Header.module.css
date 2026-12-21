@@ -1,34 +1,47 @@
+/*
+ * The header over the hero video:
+ * transparent at the top of the page (no bar or border), the logo on the right, then the links,
+ * and on the left: EN, then log in, then the "Create account" button with a white border.
+ * When the page scrolls, it gets a dark background so it stays readable over the other sections.
+ */
+
 .header {
   position: fixed;
   inset-inline: 0;
-  top: calc(20px + env(safe-area-inset-top, 0px));
+  top: 0;
   z-index: 50;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  pointer-events: none; /* only the bar itself takes clicks */
+  padding-top: env(safe-area-inset-top, 0px);
+  transition: background-color 0.3s var(--ease), box-shadow 0.3s var(--ease),
+    -webkit-backdrop-filter 0.3s var(--ease), backdrop-filter 0.3s var(--ease);
+}
+.scrolled {
+  background: rgba(5, 10, 18, 0.94);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.55);
 }
 
 .bar {
   position: relative;
-  pointer-events: auto;
-  max-width: 1140px;
+  max-width: 1440px;
   margin-inline: auto;
   display: flex;
   align-items: center;
-  gap: 32px;
-  min-height: 56px;
-  padding: 6px 20px;
-  border-radius: 24px;
-  background: rgba(7, 6, 6, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  backdrop-filter: blur(14px) saturate(140%);
-  transition: background-color 0.3s var(--ease), box-shadow 0.3s var(--ease), min-height 0.3s var(--ease);
+  gap: 48px; /* space between the logo and the first link */
+  min-height: 96px;
+  padding-inline: 80px;
+  transition: min-height 0.3s var(--ease);
 }
 .scrolled .bar {
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 12px 30px -18px rgba(7, 6, 6, 0.35);
   min-height: 76px;
+}
+/* The logo gets smaller when the bar gets shorter, so it stays inside it */
+.bar :global(.brand img) {
+  height: auto;
+  transition: width 0.3s var(--ease);
+}
+.scrolled .bar :global(.brand img) {
+  width: 38px;
 }
 
 .nav {
@@ -41,7 +54,7 @@
 
 .links {
   display: flex;
-  gap: clamp(16px, 2vw, 36px);
+  gap: 36px;
 }
 /* No link or button in the bar breaks into two lines */
 .links a,
@@ -49,45 +62,36 @@
   white-space: nowrap;
 }
 .links a {
-  position: relative;
+  display: block;
   color: var(--c-white);
-  font-size: 1.0625rem;
-  padding-block: 6px;
+  font-size: 1.0625rem; /* 17px */
+  line-height: 1.6;
+  transition: color 0.2s;
 }
-.links a::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  height: 2px;
-  background: var(--c-white);
-  transform: scaleX(0);
-  transition: transform 0.25s var(--ease);
+.links a:hover {
+  color: #d4c7ff;
 }
-.links a:hover::after,
-.links a.active::after {
-  transform: scaleX(1);
+/* The current page's link: light purple, as in the design */
+.links a.active {
+  color: #d4c7ff;
 }
 
 .actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 28px;
 }
 
-/* Language switch: a small round button with the short code (EN / ع) */
+/* Language switch: just the short code (EN / ع) */
 .lang {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 40px;
-  padding-inline: 12px;
-  border: 0;
-  border-radius: 0;
-  color: var(--c-white);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+  color: #e4e1ec;
+  font-size: 0.9375rem; /* 15px */
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: color 0.2s;
 }
 .lang :global(.icon) {
   display: none;
@@ -98,51 +102,37 @@
 .langFull {
   display: none;
 }
+
 .login {
   display: inline-flex;
   align-items: center;
   gap: 0.4em;
-  margin-inline-end: 6px;
   color: var(--c-white);
-  font-size: 1.0625rem;
+  font-size: 1.0625rem; /* 17px */
+  transition: color 0.2s;
 }
 .login :global(.icon) {
   display: none;
 }
 .login:hover {
-  color: var(--c-white);
+  color: #d4c7ff;
 }
 
+/* The "Create account" button: transparent with a white border */
 .create {
   min-height: 48px;
-  padding-inline: 1.25em;
-  border-width: 1px;
-  border-radius: 12px;
-  border-color: rgba(255, 255, 255, 0.9);
+  min-width: 144px;
+  padding-inline: 1.5em;
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  border-radius: 14px;
+  background: transparent;
   color: var(--c-white);
+  font-size: 0.9375rem; /* 15px */
+  font-weight: 700;
 }
 .create:hover {
   background: rgba(255, 255, 255, 0.12);
-}
-
-.scrolled .links a,
-.scrolled .lang,
-.scrolled .login {
-  color: var(--c-ink);
-}
-.scrolled .links a::after {
-  background: var(--c-primary);
-}
-.scrolled .lang:hover,
-.scrolled .login:hover {
-  color: var(--c-primary);
-}
-.scrolled .create {
-  border-color: var(--c-primary);
-  color: var(--c-primary);
-}
-.scrolled .create:hover {
-  background: var(--c-primary-soft);
+  color: var(--c-white);
 }
 
 .toggle {
@@ -169,38 +159,25 @@
 .toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-/* Medium screens: the login shows as an icon only, so the bar stays in one line */
-@media (max-width: 1366px) {
-  .loginText {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+/* Smaller desktop screens: less side space and closer links, so the bar stays in one line */
+@media (max-width: 1280px) {
+  .bar {
+    padding-inline: 48px;
+    gap: 36px;
   }
-  .login {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    margin-inline-end: 0;
-    border-radius: 50%;
+  .links {
+    gap: 28px;
   }
-  .login:hover {
-    background: rgba(255, 255, 255, 0.6);
+  .actions {
+    gap: 22px;
   }
-}
-@media (max-width: 1180px) {
-  .links { gap: 18px; }
-  .links a { font-size: 1rem; }
 }
 
 /* Mobile menu (from 1120px down, so the bar never gets crowded) */
 @media (max-width: 1120px) {
   .bar {
-    min-height: 72px;
-    border-radius: 18px;
+    min-height: 76px;
+    padding-inline: 24px;
   }
   .toggle {
     display: grid;
@@ -208,8 +185,8 @@
 
   .nav {
     position: absolute;
-    top: calc(100% + 10px);
-    inset-inline: 0;
+    top: calc(100% + 8px);
+    inset-inline: 16px;
     flex-direction: column;
     align-items: stretch;
     gap: 20px;
@@ -233,35 +210,30 @@
     gap: 4px;
   }
   .links a {
-    display: block;
     padding: 10px 4px;
+    color: var(--c-ink);
     font-size: 1.125rem;
   }
-  .links a::after {
-    display: none;
+  .links a.active,
+  .links a:hover {
+    color: var(--c-primary);
   }
   .actions {
     flex-direction: column;
     align-items: stretch;
+    gap: 8px;
     border-top: 1px solid var(--c-line);
     padding-top: 20px;
   }
   .login,
   .lang {
-    display: inline-flex;
     justify-content: center;
-    gap: 0.4em;
-    width: auto;
-    height: auto;
     padding: 8px;
-    border: 0;
-    border-radius: 0;
+    color: var(--c-ink);
   }
-  .loginText {
-    position: static;
-    width: auto;
-    height: auto;
-    clip-path: none;
+  .login:hover,
+  .lang:hover {
+    color: var(--c-primary);
   }
   .langShort {
     display: none;
@@ -269,13 +241,22 @@
   .langFull {
     display: inline;
   }
-  .actions :global(.btn) {
-    min-height: 48px;
+  .create {
+    border-color: var(--c-primary);
+    color: var(--c-primary);
+  }
+  .create:hover {
+    background: var(--c-primary-soft);
+    color: var(--c-primary);
   }
 }
 
 @media (max-width: 680px) {
+  .bar {
+    padding-inline: 16px;
+  }
   .bar :global(.brand img) {
     width: 36px;
+    height: auto;
   }
 }
