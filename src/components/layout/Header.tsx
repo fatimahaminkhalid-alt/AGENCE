@@ -111,7 +111,7 @@ export function Header({ locale = "ar" }: { locale?: Locale }) {
               {/* On medium screens only the icon shows, and the text stays for screen readers */}
               <span className={styles.loginText}>{t.login}</span>
             </Link>
-            <Button href={routes.registerClient} variant="outline-light" size="sm" className={styles.create}>
+            <Button href={routes.register} variant="outline-light" size="sm" className={styles.create}>
               {t.registerClient}
             </Button>
           </div>
