@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import dynamic from "next/dynamic";
 import { Rubik, Montserrat, Alexandria, Cairo } from "next/font/google";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
-import { PageSwitcher } from "@/components/dev/PageSwitcher";
 import "./globals.css";
 
 /**
@@ -75,11 +75,13 @@ d.classList.add('js-motion');
 setTimeout(function(){if(!d.classList.contains('motion-ready'))d.classList.remove('js-motion')},3000);})();`;
 
 /**
- * Temporary pages menu: shows automatically during development (npm run dev),
- * and on a deployed site only if you add NEXT_PUBLIC_SHOW_PAGE_MENU=true to the settings.
+ * Pages menu (preview tool for the team): shows only while developing on your computer (npm run dev).
+ * It never enters the published site (GitHub Pages): neither its button, nor its Alt + P shortcut, nor the demo account details.
  */
-const showPageSwitcher =
-  process.env.NODE_ENV === "development" || process.env.NEXT_PUBLIC_SHOW_PAGE_MENU === "true";
+const PageSwitcher =
+  process.env.NODE_ENV === "development"
+    ? dynamic(() => import("@/components/dev/PageSwitcher").then((m) => m.PageSwitcher))
+    : () => null;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -91,7 +93,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <SmoothScroll />
         {children}
-        {showPageSwitcher && <PageSwitcher />}
+        <PageSwitcher />
       </body>
     </html>
   );
