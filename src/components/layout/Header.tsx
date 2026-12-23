@@ -16,10 +16,11 @@ import { Logo } from "@/components/ui/Logo";
 import styles from "./Header.module.css";
 
 /**
- * The language page's address on GitHub Pages.
- * The site is built with trailingSlash, so the English page is the folder /AGENCE/en/ (not en.html, which gives a 404).
+ * The language page's address, without a slash at the end: /AGENCE/en
+ * It opens on GitHub Pages whether the page was built as en.html or as en/index.html,
+ * both when clicked and when the page is reloaded.
  */
-const withBase = (href: string) => `/AGENCE${href === "/" ? "/" : `${href.replace(/\/$/, "")}/`}`;
+const withBase = (href: string) => `/AGENCE${href === "/" ? "/" : href.replace(/\/$/, "")}`;
 
 export function Header({ locale = "ar" }: { locale?: Locale }) {
   const { navLinks, routes, header: t } = getContent(locale);

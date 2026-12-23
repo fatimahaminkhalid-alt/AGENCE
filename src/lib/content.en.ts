@@ -218,7 +218,6 @@ export const footerColumns = [
     title: "Legal",
     links: [
       { href: routes.privacy, label: "Privacy policy" },
-      { href: routes.terms, label: "Terms & conditions" },
     ],
   },
 ];
