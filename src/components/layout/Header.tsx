@@ -13,6 +13,7 @@ import { getContent, type Locale } from "@/lib/i18n";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
+import { ACCOUNTS_OPEN } from "@/lib/launch";
 import styles from "./Header.module.css";
 
 /**
@@ -107,14 +108,19 @@ export function Header({ locale = "ar" }: { locale?: Locale }) {
                 {t.switchLanguage.label}
               </span>
             </a>
-            <Link href={routes.login} className={styles.login} onClick={close}>
-              <Icon name="user" />
-              {/* On medium screens only the icon shows, and the text stays for screen readers */}
-              <span className={styles.loginText}>{t.login}</span>
-            </Link>
-            <Button href={routes.register} variant="outline-light" size="sm" className={styles.create}>
-              {t.registerClient}
-            </Button>
+            {/* Log in and create account: hidden until accounts open (ACCOUNTS_OPEN in src/lib/launch.ts) */}
+            {ACCOUNTS_OPEN && (
+              <>
+                <Link href={routes.login} className={styles.login} onClick={close}>
+                  <Icon name="user" />
+                  {/* On medium screens only the icon shows, and the text stays for screen readers */}
+                  <span className={styles.loginText}>{t.login}</span>
+                </Link>
+                <Button href={routes.register} variant="outline-light" size="sm" className={styles.create}>
+                  {t.registerClient}
+                </Button>
+              </>
+            )}
           </div>
         </nav>
 

@@ -3,6 +3,7 @@ import { getContent, type Locale } from "@/lib/i18n";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { MeshBackground } from "@/components/ui/MeshBackground";
+import { ACCOUNTS_OPEN } from "@/lib/launch";
 import styles from "./Cta.module.css";
 
 export function Cta({ locale = "ar" }: { locale?: Locale }) {
@@ -32,9 +33,12 @@ export function Cta({ locale = "ar" }: { locale?: Locale }) {
               {t.secondary}
             </Button>
           </div>
-          <p className={styles.login} data-reveal>
-            {t.haveAccount} <Link href={routes.login}>{t.login}</Link>
-          </p>
+          {/* "Already have an account? Log in": hidden until accounts open */}
+          {ACCOUNTS_OPEN && (
+            <p className={styles.login} data-reveal>
+              {t.haveAccount} <Link href={routes.login}>{t.login}</Link>
+            </p>
+          )}
         </div>
       </div>
     </section>

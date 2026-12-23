@@ -1,10 +1,19 @@
 import Link from "next/link";
 import { getContent, type Locale } from "@/lib/i18n";
 import { Logo } from "@/components/ui/Logo";
+import { ACCOUNTS_OPEN } from "@/lib/launch";
 import styles from "./Footer.module.css";
 
 export function Footer({ locale = "ar" }: { locale?: Locale }) {
-  const { footer, footerColumns } = getContent(locale);
+  const { footer, footerColumns, routes } = getContent(locale);
+
+  // Before launch: remove the account links (log in, create account), and any column left empty ("الحساب")
+  const accountLinks: string[] = [routes.login, routes.register, routes.registerClient, routes.registerProvider, routes.forgotPassword];
+  const columns = ACCOUNTS_OPEN
+    ? footerColumns
+    : footerColumns
+        .map((col) => ({ ...col, links: col.links.filter((link) => !accountLinks.includes(link.href)) }))
+        .filter((col) => col.links.length > 0);
   const year = new Date().getFullYear();
 
   return (
@@ -16,7 +25,7 @@ export function Footer({ locale = "ar" }: { locale?: Locale }) {
             <p>{footer.about}</p>
           </div>
 
-          {footerColumns.map((col) => (
+          {columns.map((col) => (
             <nav key={col.title} className={styles.col} aria-label={col.title}>
               <h3>{col.title}</h3>
               <ul>
