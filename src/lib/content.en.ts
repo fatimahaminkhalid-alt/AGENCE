@@ -53,10 +53,32 @@ export const navLinks = [
 
 export const hero = {
   title: "Everything your media project needs, in one place",
-  text: "AGENCE is a Saudi platform that connects people who need media services with specialized agencies and freelancers. Post your request, receive offers, and compare them to choose the right provider for your project.",
+  text: "A Saudi platform for media services: we connect project owners with specialized agencies and freelancers. Sign up to hear when we launch.",
   primary: "Join the waitlist",
   secondary: "How AGENCE works",
   badge: "AGENCE soon",
+};
+
+/* The "register your interest" form in the hero (InterestForm.tsx) */
+export const interestForm = {
+  title: "Join the waitlist",
+  roleLabel: "Sign up as",
+  roles: { client: "Client", agency: "Agency", freelancer: "Freelancer" },
+  emailLabel: "Email",
+  emailHelp: "We'll only use your email to tell you when we launch.",
+  privacy: "Privacy policy",
+  submit: "Join the waitlist",
+  sending: "Signing you up…",
+  success: "You're on the list. We'll email you when AGENCE launches.",
+  duplicate: "This email is already on the list. We'll email you when AGENCE launches.",
+  successNote: "Keep an eye on your inbox: you'll be among the first to hear when the platform opens.",
+  failure: "We couldn't sign you up because of a connection problem. Your details are still here, so try again in a moment.",
+  notReady: "Sign-ups open in a few days. Thanks for your interest, and come back soon.",
+  errors: {
+    role: "Choose your role: client, agency or freelancer.",
+    email: "Enter your email.",
+    emailInvalid: "Enter a valid email, like name@example.com.",
+  },
 };
 
 export const tickerLabel: string = "Service areas";

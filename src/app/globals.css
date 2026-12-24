@@ -194,6 +194,17 @@ h1, h2, h3, h4 {
 .btn:hover {
   transform: translateY(-2px);
 }
+
+/* Very narrow phones (320–400px): a long button label wraps onto two lines instead of pushing the page sideways */
+@media (max-width: 400px) {
+  .btn {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.35;
+    padding-block: 0.6em;
+  }
+}
+
 .btn:active {
   transform: translateY(0);
 }

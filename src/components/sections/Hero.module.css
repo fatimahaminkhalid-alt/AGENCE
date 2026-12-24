@@ -114,13 +114,22 @@
   max-width: 1440px;
   margin-inline: auto;
   padding-inline: 80px;
-  display: flex;
-  justify-content: flex-start; /* the start = the right side in Arabic, the left in English */
+  /* Two columns: the text at the start (right in Arabic, left in English), the interest form at the end */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 420px);
+  align-items: center;
+  gap: 64px;
+}
+
+/* The interest form's column */
+.formWrap {
+  position: relative;
+  width: 100%;
 }
 
 .content {
   width: 100%;
-  max-width: 640px;
+  max-width: 620px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -180,7 +189,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
-  margin-top: 47px;
+  margin-top: 36px;
 }
 
 /* The hero's two buttons: 53px tall, slightly rounded corners, bold text */
@@ -206,9 +215,10 @@
 @media (max-width: 1280px) {
   .inner {
     padding-inline: 48px;
+    gap: 48px;
   }
   .title {
-    font-size: 3.25rem;
+    font-size: 3rem;
   }
 }
 
@@ -235,6 +245,12 @@
   }
   .inner {
     padding-inline: 24px;
+    /* One column: the text, then the form under it */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .formWrap {
+    max-width: 560px;
   }
   .title {
     font-size: clamp(2rem, 6vw, 3rem);

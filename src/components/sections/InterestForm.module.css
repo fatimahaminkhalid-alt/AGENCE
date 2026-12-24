@@ -1,0 +1,178 @@
+/* The "register your interest" card in the hero: white, so it reads well over every scene of the video */
+
+.card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px;
+  border-radius: 18px;
+  background: var(--c-white);
+  color: var(--c-ink);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.55);
+  text-align: start;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.375rem; /* 22px */
+  line-height: 1.4;
+}
+
+.label {
+  display: block;
+  margin-bottom: 10px;
+  padding: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+/* The role: three choices side by side */
+.roles {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.roleRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.role {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 8px;
+  border: 1.5px solid var(--c-input);
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+/* The real radio stays (for the keyboard and screen readers) but is hidden behind the box */
+.role input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.role:hover {
+  border-color: var(--c-primary);
+}
+.roleOn {
+  border-color: var(--c-primary);
+  background: var(--c-primary);
+  color: var(--c-white);
+}
+.role:has(input:focus-visible) {
+  outline: 3px solid var(--c-primary);
+  outline-offset: 2px;
+}
+
+.field input {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 16px;
+  border: 1.5px solid var(--c-input);
+  border-radius: 10px;
+  background: var(--c-white);
+  color: var(--c-ink);
+  font: inherit;
+  font-size: 1rem;
+  text-align: left;
+}
+.field input::placeholder {
+  color: var(--c-muted);
+  opacity: 1;
+}
+.field input:focus {
+  outline: none;
+  border-color: var(--c-primary);
+  box-shadow: 0 0 0 3px rgba(37, 5, 237, 0.15);
+}
+.field input[aria-invalid="true"],
+.roles:has([aria-invalid="true"]) .role {
+  border-color: var(--c-error);
+}
+
+.help {
+  margin: 10px 0 0;
+  color: var(--c-muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.help a {
+  color: var(--c-primary);
+  text-decoration: underline;
+}
+
+.error {
+  margin: 8px 0 0;
+  color: var(--c-error);
+  font-size: 0.875rem;
+}
+.failure,
+.notice {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.failure {
+  background: var(--c-error-bg);
+  color: #a3160f;
+}
+.notice {
+  background: #eef0ff;
+  color: #1a03b8;
+}
+
+.submit {
+  min-height: 52px;
+  border: 0;
+  border-radius: 10px;
+  background: #c24a01; /* white text at 4.9:1 */
+  color: var(--c-white);
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.submit:hover {
+  background: #a83f00;
+}
+.submit:focus-visible {
+  outline: 3px solid var(--c-primary);
+  outline-offset: 2px;
+}
+.submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+/* After saving */
+.doneTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--c-success);
+}
+.doneText {
+  margin: 0;
+  color: var(--c-text);
+  line-height: 1.7;
+}
+
+@media (max-width: 680px) {
+  .card {
+    padding: 22px 18px;
+  }
+}
