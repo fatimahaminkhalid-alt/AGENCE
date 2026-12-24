@@ -1,8 +1,7 @@
 /*
- * The header over the hero video:
- * transparent at the top of the page (no bar or border), the logo on the right, then the links,
- * and on the left: EN, then log in, then the "Create account" button with a white border.
- * When the page scrolls, it gets a dark background so it stays readable over the other sections.
+ * The header over the hero video: the logo on the right, then the links, and the language switch on the left.
+ * It always has a dark, blurred background, so the white text stays readable over every scene of the video
+ * (some scenes have a bright window behind the links). When the page scrolls, the background gets darker still.
  */
 
 .header {
@@ -11,13 +10,14 @@
   top: 0;
   z-index: 50;
   padding-top: env(safe-area-inset-top, 0px);
-  transition: background-color 0.3s var(--ease), box-shadow 0.3s var(--ease),
-    -webkit-backdrop-filter 0.3s var(--ease), backdrop-filter 0.3s var(--ease);
+  /* 0.72 keeps white text at 9:1 or more even over the brightest frame (WCAG asks for 4.5:1) */
+  background: rgba(5, 10, 18, 0.72);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  transition: background-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
 .scrolled {
   background: rgba(5, 10, 18, 0.94);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  backdrop-filter: blur(14px) saturate(140%);
   box-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.55);
 }
 
