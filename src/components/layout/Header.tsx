@@ -29,6 +29,7 @@ export function Header({ locale = "ar" }: { locale?: Locale }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("#home");
   const headerRef = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   // 1) Header background on scroll
   useEffect(() => {
@@ -38,18 +39,30 @@ export function Header({ locale = "ar" }: { locale?: Locale }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // 2) Close the menu with Esc or by clicking outside it
+  // 2) Close the menu:
+  //    - Esc: closes it and puts the keyboard focus back on the menu button
+  //    - a click outside it
+  //    - Tab past the last item (the focus leaves the header), so the menu never stays open over the page
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      toggleRef.current?.focus();
+    };
     const onClick = (e: MouseEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onFocus = (e: FocusEvent) => {
       if (headerRef.current && !headerRef.current.contains(e.target as Node)) setOpen(false);
     };
     document.addEventListener("keydown", onKey);
     document.addEventListener("click", onClick);
+    document.addEventListener("focusin", onFocus);
     return () => {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("click", onClick);
+      document.removeEventListener("focusin", onFocus);
     };
   }, [open]);
 
@@ -72,6 +85,22 @@ export function Header({ locale = "ar" }: { locale?: Locale }) {
     <header ref={headerRef} className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
       <div className={styles.bar} data-header>
         <Logo locale={locale} tone="white" />
+
+        {/* The menu button comes before the menu in the page order, so on mobile Tab moves from the button
+            straight to the first menu link (on desktop the button is hidden) */}
+        <button
+          ref={toggleRef}
+          type="button"
+          className={styles.toggle}
+          aria-expanded={open}
+          aria-controls="main-nav"
+          aria-label={open ? t.closeMenu : t.openMenu}
+          onClick={() => setOpen((v) => !v)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
 
         <nav id="main-nav" className={`${styles.nav} ${open ? styles.open : ""}`} aria-label={t.navLabel}>
           <ul className={styles.links}>
@@ -124,18 +153,6 @@ export function Header({ locale = "ar" }: { locale?: Locale }) {
           </div>
         </nav>
 
-        <button
-          type="button"
-          className={styles.toggle}
-          aria-expanded={open}
-          aria-controls="main-nav"
-          aria-label={open ? t.closeMenu : t.openMenu}
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
       </div>
     </header>
   );
