@@ -1,6 +1,7 @@
 import { ProviderHomeView } from "@/components/dashboard/ProviderViews";
 
-export const metadata = { title: "Dashboard | AGENCE" };
+// "absolute": the title as it is, without the site name added a second time
+export const metadata = { title: { absolute: "Dashboard | AGENCE" } };
 
 export default function ProviderHomePage() {
   return <ProviderHomeView locale="en" />;
