@@ -190,6 +190,12 @@
 
 /* Mobile menu (from 1120px down, so the bar never gets crowded) */
 @media (max-width: 1120px) {
+  .header:not(.scrolled) {
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
   .bar {
     min-height: 76px;
     padding-inline: 24px;

@@ -345,6 +345,12 @@ html.js-motion [data-hero] [data-split] .split-inner {
 
 /* ---------- Phone ---------- */
 @media (max-width: 680px) {
+  html {
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar {
+    display: none;
+  }
   body {
     font-size: 1rem;
   }
