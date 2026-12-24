@@ -159,6 +159,11 @@ export const services: Service[] = [
 export const howSection = {
   eyebrow: "كيف تعمل ايجنس؟",
   title: "اختر مسارك وابدأ بخطوات واضحة",
+  // The introduction (it replaces the "About AGENCE" section, so the same idea isn't told twice)
+  intro: "تجمع ايجنس الوكالات والمستقلين المتخصصين في الخدمات الإعلامية في مكان واحد، بدل البحث بين جهات وقنوات متعددة.",
+  // The closing line under the two paths, with a button back to the form
+  closing: "ايجنس تنطلق قريبًا. سجّل اهتمامك ليصلك خبر الإطلاق أولًا.",
+  closingCta: "سجّل اهتمامك",
 };
 
 export type Path = {
@@ -167,12 +172,17 @@ export type Path = {
   steps: { title: string; text: string }[];
   cta: { label: string; href: string };
   variant: "blue" | "white";
+  // From the old "for clients / for providers" section (with the photo), merged into the path
+  lead: string;
+  image: { src: string; alt: string };
 };
 
 export const paths: Path[] = [
   {
-    badge: "المسار الأول",
-    title: "للمستفيدين",
+    badge: "للمستفيدين",
+    title: "لا تشتّت بحثك بين أكثر من جهة",
+    lead: "ابدأ من مكان واحد، وتواصل مع وكالات ومستقلين مهتمين بمشروعك.",
+    image: { src: "/AGENCE/images/تحديث المستفيد.png", alt: "صورة توضيحية للمستفيدين من منصة ايجنس" },
     variant: "blue",
     steps: [
       { title: "أنشئ طلبك", text: "اختر الخدمة التي تحتاجها، وأضف تفاصيل مشروعك وأهدافه وميزانيته." },
@@ -182,8 +192,10 @@ export const paths: Path[] = [
     cta: { label: "سجّل اهتمامك كعميل", href: routes.interestClient },
   },
   {
-    badge: "المسار الثاني",
-    title: "لمقدمي الخدمات",
+    badge: "لمقدمي الخدمات",
+    title: "حوّل خبرتك إلى فرص جديدة",
+    lead: "مستقلًا كنت أو وكالة، اعرض خدماتك وأعمالك وتواصل مع عملاء جدد.",
+    image: { src: "/AGENCE/images/تحديث مقدم الخدمة.png", alt: "صورة توضيحية لمقدمي الخدمات على منصة ايجنس" },
     variant: "white",
     steps: [
       { title: "أنشئ ملفك المهني", text: "أضف نبذة عنك، وحدد خدماتك، واعرض نماذج من أعمالك السابقة." },

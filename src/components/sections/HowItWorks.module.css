@@ -1,5 +1,57 @@
 .heading {
-  margin-bottom: 56px;
+  margin-bottom: 20px;
+}
+/* The short introduction under the title */
+.intro {
+  max-width: 720px;
+  margin: 0 0 48px;
+  color: var(--c-text);
+  font-size: 1.125rem;
+  line-height: 1.85;
+}
+
+/* The path's photo, at the top of its card */
+.img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+/* One line about who the path is for */
+.lead {
+  margin-top: -14px;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+
+/* The closing line and the button back to the form */
+.closing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 24px;
+  padding: 28px 36px;
+  border-radius: var(--radius-lg);
+  background: var(--c-ink);
+  color: var(--c-white);
+}
+.closing p {
+  margin: 0;
+  font-size: 1.1875rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+.closingBtn {
+  background: #c24a01; /* white text at 4.9:1 */
+  color: var(--c-white);
+}
+.closingBtn:hover {
+  background: #a83f00;
+  color: var(--c-white);
 }
 
 .grid {
@@ -111,6 +163,9 @@
 .blue .cta {
   color: var(--c-primary);
 }
+.blue .lead {
+  color: rgba(255, 255, 255, 0.9);
+}
 
 @media (max-width: 1024px) {
   .grid {
@@ -120,6 +175,12 @@
 @media (max-width: 680px) {
   .card {
     padding: 28px 22px;
+  }
+  .closing {
+    padding: 24px 22px;
+  }
+  .closingBtn {
+    width: 100%;
   }
   .steps li {
     padding-inline-start: 62px;

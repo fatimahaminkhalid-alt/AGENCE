@@ -137,12 +137,19 @@ export const services: Service[] = [
 export const howSection = {
   eyebrow: "How does AGENCE work?",
   title: "Choose your path and start with clear steps",
+  // The introduction (it replaces the "About AGENCE" section, so the same idea isn't told twice)
+  intro: "AGENCE brings agencies and freelancers who specialize in media services together in one place, so you don't have to search across many sources and channels.",
+  // The closing line under the two paths, with a button back to the form
+  closing: "AGENCE is launching soon. Join the waitlist to be the first to hear when we launch.",
+  closingCta: "Join the waitlist",
 };
 
 export const paths: Path[] = [
   {
-    badge: "Path one",
-    title: "For clients",
+    badge: "For clients",
+    title: "Stop searching across multiple places",
+    lead: "Start in one place, and connect with agencies and freelancers interested in your project.",
+    image: { src: "/AGENCE/images/تحديث المستفيد.png", alt: "Illustration of clients using the AGENCE platform" },
     variant: "blue",
     steps: [
       { title: "Create your request", text: "Choose the service you need, and add your project details, goals, and budget." },
@@ -152,8 +159,10 @@ export const paths: Path[] = [
     cta: { label: "Join the waitlist as a client", href: routes.interestClient },
   },
   {
-    badge: "Path two",
-    title: "For service providers",
+    badge: "For service providers",
+    title: "Turn your expertise into new opportunities",
+    lead: "Freelancer or agency, showcase your services and work, and connect with new clients.",
+    image: { src: "/AGENCE/images/تحديث مقدم الخدمة.png", alt: "Illustration of service providers on the AGENCE platform" },
     variant: "white",
     steps: [
       { title: "Build your profile", text: "Add a short bio, list your services, and showcase samples of your past work." },

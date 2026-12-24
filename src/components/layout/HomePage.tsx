@@ -3,10 +3,8 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { Ticker } from "@/components/sections/Ticker";
-import { About } from "@/components/sections/About";
 import { Services } from "@/components/sections/Services";
 import { HowItWorks } from "@/components/sections/HowItWorks";
-import { Audiences } from "@/components/sections/Audiences";
 import { Contact } from "@/components/sections/Contact";
 import { Cta } from "@/components/sections/Cta";
 import { HomeAnimations } from "@/components/motion/HomeAnimations";
@@ -23,10 +21,10 @@ export function HomePage({ locale = "ar" }: { locale?: Locale }) {
       <main>
         <Hero locale={locale} />
         <Ticker locale={locale} />
-        <About locale={locale} />
+        {/* After the form: the services, then the two paths (the intro and the "for clients / for providers"
+            photos are merged into them, so About and Audiences are no longer shown) */}
         <Services locale={locale} />
         <HowItWorks locale={locale} />
-        <Audiences locale={locale} />
         <Contact locale={locale} />
         <Cta locale={locale} />
       </main>
