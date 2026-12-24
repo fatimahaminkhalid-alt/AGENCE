@@ -8,8 +8,8 @@
 type Responsive = { src: string; srcSet: string; width: number; height: number };
 
 const set = (base: string, width: number, height: number): Responsive => ({
-  src: `/AGENCE/images/opt/${base}-1280.webp`,
-  srcSet: [640, 960, 1280].map((w) => `/AGENCE/images/opt/${base}-${w}.webp ${w}w`).join(", "),
+  src: `/AGENCE/opt/${base}-1280.webp`,
+  srcSet: [640, 960, 1280].map((w) => `/AGENCE/opt/${base}-${w}.webp ${w}w`).join(", "),
   width,
   height,
 });

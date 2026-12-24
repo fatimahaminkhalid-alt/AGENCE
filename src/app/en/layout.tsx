@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { HtmlLang } from "@/components/layout/HtmlLang";
+import { SHARE, shareMetadata } from "@/lib/site";
 
 /**
  * The frame of the English pages (everything under /en).
@@ -11,16 +12,15 @@ import { HtmlLang } from "@/components/layout/HtmlLang";
  *    (display: contents means it doesn't affect the layout at all)
  */
 
+// Titles, description and the share image for the English pages (everything under /en). Their text is in src/lib/site.ts
+// "absolute" stops the Arabic name (from the main layout) being added to the end of the English title.
 export const metadata: Metadata = {
   title: {
-    default: "AGENCE | Everything your media project needs, in one place",
-    template: "%s | AGENCE",
+    absolute: SHARE.en.title,
+    template: `%s | ${SHARE.en.siteName}`,
   },
-  description:
-    "AGENCE is a Saudi platform that connects people who need media services with specialized agencies and freelancers. Post your request, receive offers, and compare them to choose the right provider for your project.",
-  openGraph: { type: "website", locale: "en_US", siteName: "AGENCE" },
-  // Tells search engines that this page is the English version of the Arabic home page
-  alternates: { canonical: "/en/", languages: { ar: "/", en: "/en/" } },
+  description: SHARE.en.description,
+  ...shareMetadata("en"),
 };
 
 const setDirection = `document.documentElement.lang="en";document.documentElement.dir="ltr";`;

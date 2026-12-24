@@ -4,9 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import styles from "./Hero.module.css";
 
 const VIDEO = "/AGENCE/update%20video.mp4";
-const POSTER = "/AGENCE/images/opt/hero-poster.webp"; // 1600×900, about 30 KB
-const POSTER_MOBILE = "/AGENCE/images/opt/hero-poster-mobile.webp"; // 640×800, about 18 KB
-
+const POSTER = "/AGENCE/opt/hero-poster.webp"; // 1600×900, about 30 KB
+const POSTER_MOBILE = "/AGENCE/opt/hero-poster-mobile.webp"; // 640×800, about 18 KB
 type Props = { pauseLabel: string; playLabel: string };
 
 /**

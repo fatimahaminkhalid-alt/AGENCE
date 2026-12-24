@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { Rubik, Montserrat, Alexandria, Cairo } from "next/font/google";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { SHARE, SITE_URL, shareMetadata } from "@/lib/site";
 import "./globals.css";
 
 /**
@@ -41,22 +42,15 @@ const montserrat = Montserrat({
   display: "swap",
 });
 
+// Titles, description and the share image (WhatsApp, X…) for the Arabic pages. Their text is in src/lib/site.ts
 export const metadata: Metadata = {
-  metadataBase: new URL("https://agence.sa"), // change it to your real domain
+  metadataBase: new URL(`${SITE_URL}/`),
   title: {
-    default: "ايجنس | كل ما يحتاجه مشروعك الإعلامي في مكان واحد",
-    template: "%s | ايجنس",
+    default: SHARE.ar.title,
+    template: `%s | ${SHARE.ar.siteName}`,
   },
-  description:
-    "ايجنس منصة سعودية تربط المستفيدين من الخدمات الإعلامية بالوكالات والمستقلين المتخصصين. أنشئ طلبك، استقبل العروض، وقارن بينها لاختيار مقدم الخدمة المناسب لمشروعك.",
-  openGraph: {
-    type: "website",
-    locale: "ar_SA",
-    siteName: "ايجنس",
-    images: [{ url: "/images/hero.webp", width: 1280, height: 720 }],
-  },
-  // The page's English version (/en)
-  alternates: { languages: { ar: "/", en: "/en/" } },
+  description: SHARE.ar.description,
+  ...shareMetadata("ar"),
 };
 
 export const viewport: Viewport = {
