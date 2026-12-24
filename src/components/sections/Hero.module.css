@@ -96,8 +96,16 @@
       rgba(5, 10, 18, 0) 70%
     );
 }
-:global([dir="ltr"]) .media {
-  object-position: right center;
+/*
+ * English (text on the left): the cover and the video are mirrored, so the people and the hand
+ * move to the right side and the dark side of the scene sits behind the text, as in Arabic.
+ * Computers only: on phones the text sits at the bottom, so the image stays as it is.
+ */
+@media (min-width: 1025px) {
+  :global([dir="ltr"]) .media {
+    object-position: left center;
+    transform: scaleX(-1);
+  }
 }
 
 /* The same width and side space as the header */
