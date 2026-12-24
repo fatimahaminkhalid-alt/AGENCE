@@ -51,7 +51,8 @@ export const hero = {
   title: "Everything your media project needs, in one place",
   text: "AGENCE is a Saudi platform that connects people who need media services with specialized agencies and freelancers. Post your request, receive offers, and compare them to choose the right provider for your project.",
   primary: "Start your project",
-  secondary: "See how it works",
+  secondary: "How AGENCE works",
+  badge: "AGENCE is launching soon",
 };
 
 export const tickerLabel: string = "Service areas";

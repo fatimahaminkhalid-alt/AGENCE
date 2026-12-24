@@ -19,6 +19,11 @@ export function Hero({ locale = "ar" }: Props) {
 
       <div className={`container ${styles.inner}`}>
         <div className={styles.content} data-hero-content>
+          {/* "Launching soon" badge: tells the visitor the platform isn't open yet */}
+          <p className={styles.badge} data-hero-item>
+            <span className={styles.badgeDot} aria-hidden="true" />
+            {hero.badge}
+          </p>
           <h1 className={styles.title}>
             <SplitWords text={hero.title} />
           </h1>
@@ -30,9 +35,9 @@ export function Hero({ locale = "ar" }: Props) {
               {hero.primary}
               <Icon name={l.arrow} />
             </Button>
+            {/* Goes to the written steps (#how), so no video play icon */}
             <Button href="#how" variant="light" size="lg" magnetic>
               {hero.secondary}
-              <Icon name="play" className="icon--accent" />
             </Button>
           </div>
         </div>
