@@ -65,7 +65,8 @@
   padding-inline-end: 48px;
 }
 .select select.placeholder {
-  color: var(--c-placeholder);
+  /* "Choose the inquiry type" is visible text, not a hint, so it needs 4.5:1 or more (now 5.98:1) */
+  color: var(--c-muted);
 }
 .select option {
   color: var(--c-ink);

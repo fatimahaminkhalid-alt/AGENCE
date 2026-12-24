@@ -12,8 +12,7 @@
   --c-accent-dark: #c95c04;
   --c-ink: #070606;
   --c-text: #514c4c;
-  --c-muted: #8a8484;
-  --c-placeholder: #b3aeae;
+  --c-muted: #686262;     /* was #8a8484: raised to 5.5:1 contrast (WCAG AA) */  --c-placeholder: #b3aeae;
   --c-line: #e9e2e2;
   --c-input: #d4d3d3;
   --c-tint: #faf4f4;
