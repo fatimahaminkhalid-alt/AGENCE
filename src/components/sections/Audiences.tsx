@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { getContent, type Locale } from "@/lib/i18n";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Icon } from "@/components/ui/Icon";
+import { responsiveImage } from "@/lib/images";
 import styles from "./Audiences.module.css";
 
 export function Audiences({ locale = "ar" }: { locale?: Locale }) {
@@ -12,15 +12,16 @@ export function Audiences({ locale = "ar" }: { locale?: Locale }) {
       <div className={`container ${styles.grid}`}>
         {audiences.map((item) => (
           <article key={item.title} className={styles.feature}>
-            {/* sizes tells the browser the image's width on each screen so it downloads only the size it needs */}
+            {/* A light WebP version; sizes tells the browser the image's width on each screen so it downloads only the size it needs */}
             {/* data-clip: the image is revealed like a curtain as you scroll (HomeAnimations) */}
             <div className={styles.media} data-clip>
-              <Image
-                src={item.image.src}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                {...responsiveImage(item.image.src)}
                 alt={item.image.alt}
-                width={1240}
-                height={832}
                 sizes="(max-width: 680px) 100vw, 50vw"
+                loading="lazy"
+                decoding="async"
                 className={styles.img}
               />
             </div>

@@ -2,6 +2,7 @@ import { getContent, type Locale } from "@/lib/i18n";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { SplitWords } from "@/components/motion/SplitWords";
+import { HeroVideo } from "./HeroVideo";
 import styles from "./Hero.module.css";
 
 type Props = { locale?: Locale };
@@ -10,18 +11,11 @@ export function Hero({ locale = "ar" }: Props) {
   const { hero, routes, locale: l } = getContent(locale);
   return (
     <section id="home" className={styles.hero} data-hero>
-      <video
-        className={styles.bg}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        aria-hidden="true"
-        data-hero-bg
-      >
-        <source src="/AGENCE/update%20video.mp4" type="video/mp4" />
-      </video>
+      {/* Background: a light cover image, and the video on computers only */}
+      <HeroVideo
+        pauseLabel={locale === "en" ? "Pause the background video" : "إيقاف فيديو الخلفية"}
+        playLabel={locale === "en" ? "Play the background video" : "تشغيل فيديو الخلفية"}
+      />
 
       <div className={`container ${styles.inner}`}>
         <div className={styles.content} data-hero-content>

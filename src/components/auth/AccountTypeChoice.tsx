@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { responsiveImage } from "@/lib/images";
 import styles from "./AccountTypeChoice.module.css";
 import { getContent, type Locale } from "@/lib/i18n";
 
@@ -55,14 +55,13 @@ export function AccountTypeChoice({ locale = "ar" }: { locale?: Locale }) {
       <div className={styles.grid}>
         {options.map((o) => (
           <article key={o.href} className={styles.card}>
-            <Image
-              src={o.image.src}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              {...responsiveImage(o.image.src)}
               alt={o.image.alt}
-              width={1240}
-              height={832}
               sizes="(max-width: 760px) 100vw, 480px"
+              decoding="async"
               className={styles.img}
-              priority
             />
             <div className={styles.body}>
               <h2 className={styles.cardTitle}>{o.title}</h2>
