@@ -16,6 +16,23 @@
   font-size: 1rem;
   line-height: 1.4;
 }
+
+/* Required fields: a red star. The subject: "(optional)" in grey */
+.req {
+  color: var(--c-error);
+  font-weight: 700;
+}
+.optional {
+  color: var(--c-muted);
+  font-size: 0.875rem;
+}
+/* "Fields marked with * are required." above the form */
+.note {
+  margin: 0;
+  color: var(--c-muted);
+  font-size: 0.875rem;
+}
+
 .field input,
 .field select,
 .field textarea {

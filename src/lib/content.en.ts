@@ -172,6 +172,8 @@ export const contactForm = {
   failure: "We couldn't send your message. Check your details and try again.",
   sending: "Sending…",
   submit: "Send message",
+  requiredNote: "Fields marked with * are required.",
+  optional: "optional",
 };
 
 export const cta = {
@@ -185,7 +187,7 @@ export const cta = {
 
 export const contactInfo: { icon: IconName; label: string; value: string }[] = [
   { icon: "mail", label: "Email", value: "support@agence.sa" },
-  { icon: "phone", label: "Phone", value: "+966 50 704 2183" },
+  { icon: "phone", label: "WhatsApp", value: "+966 50 704 2183" }, // the number opens a WhatsApp chat (wa.me)
 ];
 
 export { socialLinks } from "./content";

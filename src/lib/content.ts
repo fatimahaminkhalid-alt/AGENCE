@@ -199,6 +199,8 @@ export const contactForm = {
   failure: "تعذّر إرسال رسالتك. تحقق من البيانات وحاول مرة أخرى.",
   sending: "جارٍ الإرسال…",
   submit: "إرسال الرسالة",
+  requiredNote: "الحقول المعلّمة بـ * مطلوبة.",
+  optional: "اختياري",
 };
 
 export const cta = {
@@ -212,7 +214,7 @@ export const cta = {
 
 export const contactInfo: { icon: IconName; label: string; value: string }[] = [
   { icon: "mail", label: "البريد الإلكتروني", value: "support@agence.sa" },
-  { icon: "phone", label: "رقم التواصل", value: "+966 50 704 2183" },
+  { icon: "phone", label: "واتساب", value: "+966 50 704 2183" },
 ];
 
 export const socialLinks = [

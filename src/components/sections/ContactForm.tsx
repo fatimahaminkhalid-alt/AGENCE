@@ -77,6 +77,7 @@ export function ContactForm({ locale = "ar" }: { locale?: Locale }) {
     value: values[name],
     onChange: handleChange,
     onBlur: handleBlur,
+    "aria-required": name === "subject" ? undefined : true,
     "aria-invalid": errors[name] ? true : undefined,
     "aria-describedby": errors[name] ? `${name}-error` : undefined,
   });
@@ -87,6 +88,22 @@ export function ContactForm({ locale = "ar" }: { locale?: Locale }) {
         {errors[name]}
       </p>
     ) : null;
+
+  // The field's label: a * for required fields (hidden from screen readers, which hear "required" from aria-required instead),
+  // and "(optional)" for the subject
+  const label = (name: keyof ContactData, text: string) => (
+    <label htmlFor={name}>
+      {text}
+      {name === "subject" ? (
+        <span className={styles.optional}> ({t.optional})</span>
+      ) : (
+        <span className={styles.req} aria-hidden="true">
+          {" "}
+          *
+        </span>
+      )}
+    </label>
+  );
 
   const wrap = (name: keyof ContactData) => `${styles.field} ${errors[name] ? styles.hasError : ""}`;
 
@@ -105,26 +122,28 @@ export function ContactForm({ locale = "ar" }: { locale?: Locale }) {
         </div>
       )}
 
+      <p className={styles.note}>{t.requiredNote}</p>
+
       <div className={wrap("fullName")}>
-        <label htmlFor="fullName">{t.fullName.label}</label>
+        {label("fullName", t.fullName.label)}
         <input type="text" autoComplete="name" placeholder={t.fullName.placeholder} {...field("fullName")} />
         {errorText("fullName")}
       </div>
 
       <div className={wrap("email")}>
-        <label htmlFor="email">{t.email.label}</label>
+        {label("email", t.email.label)}
         <input type="email" autoComplete="email" dir="ltr" placeholder={t.email.placeholder} {...field("email")} />
         {errorText("email")}
       </div>
 
       <div className={wrap("phone")}>
-        <label htmlFor="phone">{t.phone.label}</label>
+        {label("phone", t.phone.label)}
         <input type="tel" autoComplete="tel" inputMode="tel" placeholder={t.phone.placeholder} {...field("phone")} />
         {errorText("phone")}
       </div>
 
       <div className={wrap("inquiryType")}>
-        <label htmlFor="inquiryType">{t.inquiryType.label}</label>
+        {label("inquiryType", t.inquiryType.label)}
         <div className={styles.select}>
           <select {...field("inquiryType")} className={values.inquiryType ? undefined : styles.placeholder}>
             <option value="" disabled>
@@ -141,13 +160,13 @@ export function ContactForm({ locale = "ar" }: { locale?: Locale }) {
       </div>
 
       <div className={wrap("subject")}>
-        <label htmlFor="subject">{t.subject.label}</label>
+        {label("subject", t.subject.label)}
         <input type="text" placeholder={t.subject.placeholder} {...field("subject")} />
         {errorText("subject")}
       </div>
 
       <div className={wrap("message")}>
-        <label htmlFor="message">{t.message.label}</label>
+        {label("message", t.message.label)}
         <textarea rows={5} placeholder={t.message.placeholder} {...field("message")} />
         {errorText("message")}
       </div>
