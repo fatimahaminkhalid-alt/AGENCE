@@ -19,6 +19,11 @@ export function Hero({ locale = "ar" }: Props) {
 
       <div className={`container ${styles.inner}`}>
         <div className={styles.content} data-hero-content>
+          {/* Where every "register your interest" button lands (#interest, #interest-client, #interest-provider).
+              The interest form will sit here; the -client / -provider links will also choose the role */}
+          <span id="interest" className={styles.anchor} aria-hidden="true" />
+          <span id="interest-client" className={styles.anchor} aria-hidden="true" />
+          <span id="interest-provider" className={styles.anchor} aria-hidden="true" />
           {/* "Launching soon" badge: tells the visitor the platform isn't open yet */}
           <p className={styles.badge} data-hero-item>
             <span className={styles.badgeDot} aria-hidden="true" />
@@ -31,7 +36,7 @@ export function Hero({ locale = "ar" }: Props) {
             {hero.text}
           </p>
           <div className={styles.actions} data-hero-item>
-            <Button href={routes.registerClient} variant="accent" size="lg" magnetic>
+            <Button href={routes.interest} variant="accent" size="lg" magnetic>
               {hero.primary}
               <Icon name={l.arrow} />
             </Button>

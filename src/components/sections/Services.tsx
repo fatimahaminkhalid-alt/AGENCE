@@ -42,7 +42,7 @@ export function Services({ locale = "ar" }: { locale?: Locale }) {
         </div>
 
         <div data-reveal>
-          <Button href={routes.registerClient} shape="pill" magnetic>
+          <Button href={routes.interest} shape="pill" magnetic>
             {t.cta}
             <Icon name={l.arrowDiagonal} />
           </Button>

@@ -118,6 +118,21 @@
   color: #d4c7ff;
 }
 
+/* "Register your interest": the darker orange of the hero button (white text at 4.8:1) */
+.interest {
+  min-height: 44px;
+  padding-inline: 1.25em;
+  border-radius: 8px;
+  background: #c24a01;
+  color: var(--c-white);
+  font-size: 0.9375rem; /* 15px */
+  font-weight: 700;
+}
+.interest:hover {
+  background: #a83f00;
+  color: var(--c-white);
+}
+
 /* The "Create account" button: transparent with a white border */
 .create {
   min-height: 48px;
@@ -242,6 +257,10 @@
   }
   .langFull {
     display: inline;
+  }
+  .interest {
+    justify-content: center;
+    min-height: 48px;
   }
   .create {
     border-color: var(--c-primary);

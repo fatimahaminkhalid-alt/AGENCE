@@ -17,6 +17,10 @@ export type Routes = {
   dashboardProvider: string;
   privacy: string;
   terms: string;
+  // Before launch: every "register" button goes to the interest form in the hero (the role is chosen from the link)
+  interest: string;
+  interestClient: string;
+  interestProvider: string;
 };
 
 export const routes: Routes = {
@@ -30,6 +34,9 @@ export const routes: Routes = {
   dashboardProvider: "/dashboard/provider",
   privacy: "/privacy",
   terms: "/terms",
+  interest: "#interest",
+  interestClient: "#interest-client",
+  interestProvider: "#interest-provider",
 } as const;
 
 export const navLinks = [
@@ -55,6 +62,7 @@ export const header = {
   login: "تسجيل الدخول",
   registerClient: "إنشاء حساب",
   registerProvider: "سجّل كمقدم خدمة",
+  interest: "سجّل اهتمامك",
   openMenu: "فتح القائمة",
   closeMenu: "إغلاق القائمة",
   homeLabel: "الصفحة الرئيسية",
@@ -66,7 +74,7 @@ export const header = {
 export const hero = {
   title: "كل ما يحتاجه مشروعك الإعلامي في مكان واحد",
   text: "ايجنس منصة سعودية تربط المستفيدين من الخدمات الإعلامية بالوكالات والمستقلين المتخصصين. أنشئ طلبك، استقبل العروض، وقارن بينها لاختيار مقدم الخدمة المناسب لمشروعك.",
-  primary: "ابدأ مشروعك الآن",
+  primary: "سجّل اهتمامك",
   secondary: "كيف تعمل أيجنس؟",
   badge: "أيجنس تنطلق قريبًا",
 };
@@ -98,7 +106,7 @@ export const servicesSection = {
   title: "خدمات إعلامية لمختلف احتياجات مشروعك",
   description: "اكتشف مقدمي الخدمات المتخصصين في أربعة مجالات إعلامية رئيسية.",
   more: "وأكثر",
-  cta: "اطلب الخدمة التي تحتاجها",
+  cta: "سجّل اهتمامك",
 };
 
 export type Service = { title: string; icon: IconName; items: string[] };
@@ -149,7 +157,7 @@ export const paths: Path[] = [
       { title: "استقبل العروض", text: "استقبل عروضًا من وكالات ومستقلين مهتمين بتنفيذ مشروعك." },
       { title: "قارن واختر", text: "راجع العروض والخبرات، واختر مقدم الخدمة المناسب لاحتياجك وميزانيتك." },
     ],
-    cta: { label: "أنشئ طلبك الآن", href: routes.registerClient },
+    cta: { label: "سجّل اهتمامك كعميل", href: routes.interestClient },
   },
   {
     badge: "المسار الثاني",
@@ -160,7 +168,7 @@ export const paths: Path[] = [
       { title: "اكتشف الفرص", text: "اطّلع على طلبات الخدمات والمشروعات التي تناسب مجال خبرتك." },
       { title: "قدّم عرضك", text: "أرسل عرضك للمشروعات المناسبة، وابدأ في الوصول إلى مستفيدين جدد." },
     ],
-    cta: { label: "سجّل كمقدم خدمة", href: routes.registerProvider },
+    cta: { label: "سجّل اهتمامك كمقدم خدمة", href: routes.interestProvider },
   },
 ];
 
@@ -170,14 +178,14 @@ export const audiences = [
     eyebrow: "للمستفيدين",
     title: "لا تشتّت بحثك بين أكثر من جهة",
     text: "عندما يحتاج مشروعك إلى خدمة إعلامية، تساعدك ايجنس على بدء البحث من مكان واحد. أنشئ طلبًا يوضح احتياجك، واستقبل عروضًا من وكالات ومستقلين مهتمين بمشروعك، ثم قارن بين الخيارات واختر ما يناسبك.",
-    link: { label: "اطلب خدمة إعلامية", href: routes.registerClient },
+    link: { label: "سجّل اهتمامك كعميل", href: routes.interestClient },
   },
   {
     image: { src: "/AGENCE/images/تحديث مقدم الخدمة.png", alt: "صورة توضيحية لمقدمي الخدمات على منصة ايجنس" },
     eyebrow: "لمقدمي الخدمات",
     title: "حوّل خبرتك إلى فرص جديدة",
     text: "سواء كنت مستقلًا أو تمثل وكالة متخصصة في الخدمات الإعلامية، تمنحك ايجنس مساحة لعرض خدماتك وخبراتك وأعمالك السابقة. أنشئ ملفك المهني، اكتشف المشروعات المناسبة لتخصصك، وقدّم عروضك للوصول إلى مستفيدين جدد.",
-    link: { label: "ابدأ كمقدم خدمة", href: routes.registerProvider },
+    link: { label: "سجّل اهتمامك كمقدم خدمة", href: routes.interestProvider },
   },
 ];
 
@@ -207,8 +215,8 @@ export const contactForm = {
 export const cta = {
   title: "ابدأ مع ايجنس",
   text: "سواء كنت تبحث عن خدمة إعلامية أو ترغب في تقديم خدماتك، اختر مسارك وابدأ من مكان واحد.",
-  primary: "اطلب خدمة إعلامية",
-  secondary: "سجّل كمقدم خدمة",
+  primary: "سجّل اهتمامك كعميل",
+  secondary: "سجّل اهتمامك كمقدم خدمة",
   haveAccount: "لديك حساب بالفعل؟",
   login: "تسجيل الدخول",
 };

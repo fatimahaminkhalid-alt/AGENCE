@@ -137,6 +137,12 @@ export function Header({ locale = "ar" }: { locale?: Locale }) {
                 {t.switchLanguage.label}
               </span>
             </a>
+            {/* Before launch: "Register your interest" takes you to the form in the hero */}
+            {!ACCOUNTS_OPEN && (
+              <a href={routes.interest} className={`btn btn--accent btn--sm ${styles.interest}`} onClick={close}>
+                {t.interest}
+              </a>
+            )}
             {/* Log in and create account: hidden until accounts open (ACCOUNTS_OPEN in src/lib/launch.ts) */}
             {ACCOUNTS_OPEN && (
               <>

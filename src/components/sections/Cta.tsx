@@ -25,11 +25,11 @@ export function Cta({ locale = "ar" }: { locale?: Locale }) {
           </h2>
           <p data-reveal>{t.text}</p>
           <div className={styles.actions} data-reveal>
-            <Button href={routes.registerClient} variant="light" shape="pill" className={styles.primary} magnetic>
+            <Button href={routes.interestClient} variant="light" shape="pill" className={styles.primary} magnetic>
               {t.primary}
               <Icon name={l.arrowDiagonal} />
             </Button>
-            <Button href={routes.registerProvider} variant="outline-light" shape="pill" magnetic>
+            <Button href={routes.interestProvider} variant="outline-light" shape="pill" magnetic>
               {t.secondary}
             </Button>
           </div>

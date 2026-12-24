@@ -127,6 +127,13 @@
   text-align: start;
 }
 
+/* The landing points of the "register your interest" links: invisible, they take no space */
+.anchor {
+  display: block;
+  width: 0;
+  height: 0;
+}
+
 /* "Launching soon" badge above the title */
 .badge {
   display: inline-flex;
@@ -146,6 +153,8 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
+  background: #ff8a2b;
+  box-shadow: 0 0 0 4px rgba(255, 138, 43, 0.25);
 }
 
 .title {

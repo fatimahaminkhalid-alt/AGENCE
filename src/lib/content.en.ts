@@ -19,6 +19,9 @@ export const routes = {
   dashboardProvider: "/en/dashboard/provider",
   privacy: "/en/privacy",
   terms: "/en/terms",
+  interest: "#interest",
+  interestClient: "#interest-client",
+  interestProvider: "#interest-provider",
 } as const;
 
 export const locale: LocaleInfo = {
@@ -33,6 +36,7 @@ export const header = {
   login: "Log in",
   registerClient: "Create account",
   registerProvider: "Join as a provider",
+  interest: "Join the waitlist",
   openMenu: "Open menu",
   closeMenu: "Close menu",
   homeLabel: "Home",
@@ -50,7 +54,7 @@ export const navLinks = [
 export const hero = {
   title: "Everything your media project needs, in one place",
   text: "AGENCE is a Saudi platform that connects people who need media services with specialized agencies and freelancers. Post your request, receive offers, and compare them to choose the right provider for your project.",
-  primary: "Start your project",
+  primary: "Join the waitlist",
   secondary: "How AGENCE works",
   badge: "AGENCE is launching soon",
 };
@@ -82,7 +86,7 @@ export const servicesSection = {
   title: "Media services for every need of your project",
   description: "Discover specialized providers across four core media fields.",
   more: "And more",
-  cta: "Request the service you need",
+  cta: "Join the waitlist",
 };
 
 export const services: Service[] = [
@@ -123,7 +127,7 @@ export const paths: Path[] = [
       { title: "Receive offers", text: "Get offers from agencies and freelancers interested in delivering your project." },
       { title: "Compare and choose", text: "Review the offers and experience, and choose the provider that fits your needs and budget." },
     ],
-    cta: { label: "Create your request now", href: routes.registerClient },
+    cta: { label: "Join the waitlist as a client", href: routes.interestClient },
   },
   {
     badge: "Path two",
@@ -134,7 +138,7 @@ export const paths: Path[] = [
       { title: "Discover opportunities", text: "Browse service requests and projects that match your expertise." },
       { title: "Submit your offer", text: "Send offers on the right projects and start reaching new clients." },
     ],
-    cta: { label: "Join as a provider", href: routes.registerProvider },
+    cta: { label: "Join the waitlist as a provider", href: routes.interestProvider },
   },
 ];
 
@@ -144,14 +148,14 @@ export const audiences = [
     eyebrow: "For clients",
     title: "Stop searching across multiple places",
     text: "When your project needs a media service, AGENCE helps you start your search in one place. Create a request that explains what you need, receive offers from agencies and freelancers interested in your project, then compare your options and choose what suits you.",
-    link: { label: "Request a media service", href: routes.registerClient },
+    link: { label: "Join the waitlist as a client", href: routes.interestClient },
   },
   {
     image: { src: "/AGENCE/images/تحديث مقدم الخدمة.png", alt: "Illustration of service providers on the AGENCE platform" },
     eyebrow: "For service providers",
     title: "Turn your expertise into new opportunities",
     text: "Whether you're a freelancer or part of an agency specializing in media services, AGENCE gives you a space to showcase your services, expertise, and past work. Build your professional profile, discover projects that match your specialty, and submit offers to reach new clients.",
-    link: { label: "Start as a provider", href: routes.registerProvider },
+    link: { label: "Join the waitlist as a provider", href: routes.interestProvider },
   },
 ];
 
@@ -180,8 +184,8 @@ export const contactForm = {
 export const cta = {
   title: "Get started with AGENCE",
   text: "Whether you're looking for a media service or want to offer your services, choose your path and start in one place.",
-  primary: "Request a media service",
-  secondary: "Join as a provider",
+  primary: "Join the waitlist as a client",
+  secondary: "Join the waitlist as a provider",
   haveAccount: "Already have an account?",
   login: "Log in",
 };
