@@ -1,8 +1,7 @@
 import { getContent, type Locale } from "@/lib/i18n";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import type { CSSProperties } from "react";
 import { Icon } from "@/components/ui/Icon";
-import { SocialIcon, SOCIAL_ICONS } from "@/components/ui/SocialIcon";
+import { SocialIcon } from "@/components/ui/SocialIcon";
 import { SplitWords } from "@/components/motion/SplitWords";
 import { ContactForm } from "./ContactForm";
 import styles from "./Contact.module.css";
@@ -55,7 +54,7 @@ export function Contact({ locale = "ar" }: { locale?: Locale }) {
               </span>
               <div>
                 <small>{t.socialLabel}</small>
-                {/* Each platform as its logo in a round button; the name is read by screen readers and shows on hover */}
+                {/* Each platform as its logo in a round button (site colours); the name is read by screen readers and shows on hover */}
                 <ul className={styles.socials}>
                   {socialLinks.map((social) => (
                     <li key={social.label}>
@@ -64,7 +63,6 @@ export function Contact({ locale = "ar" }: { locale?: Locale }) {
                         target="_blank"
                         rel="noreferrer"
                         className={styles.social}
-                        style={{ "--brand": SOCIAL_ICONS[social.icon].color } as CSSProperties}
                         aria-label={social.label}
                         title={social.label}
                       >

@@ -1,5 +1,48 @@
-/* Social media: round logo buttons (44px, easy to tap) in each brand's colour.
-   On hover or keyboard focus the circle fills with the brand colour and the logo turns white */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 720px);
+  gap: 60px;
+  align-items: start;
+}
+
+.lead {
+  margin-block: 24px 32px;
+  max-width: 480px;
+}
+
+.list {
+  display: grid;
+  gap: 16px;
+}
+.list li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.list small {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--c-muted);
+  line-height: 1.5;
+}
+.list strong {
+  color: var(--c-ink);
+  font-weight: 500;
+}
+.list strong a {
+  transition: color 0.2s;
+}
+/* Email and WhatsApp number: turn blue on hover (or keyboard focus); a click opens the email app / WhatsApp */
+.list strong a:hover,
+.list strong a:focus-visible {
+  color: var(--c-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Social media: one round logo button per platform (44px, easy to tap), all in the site's blue.
+   Hover or keyboard focus: the circle fills with the site's orange and the logo turns white.
+   Each button opens that platform's account. */
 .socials {
   display: flex;
   flex-wrap: wrap;
@@ -7,6 +50,9 @@
   margin: 8px 0 0;
   padding: 0;
   list-style: none;
+}
+.list .socials li {
+  display: block;
 }
 .social {
   display: grid;
@@ -16,17 +62,35 @@
   border: 1px solid var(--c-line);
   border-radius: 50%;
   background: var(--c-white);
-  color: var(--brand);
+  color: var(--c-primary);
   transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
 }
 .social:hover,
 .social:focus-visible {
-  background: var(--brand);
-  border-color: var(--brand);
+  background: #c24a01;
+  border-color: #c24a01;
   color: var(--c-white);
   transform: translateY(-2px);
 }
 .social:focus-visible {
   outline: 3px solid var(--c-primary);
   outline-offset: 3px;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--c-line);
+  background: var(--c-white);
+  color: var(--c-primary);
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
 }
