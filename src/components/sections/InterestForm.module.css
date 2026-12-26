@@ -11,6 +11,17 @@
   color: var(--c-ink);
   box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.55);
   text-align: start;
+  animation: interest-in 0.35s ease both; /* a short fade-in when it appears */
+}
+@keyframes interest-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .title {

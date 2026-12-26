@@ -1,7 +1,9 @@
 "use client";
 
 /**
- * "Register your interest" in the hero: the role (client, agency, freelancer) and the email only, no password.
+ * "Register your interest" in the hero. Hidden when the page opens: it appears (same place, same design)
+ * after a click on any "register your interest" button, or when the address ends with #interest….
+ * the role (client, agency, freelancer) and the email only, no password.
  * - The "register as a client" buttons on the page choose "client" by themselves; the "provider" buttons leave
  *   agency or freelancer to the visitor. Either way the visitor can change the role.
  * - After a click on any of those buttons, the keyboard focus moves to the first field still to fill.
@@ -19,6 +21,7 @@ export function InterestForm({ locale = "ar" }: { locale?: Locale }) {
   const [errors, setErrors] = useState<InterestErrors>({});
   const [result, setResult] = useState<SendResult | null>(null);
   const [sending, setSending] = useState(false);
+  const [open, setOpen] = useState(false); // the form shows only after a "register your interest" click
   const formRef = useRef<HTMLFormElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
   const submitRef = useRef<HTMLButtonElement>(null);
@@ -27,6 +30,7 @@ export function InterestForm({ locale = "ar" }: { locale?: Locale }) {
   useEffect(() => {
     const apply = (hash: string) => {
       if (!hash.startsWith("#interest")) return;
+      setOpen(true);
       const client = hash === "#interest-client";
       if (client) setData((d) => ({ ...d, role: "client" }));
       // Wait for the page to scroll, then put the focus on the first field to fill
@@ -84,6 +88,9 @@ export function InterestForm({ locale = "ar" }: { locale?: Locale }) {
     // The button was disabled while sending, so the focus went back to the page: return it to the button
     if (res === "error" || res === "not-ready") window.requestAnimationFrame(() => submitRef.current?.focus());
   }
+
+  // Not opened yet: nothing shows, and the video stays visible beside the text
+  if (!open) return null;
 
   // Saved (or already on the list): the form is replaced by the confirmation, and the focus moves to it
   if (result === "ok" || result === "duplicate") {
