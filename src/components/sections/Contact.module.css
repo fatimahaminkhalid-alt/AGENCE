@@ -1,76 +1,32 @@
-.grid {
-  display: grid;
-  grid-template-columns: 1fr minmax(0, 720px);
-  gap: 60px;
-  align-items: start;
-}
-
-.lead {
-  margin-block: 24px 32px;
-  max-width: 480px;
-}
-
-.list {
-  display: grid;
-  gap: 16px;
-}
-.list li {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.list small {
-  display: block;
-  font-size: 0.875rem;
-  color: var(--c-muted);
-  line-height: 1.5;
-}
-.list strong {
-  color: var(--c-ink);
-  font-weight: 500;
-}
-.list strong a {
-  transition: color 0.2s;
-}
-.list strong a:hover,
-.list strong a:focus-visible {
-  color: var(--c-primary);
-}
-
+/* Social media: round logo buttons (44px, easy to tap) in each brand's colour.
+   On hover or keyboard focus the circle fills with the brand colour and the logo turns white */
 .socials {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 12px;
-  margin-top: 4px;
-  font-size: 0.875rem;
+  gap: 10px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
 }
-.social a {
-  display: inline-block;
-  padding: 3px 10px;
-  border: 1px solid var(--c-line);
-  border-radius: var(--radius-pill);
-  background: var(--c-white);
-  color: var(--c-ink);
-  transition: color 0.2s;
-}
-.social a:hover {
-  color: var(--c-primary);
-}
-
-.icon {
+.social {
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
-  flex: none;
-  border-radius: 50%;
+  width: 44px;
+  height: 44px;
   border: 1px solid var(--c-line);
+  border-radius: 50%;
   background: var(--c-white);
-  color: var(--c-primary);
+  color: var(--brand);
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
 }
-
-@media (max-width: 1024px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
+.social:hover,
+.social:focus-visible {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--c-white);
+  transform: translateY(-2px);
+}
+.social:focus-visible {
+  outline: 3px solid var(--c-primary);
+  outline-offset: 3px;
 }

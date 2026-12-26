@@ -222,8 +222,8 @@ export const cta = {
 };
 
 export const contactInfo: { icon: IconName; label: string; value: string }[] = [
-  { icon: "mail", label: "Email", value: "support@agence.sa" },
-  { icon: "phone", label: "WhatsApp", value: "+966 50 704 2183" }, // the number opens a WhatsApp chat (wa.me)
+  { icon: "mail", label: "Email", value: "info@agence.blackpearls.sa" },
+  { icon: "phone", label: "WhatsApp", value: "050 704 2183" }, // the link opens WhatsApp with +966 50 704 2183
 ];
 
 export { socialLinks } from "./content";

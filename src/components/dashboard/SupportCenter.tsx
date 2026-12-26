@@ -40,8 +40,8 @@ export default function SupportCenter({ faqs, locale = "ar" }: { faqs: Faq[]; lo
             </span>
             <span>
               <small>{t.emailLabel}</small>
-              <a href="mailto:support@agence.sa" dir="ltr" aria-label={t.emailAria}>
-                <strong>support@agence.sa</strong>
+              <a href="mailto:info@agence.blackpearls.sa" dir="ltr" aria-label={t.emailAria}>
+                <strong>info@agence.blackpearls.sa</strong>
               </a>
             </span>
           </li>

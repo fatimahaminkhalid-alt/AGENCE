@@ -49,7 +49,7 @@ const ar: LegalDoc = {
     {
       title: "حقوقك",
       body: [
-        "يمكنك طلب الاطلاع على بياناتك أو تصحيحها أو حذفها في أي وقت بمراسلتنا على support@agence.sa، وسنرد خلال مدة معقولة.",
+        "يمكنك طلب الاطلاع على بياناتك أو تصحيحها أو حذفها في أي وقت بمراسلتنا على info@agence.blackpearls.sa، وسنرد خلال مدة معقولة.",
       ],
     },
     {
@@ -95,7 +95,7 @@ const en: LegalDoc = {
     {
       title: "Your rights",
       body: [
-        "You can ask to see, correct or delete your data at any time by emailing support@agence.sa, and we'll reply within a reasonable time.",
+        "You can ask to see, correct or delete your data at any time by emailing info@agence.blackpearls.sa, and we'll reply within a reasonable time.",
       ],
     },
     {

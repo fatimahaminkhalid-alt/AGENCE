@@ -5,6 +5,7 @@
  */
 
 import type { IconName } from "@/components/ui/Icon";
+import type { SocialName } from "@/components/ui/SocialIcon";
 
 export type Routes = {
   home: string;
@@ -256,16 +257,16 @@ export const cta = {
 };
 
 export const contactInfo: { icon: IconName; label: string; value: string }[] = [
-  { icon: "mail", label: "البريد الإلكتروني", value: "support@agence.sa" },
-  { icon: "phone", label: "واتساب", value: "+966 50 704 2183" },
+  { icon: "mail", label: "البريد الإلكتروني", value: "info@agence.blackpearls.sa" },
+  { icon: "phone", label: "واتساب", value: "050 704 2183" }, // the link opens WhatsApp with +966 50 704 2183
 ];
 
-export const socialLinks = [
-  { label: "Instagram", href: "https://www.instagram.com/agence.ksa?igsh=dHpuNXU5bHJrN2E1" },
-  { label: "X", href: "https://x.com/agenceksa" },
-  { label: "Facebook", href: "https://www.facebook.com/people/Agence-App/61562006291541/" },
-  { label: "TikTok", href: "https://www.tiktok.com/@agence.app" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/agenceksa/home/" },
+export const socialLinks: { label: string; icon: SocialName; href: string }[] = [
+  { label: "Instagram", icon: "instagram", href: "https://www.instagram.com/agence.ksa?igsh=dHpuNXU5bHJrN2E1" },
+  { label: "X", icon: "x", href: "https://x.com/agenceksa" },
+  { label: "Facebook", icon: "facebook", href: "https://www.facebook.com/people/Agence-App/61562006291541/" },
+  { label: "TikTok", icon: "tiktok", href: "https://www.tiktok.com/@agence.app" },
+  { label: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/company/agenceksa/home/" },
 ];
 
 export const footer = {
