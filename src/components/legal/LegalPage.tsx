@@ -9,7 +9,7 @@ import styles from "./LegalPage.module.css";
 export function LegalPage({ doc, locale, path }: { doc: LegalDoc; locale: Locale; path: string }) {
   const home = locale === "en" ? "/AGENCE/en" : "/AGENCE/";
   const otherHref = locale === "en" ? `/AGENCE${path}` : `/AGENCE/en${path}`;
-  const logo = locale === "en" ? "/AGENCE/images/logo-en.png" : "/AGENCE/images/logo.webp";
+  const logo = locale === "en" ? "/AGENCE/opt/logo-en.webp" : "/AGENCE/images/logo.webp";
 
   return (
     <div className={styles.page}>

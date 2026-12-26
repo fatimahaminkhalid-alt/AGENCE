@@ -70,7 +70,7 @@ export default function ProviderSidebar({ locale = "ar" }: { locale?: Locale }) 
     <aside className={styles.sidebar}>
       <a href={withBasePath(locale === "en" ? "/en" : "/")} className={styles.logo} aria-label={t.brandHome}>
         <Image
-          src={locale === "en" ? "/AGENCE/images/logo-en.png" : "/AGENCE/images/logo.webp"}
+          src={locale === "en" ? "/AGENCE/opt/logo-en.webp" : "/AGENCE/images/logo.webp"}
           alt={t.brand}
           width={48}
           height={locale === "en" ? 63 : 72}

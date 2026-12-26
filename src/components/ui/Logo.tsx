@@ -21,10 +21,10 @@ export function Logo({ size = "md", locale = "ar", tone = "color" }: Props) {
       : Math.round(width * 1.5);
   const src = tone === "white"
     ? locale === "en"
-      ? "/AGENCE/images/logo-en-white.png"
-      : "/AGENCE/agence-logo-ar-white.png"
+      ? "/AGENCE/opt/logo-en-white.webp"
+      : "/AGENCE/opt/logo-ar-white.webp"
     : locale === "en"
-      ? "/AGENCE/images/logo-en.png"
+      ? "/AGENCE/opt/logo-en.webp"
       : "/AGENCE/images/logo.webp";
   return (
     <Link href="#home" className={`brand brand--${size}`} aria-label={header.homeLabel}>
