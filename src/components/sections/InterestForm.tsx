@@ -46,11 +46,13 @@ export function InterestForm({ locale = "ar" }: { locale?: Locale }) {
         }
       }, 450);
     };
-    apply(window.location.hash);
-    // A click works even when the address already ends with the same #… (no hashchange then)
+    // The form opens only on a click (never by itself when the page loads or is reloaded)
     const onClick = (e: MouseEvent) => {
       const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#interest"]');
-      if (link) apply(link.getAttribute("href") ?? "");
+      if (!link) return;
+      apply(link.getAttribute("href") ?? "");
+      // Remove #interest… from the address after the page scrolls, so a reload starts with the form hidden again
+      window.setTimeout(() => history.replaceState(null, "", window.location.pathname + window.location.search), 0);
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
